@@ -1,0 +1,208 @@
+<!-- 
+  ===== PROJECTS.HTML =====
+  PROJECTS PAGE - Shows all your engineering projects
+  Structure is similar to index.html but focused on displaying projects
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Guilherme Pantaleo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR ===== (Same as index.html) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">Guilherme Pantaleo</a>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <!-- 
+          Projects is now the active page, so add class="active"
+          This highlights the Projects tab in the menu
+        -->
+        <li><a href="projects.html" class="nav-link active">Projects</a></li>
+        <li><a href="cv.html" class="nav-link">CV</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container">
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section class="projects-section">
+      <!-- Page title -->
+      <h1 class="section-title">My Projects</h1>
+      
+      <!-- Page description -->
+      <p class="section-description">
+        A showcase of my engineering projects combining robotics, electronics, and software development
+      </p>
+
+      <!-- 
+        ===== PROJECTS GRID =====
+        Container that displays 6 project cards in a responsive grid
+        Like a 2D array of project data
+      -->
+      <div class="projects-grid">
+        
+        <!-- 
+          ===== PROJECT CARD 1 =====
+          Each card has:
+          - Image/icon area
+          - Title
+          - Description
+          - Technology tags (like labels)
+        -->
+        <div class="project-card">
+          <!-- Project image/icon area -->
+          <div class="project-image">
+            <!-- Icon representing the project -->
+            <i class="fas fa-robot"></i>
+          </div>
+          
+          <!-- Project information -->
+          <div class="project-content">
+            <!-- Project title -->
+            <h3>Robotic Arm Control System</h3>
+            
+            <!-- Project description -->
+            <p>6-DOF robotic arm with precise motion control and computer vision integration for automated pick-and-place operations.</p>
+            
+            <!-- 
+              Technology tags
+              Like ingredients in a recipe
+              These show what technologies/skills were used
+            -->
+            <div class="project-tech">
+              <span class="tech-tag">Arduino</span>
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">Servo Motors</span>
+              <span class="tech-tag">OpenCV</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT CARD 2 -->
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-wifi"></i>
+            <!-- WiFi icon for IoT project -->
+          </div>
+          <div class="project-content">
+            <h3>IoT Sensor Network</h3>
+            <p>Wireless sensor network for environmental monitoring with real-time data collection, cloud integration, and mobile app dashboard.</p>
+            <div class="project-tech">
+              <span class="tech-tag">ESP32</span>
+              <!-- ESP32 = WiFi-enabled microcontroller (like Arduino but with WiFi) -->
+              <span class="tech-tag">MQTT</span>
+              <!-- MQTT = communication protocol for IoT -->
+              <span class="tech-tag">Node-RED</span>
+              <!-- Node-RED = visual programming tool -->
+              <span class="tech-tag">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT CARD 3 -->
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-mobile-alt"></i>
+            <!-- Mobile device icon -->
+          </div>
+          <div class="project-content">
+            <h3>Autonomous Mobile Robot</h3>
+            <p>Self-navigating robot with SLAM (Simultaneous Localization and Mapping) for autonomous exploration and obstacle avoidance.</p>
+            <div class="project-tech">
+              <span class="tech-tag">ROS</span>
+              <!-- ROS = Robot Operating System -->
+              <span class="tech-tag">LiDAR</span>
+              <!-- LiDAR = laser sensor for distance measurement -->
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Computer Vision</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT CARD 4 -->
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-plug"></i>
+            <!-- Power plug icon -->
+          </div>
+          <div class="project-content">
+            <h3>Smart Power Management System</h3>
+            <p>Intelligent battery management and power distribution system with load balancing and efficiency optimization for robotic platforms.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Electronics</span>
+              <span class="tech-tag">PCB Design</span>
+              <!-- PCB = Printed Circuit Board (like breadboard but permanent) -->
+              <span class="tech-tag">PLC Programming</span>
+              <!-- PLC = Programmable Logic Controller -->
+              <span class="tech-tag">SCADA</span>
+              <!-- SCADA = industrial control system -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT CARD 5 -->
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-cube"></i>
+            <!-- 3D cube icon -->
+          </div>
+          <div class="project-content">
+            <h3>3D Printing Automation</h3>
+            <p>Multi-material 3D printer controller with automated nozzle switching and print quality optimization using machine learning.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Embedded Systems</span>
+              <span class="tech-tag">CAM Software</span>
+              <!-- CAM = Computer-Aided Manufacturing -->
+              <span class="tech-tag">Machine Learning</span>
+              <span class="tech-tag">G-code</span>
+              <!-- G-code = programming language for CNC machines -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT CARD 6 -->
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-gamepad"></i>
+            <!-- Gamepad icon -->
+          </div>
+          <div class="project-content">
+            <h3>Motion Capture System</h3>
+            <p>Real-time motion capture using accelerometers and gyroscopes for robotics control and human-machine interaction applications.</p>
+            <div class="project-tech">
+              <span class="tech-tag">IMU Sensors</span>
+              <!-- IMU = Inertial Measurement Unit (accelerometer + gyroscope) -->
+              <span class="tech-tag">Kalman Filters</span>
+              <!-- Kalman Filter = mathematical algorithm to clean sensor noise -->
+              <span class="tech-tag">Real-time OS</span>
+              <span class="tech-tag">UDP/TCP</span>
+              <!-- Network protocols for communication -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Guilherme Pantaleo. All rights reserved.</p>
+  </footer>
+
+  <!-- Load JavaScript for interactivity -->
+  <script src="script.js"></script>
+</body>
+</html>
