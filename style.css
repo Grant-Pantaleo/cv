@@ -1,69 +1,842 @@
-/* General styling */
+/* 
+  ===== STYLE.CSS =====
+  This file contains all the visual styling (colors, layout, fonts, animations)
+  
+  Think of CSS like:
+  - HTML = the structure (like int variable declarations)
+  - CSS = the appearance (like digitalWrite for LEDs)
+  - JavaScript = the behavior (like loop() logic)
+  
+  CSS works by:
+  1. Select an HTML element (selector)
+  2. Define properties (color, size, position, etc.)
+  3. Apply to all elements with that selector
+*/
+
+/* ===== ROOT VARIABLES ===== */
+/* 
+  :root = global variables for entire website
+  Like #define in C++ but for CSS
+  Benefit: Change color once, affects everywhere
+*/
+:root {
+    /* Primary color - main brand color */
+    --primary-color: #0066cc;
+    /* Secondary color - complement */
+    --secondary-color: #00a3e0;
+    /* Accent color - for highlights */
+    --accent-color: #ff6b35;
+    
+    /* Success, warning, danger colors */
+    --success-color: #4caf50;
+    --warning-color: #ffc107;
+    --danger-color: #f44336;
+    
+    /* Background colors (light theme) */
+    --bg-primary: #ffffff;      /* Pure white */
+    --bg-secondary: #f5f5f5;    /* Light gray */
+    --bg-tertiary: #e0e0e0;     /* Medium gray */
+    
+    /* Text colors */
+    --text-primary: #1a1a1a;    /* Almost black */
+    --text-secondary: #555555;  /* Dark gray */
+    --text-light: #999999;      /* Light gray */
+    
+    /* Other properties */
+    --border-color: #ddd;       /* Light border */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);      /* Subtle shadow */
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15); /* Large shadow */
+}
+
+/* ===== DARK MODE VARIABLES ===== */
+/* 
+  When body has class="dark-mode", these variables override the light theme
+  Like an if statement: if(darkModeEnabled) { use these colors }
+*/
+body.dark-mode {
+    /* Dark background colors */
+    --bg-primary: #1a1a1a;    /* Dark gray/black */
+    --bg-secondary: #2d2d2d;  /* Slightly lighter dark gray */
+    --bg-tertiary: #3d3d3d;   /* Medium dark gray */
+    
+    /* Light text colors for dark background */
+    --text-primary: #ffffff;   /* White */
+    --text-secondary: #e0e0e0; /* Light gray */
+    --text-light: #b0b0b0;     /* Medium gray */
+    
+    /* Darker shadows */
+    --border-color: #444;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== GLOBAL STYLES ===== */
+/* 
+  * = select ALL elements
+  This applies to every single element on the page
+*/
+* {
+    /* Remove default margins */
+    margin: 0;
+    /* Remove default padding */
+    padding: 0;
+    /* box-sizing = include padding/border in width/height calculations */
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling behavior */
+html {
+    /* When you click a link, page scrolls smoothly instead of jumping */
+    scroll-behavior: smooth;
+}
+
+/* Body = main container of all content */
 body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #f4f4f4;
-  color: #333;
-  line-height: 1.6;
+    /* Font family = which typeface to use */
+    /* Multiple options in case some fonts aren't available */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Background color (uses variable from :root) */
+    background-color: var(--bg-primary);
+    /* Text color */
+    color: var(--text-primary);
+    
+    /* 
+      Transition = smooth animation when colors change
+      Like digitalWrite with delay() but automatic
+      0.3s = takes 0.3 seconds to change
+    */
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Container layout */
-header, nav, main, footer {
-  max-width: 800px;
-  margin: auto;
-  padding: 20px;
+/* Container = wraps main content, limits max width */
+.container {
+    /* Maximum width of content */
+    max-width: 1200px;
+    /* Center horizontally */
+    margin: 0 auto;
+    /* Add padding on left/right for mobile */
+    padding: 0 20px;
 }
 
-/* Header section */
-header {
-  text-align: center;
-  background-color: #fff;
-  border-bottom: 1px solid #ccc;
+/* ===== NAVIGATION BAR STYLING ===== */
+
+/* Main navbar container */
+.navbar {
+    /* Background color */
+    background: var(--bg-secondary);
+    /* Shadow for depth */
+    box-shadow: var(--shadow);
+    
+    /* 
+      position: sticky 
+      = navbar stays at top when scrolling
+      Like having a persistent menu
+    */
+    position: sticky;
+    top: 0;
+    
+    /* z-index = layer order (higher = on top) */
+    z-index: 1000;
+    
+    /* Smooth color transition */
+    transition: background-color 0.3s ease;
 }
 
-/* Navigation menu */
-nav {
-  background-color: #eee;
-  text-align: center;
-  padding: 10px 0;
-  margin-top: 20px;
+/* Navigation container - flexbox for horizontal layout */
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 20px;
+    
+    /* Flexbox = flexible layout engine */
+    display: flex;
+    /* Space items apart */
+    justify-content: space-between;
+    /* Vertical center alignment */
+    align-items: center;
 }
 
-nav a {
-  margin: 0 15px;
-  text-decoration: none;
-  color: #333;
+/* Logo text styling */
+.nav-logo a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+    /* Smooth color change on hover */
+    transition: color 0.3s ease;
 }
 
-/* Section formatting */
-section {
-  background-color: #fff;
-  margin-top: 20px;
-  padding: 20px;
-  border-radius: 8px;
+/* Logo hover effect */
+.nav-logo a:hover {
+    color: var(--secondary-color);
 }
 
-/* Skills list */
-.skills-list {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+/* Navigation menu - list of links */
+.nav-menu {
+    /* Flexbox for horizontal layout */
+    display: flex;
+    /* Remove bullet points */
+    list-style: none;
+    /* Space between items */
+    gap: 2rem;
 }
 
-.skills-list li {
-  background-color: #007bff;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 4px;
+/* Individual navigation links */
+.nav-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    /* position: relative = for positioning ::after pseudo-element */
+    position: relative;
+    transition: color 0.3s ease;
 }
 
-/* Footer */
-footer {
-  text-align: center;
-  font-size: 0.9em;
-  color: #777;
-  margin-top: 40px;
+/* Hover and active state */
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+/* 
+  ::after = create element AFTER the link
+  Like drawing a line under the active link
+*/
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    /* Underline width = full width of link */
+    width: 100%;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+/* Dark mode toggle button */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--primary-color);
+    /* Rotate icon slightly on hover */
+    transform: rotate(20deg);
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+    /* 
+      CSS Grid = 2D layout system
+      Like arranging items in a grid on Arduino display
+    */
+    display: grid;
+    /* Two equal columns */
+    grid-template-columns: 1fr 1fr;
+    /* Space between columns */
+    gap: 3rem;
+    /* Vertical centering */
+    align-items: center;
+    
+    padding: 5rem 0;
+    min-height: 600px;
+}
+
+/* Hero title styling */
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    
+    /* 
+      Gradient background effect
+      Color smoothly transitions from primary to secondary color
+    */
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    /* Clip text to background (shows gradient) */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Hero subtitle */
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+/* Hero description paragraph */
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    /* Line height = space between lines */
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Social media links container */
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Individual social link styling */
+.social-links a {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    
+    /* Make circular buttons */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+}
+
+/* Social link hover effect */
+.social-links a:hover {
+    background: var(--primary-color);
+    color: white;
+    /* Move up slightly on hover */
+    transform: translateY(-5px);
+}
+
+/* Call-to-action buttons container */
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    /* Wrap buttons on small screens */
+    flex-wrap: wrap;
+}
+
+/* General button styling */
+.btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    
+    /* Flexbox for icon alignment */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    transition: all 0.3s ease;
+}
+
+/* Primary button (filled) */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.btn-primary:hover {
+    /* Move up on hover */
+    transform: translateY(-3px);
+    /* Bigger shadow on hover */
+    box-shadow: var(--shadow-lg);
+}
+
+/* Secondary button (outlined) */
+.btn-secondary {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* ===== HERO ILLUSTRATION ===== */
+/* Container for floating icons */
+.hero-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 400px;
+}
+
+/* Floating icon styling */
+.floating-icon {
+    position: absolute;
+    font-size: 5rem;
+    color: var(--primary-color);
+    opacity: 0.8;
+    /* Apply floating animation */
+    animation: float 6s ease-in-out infinite;
+}
+
+/* 
+  Animation definition
+  Like a loop() that runs forever
+*/
+@keyframes float {
+    0%, 100% { 
+        /* Starting position */
+        transform: translateY(0); 
+    }
+    50% { 
+        /* Middle position (move up) */
+        transform: translateY(-20px); 
+    }
+}
+
+/* ===== HIGHLIGHTS SECTION ===== */
+/* Container for 4 highlight cards */
+.highlights {
+    display: grid;
+    /* Auto-fit = responsive columns */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 3rem 0;
+}
+
+/* Individual highlight card */
+.highlight-card {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.highlight-card:hover {
+    /* Lift card on hover */
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Icon inside card */
+.highlight-card i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Card title */
+.highlight-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Card description */
+.highlight-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ===== PROJECTS SECTION ===== */
+
+.projects-section {
+    padding: 3rem 0;
+}
+
+/* Section title */
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Section description */
+.section-description {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+}
+
+/* Grid for project cards */
+.projects-grid {
+    display: grid;
+    /* Responsive: auto-fill creates as many columns as fit */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+/* Project card container */
+.project-card {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    
+    /* Flexbox to stack items vertically */
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Project image/icon area */
+.project-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: white;
+}
+
+/* Project content area */
+.project-content {
+    padding: 2rem;
+    /* flex-grow: 1 = takes remaining vertical space */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Project title */
+.project-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Project description */
+.project-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    /* flex-grow: 1 = takes remaining vertical space */
+    flex-grow: 1;
+}
+
+/* Technology tags container */
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Individual tech tag */
+.tech-tag {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ===== CV SECTION ===== */
+
+/* Main CV container */
+.cv-container {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 3rem;
+    margin: 3rem 0;
+}
+
+/* CV header section */
+.cv-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 2rem;
+}
+
+/* CV header title */
+.cv-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Professional title under name */
+.cv-title {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+/* Contact information layout */
+.cv-contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Individual contact item */
+.cv-contact span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* CV section container */
+.cv-section {
+    margin-bottom: 3rem;
+}
+
+/* CV section title */
+.cv-section-title {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+/* CV item (job, education, etc.) */
+.cv-item {
+    margin-bottom: 2rem;
+}
+
+/* Header of CV item (job title + date) */
+.cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+/* Job/position title */
+.cv-item h3 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+/* Date range styling */
+.cv-date {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Institution/company name */
+.cv-institution {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Description text */
+.cv-description {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Bullet list in CV */
+.cv-list {
+    list-style: none;
+    margin: 1rem 0;
+}
+
+/* List item */
+.cv-list li {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Custom bullet point */
+.cv-list li:before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+}
+
+/* Skills grid layout */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+/* Skill category container */
+.skill-category h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+/* Container for skill tags */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Individual skill tag */
+.skill-tags span {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* CV download section */
+.cv-download {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border-color);
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===== RESPONSIVE DESIGN (Mobile) ===== */
+/* 
+  @media queries = different styles for different screen sizes
+  Like having different code paths based on button pressed
+  768px = typical tablet size
+*/
+@media (max-width: 768px) {
+    /* Hero section: stack columns vertically */
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 2rem 0;
+    }
+
+    /* Smaller title on mobile */
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Tighter nav menu spacing */
+    .nav-menu {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+
+    /* Single column for projects */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Smaller CV padding */
+    .cv-container {
+        padding: 1.5rem;
+    }
+
+    /* Stack CV header items vertically */
+    .cv-item-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* Single column for skills */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Stack buttons vertically */
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    /* Center button content */
+    .btn {
+        justify-content: center;
+    }
+
+    /* Center social links */
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN (Small Mobile) ===== */
+/* 480px = small phone size */
+@media (max-width: 480px) {
+    /* Even smaller titles */
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    /* Very compact nav */
+    .nav-menu {
+        gap: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    /* Stack contact info vertically */
+    .cv-contact {
+        flex-direction: column;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+/* 
+  @media print = styles when printing/saving as PDF
+  Hide navigation, footer, buttons - just show content
+*/
+@media print {
+    /* Hide navigation when printing */
+    .navbar,
+    .footer,
+    .cta-buttons,
+    .theme-toggle {
+        display: none;
+    }
+
+    /* Remove CV container background */
+    .cv-container {
+        box-shadow: none;
+        background: transparent;
+    }
+
+    /* Print in black and white */
+    body {
+        background: white;
+        color: black;
+    }
 }
