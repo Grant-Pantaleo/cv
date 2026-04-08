@@ -21,11 +21,11 @@
 */
 :root {
     /* Primary color - main brand color */
-    --primary-color: #0066cc;
+    --primary-color: #016b52;
     /* Secondary color - complement */
-    --secondary-color: #00a3e0;
+    --secondary-color: #016b5d;
     /* Accent color - for highlights */
-    --accent-color: #ff6b35;
+    --accent-color: #016b68;
     
     /* Success, warning, danger colors */
     --success-color: #4caf50;
