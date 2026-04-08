@@ -53,7 +53,7 @@
   When body has class="dark-mode", these variables override the light theme
   Like an if statement: if(darkModeEnabled) { use these colors }
 */
-body.dark-mode {
+html.dark-mode {
     /* Dark background colors */
     --bg-primary: #1a1a1a;    /* Dark gray/black */
     --bg-secondary: #2d2d2d;  /* Slightly lighter dark gray */
