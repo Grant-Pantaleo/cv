@@ -1,0 +1,284 @@
+<!-- 
+  ===== CV.HTML =====
+  RESUME/CV PAGE - Shows your education, experience, skills, and achievements
+  This is like a structured database of your professional information
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Guilherme Pantaleo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- ===== NAVIGATION BAR ===== (Same as other pages) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">Guilherme Pantaleo</a>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+        <!-- CV is now active -->
+        <li><a href="cv.html" class="nav-link active">CV</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container">
+    <!-- 
+      ===== CV CONTAINER =====
+      Wrapper for all CV content
+      Like a struct containing all resume data
+    -->
+    <div class="cv-container">
+      
+      <!-- ===== CV HEADER ===== -->
+      <!-- Your name, title, and contact info -->
+      <section class="cv-header">
+        <!-- Your full name -->
+        <h1>Guilherme Pantaleo</h1>
+        
+        <!-- Your professional title -->
+        <p class="cv-title">Mechatronics Engineering Student</p>
+        
+        <!-- Contact information -->
+        <div class="cv-contact">
+          <!-- Email -->
+          <span><i class="fas fa-envelope"></i> guilherme@example.com</span>
+          
+          <!-- Phone -->
+          <span><i class="fas fa-phone"></i> +55 (XX) XXXX-XXXX</span>
+          
+          <!-- Location -->
+          <span><i class="fas fa-map-marker-alt"></i> São Paulo, Brazil</span>
+          
+          <!-- GitHub profile -->
+          <span><i class="fab fa-github"></i> github.com/Guilherme-Pantaleo</span>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ME SECTION ===== -->
+      <!-- Brief professional summary -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">About Me</h2>
+        <p>
+          Passionate mechatronics engineering student with a strong foundation in robotics, automation, 
+          and embedded systems. Experienced in designing and implementing innovative solutions that combine 
+          mechanical engineering, electronics, and software development. Committed to continuous learning and 
+          staying updated with the latest technologies in the field.
+        </p>
+      </section>
+
+      <!-- ===== EDUCATION SECTION ===== -->
+      <!-- Your degree and certifications -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Education</h2>
+        
+        <!-- Degree 1 -->
+        <div class="cv-item">
+          <!-- Header with job title and date -->
+          <div class="cv-item-header">
+            <!-- Degree name -->
+            <h3>Bachelor of Science in Mechatronics Engineering</h3>
+            <!-- Date range -->
+            <span class="cv-date">2022 - 2026</span>
+          </div>
+          
+          <!-- University name -->
+          <p class="cv-institution">University Name, São Paulo, Brazil</p>
+          
+          <!-- Additional details -->
+          <p class="cv-description">
+            Cumulative GPA: 8.5/10 | Relevant Coursework: Robotics, Embedded Systems, 
+            Control Systems, CAD, Electronics, Automation
+          </p>
+        </div>
+
+        <!-- Certifications -->
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <h3>Technical Certifications</h3>
+            <span class="cv-date">2023 - 2025</span>
+          </div>
+          
+          <!-- List of certifications -->
+          <ul class="cv-list">
+            <!-- Certification 1 -->
+            <li>Arduino Certified Associate - Arduino</li>
+            <!-- Certification 2 -->
+            <li>ROS Industrial Basic Training - Open Robotics</li>
+            <!-- Certification 3 -->
+            <li>Python for Data Science - Coursera</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== PROFESSIONAL EXPERIENCE SECTION ===== -->
+      <!-- Your work history -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Professional Experience</h2>
+        
+        <!-- Job 1 -->
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <!-- Job title -->
+            <h3>Robotics Intern</h3>
+            <!-- Employment dates -->
+            <span class="cv-date">Mar 2024 - Present</span>
+          </div>
+          
+          <!-- Company name -->
+          <p class="cv-institution">Tech Innovation Company, São Paulo, Brazil</p>
+          
+          <!-- Job responsibilities/achievements -->
+          <ul class="cv-list">
+            <li>Developed and programmed autonomous robotic systems using ROS and Python</li>
+            <li>Designed mechanical components using CAD software (Fusion 360)</li>
+            <li>Collaborated with cross-functional teams in robotics projects</li>
+          </ul>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <h3>Freelance Electronics Technician</h3>
+            <span class="cv-date">Jun 2023 - Feb 2024</span>
+          </div>
+          <p class="cv-institution">Self-employed</p>
+          <ul class="cv-list">
+            <li>Repaired and maintained various electronic and embedded systems</li>
+            <li>Designed and built custom Arduino-based projects for clients</li>
+            <li>Provided technical support and troubleshooting services</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS SECTION ===== -->
+      <!-- Your technical and soft skills organized by category -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Skills</h2>
+        
+        <!-- Skills grid displays categories side-by-side -->
+        <div class="skills-grid">
+          
+          <!-- Skill Category 1: Programming Languages -->
+          <div class="skill-category">
+            <h4>Programming Languages</h4>
+            <div class="skill-tags">
+              <span>Python</span>
+              <span>C++</span>
+              <span>Arduino</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+          
+          <!-- Skill Category 2: Robotics -->
+          <div class="skill-category">
+            <h4>Robotics & Automation</h4>
+            <div class="skill-tags">
+              <span>ROS</span>
+              <span>SLAM</span>
+              <span>Computer Vision</span>
+              <span>PLC Programming</span>
+            </div>
+          </div>
+          
+          <!-- Skill Category 3: Design -->
+          <div class="skill-category">
+            <h4>CAD & Design</h4>
+            <div class="skill-tags">
+              <span>Fusion 360</span>
+              <span>SolidWorks</span>
+              <span>AutoCAD</span>
+              <span>Prototyping</span>
+            </div>
+          </div>
+          
+          <!-- Skill Category 4: Hardware -->
+          <div class="skill-category">
+            <h4>Electronics & Hardware</h4>
+            <div class="skill-tags">
+              <span>Arduino</span>
+              <span>Raspberry Pi</span>
+              <span>ESP32</span>
+              <span>PCB Design</span>
+            </div>
+          </div>
+          
+          <!-- Skill Category 5: Tools -->
+          <div class="skill-category">
+            <h4>Tools & Platforms</h4>
+            <div class="skill-tags">
+              <span>Git</span>
+              <!-- Git = version control (like saving different versions of code) -->
+              <span>Linux</span>
+              <span>Docker</span>
+              <!-- Docker = containerization (like creating isolated software environments) -->
+              <span>MQTT</span>
+            </div>
+          </div>
+          
+          <!-- Skill Category 6: Soft Skills -->
+          <div class="skill-category">
+            <h4>Soft Skills</h4>
+            <div class="skill-tags">
+              <span>Problem Solving</span>
+              <span>Team Work</span>
+              <span>Communication</span>
+              <span>Project Management</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ACHIEVEMENTS SECTION ===== -->
+      <!-- Awards, recognitions, and accomplishments -->
+      <section class="cv-section">
+        <h2 class="cv-section-title">Achievements & Awards</h2>
+        
+        <!-- List of achievements -->
+        <ul class="cv-list">
+          <!-- Achievement 1 -->
+          <li><strong>1st Place - Robotics Competition</strong> (2024) - National Robotics Championship</li>
+          <!-- Achievement 2 -->
+          <li><strong>Excellence Award</strong> (2023) - University Engineering Department</li>
+          <!-- Achievement 3 -->
+          <li><strong>Project Recognition</strong> (2023) - Best IoT Project - University Expo</li>
+          <!-- Achievement 4 -->
+          <li><strong>Dean's List</strong> (2023, 2024) - Academic Excellence</li>
+        </ul>
+      </section>
+
+      <!-- ===== DOWNLOAD BUTTON ===== -->
+      <!-- Button to download/print CV as PDF -->
+      <section class="cv-download">
+        <!-- 
+          onclick="window.print()" 
+          = When clicked, opens the print dialog
+          = User can save as PDF using browser's print-to-PDF feature
+        -->
+        <button class="btn btn-primary" onclick="window.print()">
+          <i class="fas fa-download"></i> Download as PDF
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 Guilherme Pantaleo. All rights reserved.</p>
+  </footer>
+
+  <!-- Load JavaScript for interactivity -->
+  <script src="script.js"></script>
+</body>
+</html>
