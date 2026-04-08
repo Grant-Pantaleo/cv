@@ -1,56 +1,240 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name - Resume</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header>
-    <h1>Your Name</h1>
-    <p>Web Developer | Designer | Tech Enthusiast</p>
-  </header>
+<!-- 
+  ===== INDEX.HTML =====
+  This is the HOME PAGE of the portfolio website
+  
+  Think of this like the main structure of your Arduino code:
+  - <!DOCTYPE html> = #include statements (tells browser what language this is)
+  - <html> = int main() (the main container)
+  - <head> = where you declare variables and import libraries
+  - <body> = where your setup() and loop() code goes
+-->
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
+<!DOCTYPE html>
+<!-- Declares this is an HTML5 document -->
+<html lang="en">
+<!-- <html> = the root container (like curly braces { } in C++) -->
+<!-- lang="en" = language attribute (English) -->
+
+<head>
+  <!-- 
+    <head> section = Like #include statements and variable declarations in C++
+    Contains metadata, title, and imports
+  -->
+  
+  <!-- Character encoding - tells browser this is UTF-8 text -->
+  <meta charset="UTF-8">
+  
+  <!-- 
+    Viewport meta tag = tells mobile devices how to display the page
+    Similar to setting up Serial communication parameters in Arduino
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Page title - appears in browser tab -->
+  <title>Guilherme Pantaleo - Mechatronics Engineer</title>
+  
+  <!-- Link to external CSS file (style.css)
+       This is like importing a library: #include "style.h"
+  -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- 
+    Font Awesome icon library import
+    Provides icons like moon, star, github, linkedin, etc.
+    Similar to using external libraries like Servo.h in Arduino
+  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Main body content - everything visible on the page goes here -->
+  
+  <!-- ===== NAVIGATION BAR ===== -->
+  <!-- This is the top menu bar with Home, Projects, CV tabs -->
+  <nav class="navbar">
+    <!-- <nav> = semantic HTML tag for navigation -->
+    <!-- class="navbar" = CSS styling identifier (like variable name) -->
+    
+    <div class="nav-container">
+      <!-- Container div groups related elements together -->
+      
+      <!-- Logo/Brand section -->
+      <div class="nav-logo">
+        <!-- Link back to homepage -->
+        <a href="index.html">Guilherme Pantaleo</a>
+      </div>
+      
+      <!-- Navigation menu items -->
+      <ul class="nav-menu">
+        <!-- <ul> = unordered list (like an array) -->
+        <!-- <li> = list item (array element) -->
+        
+        <!-- Home link -->
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <!-- class="active" = currently selected page (CSS will highlight it) -->
+        
+        <!-- Projects link -->
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+        
+        <!-- CV link -->
+        <li><a href="cv.html" class="nav-link">CV</a></li>
+      </ul>
+      
+      <!-- Dark mode toggle button -->
+      <!-- 
+        This button switches between light and dark themes
+        Similar to digitalWrite(LED_PIN, HIGH) in Arduino - changes state
+      -->
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <!-- <button> = clickable element -->
+        <!-- id="themeToggle" = unique identifier (for JavaScript) -->
+        <!-- <i> = icon tag from Font Awesome -->
+        <i class="fas fa-moon"></i>
+        <!-- fa-moon = Font Awesome moon icon -->
+      </button>
+    </div>
   </nav>
 
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>Quick intro about yourself. Passion, interests, goals.</p>
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container">
+    <!-- <main> = semantic tag for main content -->
+    <!-- Similar to void loop() { } in Arduino -->
+    
+    <!-- ===== HERO SECTION ===== -->
+    <!-- Hero = large, prominent welcome section at top of page -->
+    <section class="hero">
+      <!-- <section> = logical grouping of related content -->
+      
+      <!-- Left side: text content -->
+      <div class="hero-content">
+        <!-- Main title/heading -->
+        <h1 class="hero-title">Guilherme Pantaleo</h1>
+        <!-- <h1> = heading level 1 (largest) -->
+        
+        <!-- Subtitle -->
+        <p class="hero-subtitle">Mechatronics Engineering Student</p>
+        <!-- <p> = paragraph of text -->
+        
+        <!-- Description paragraph -->
+        <p class="hero-description">
+          Passionate about robotics, automation, and innovative engineering solutions. 
+          Combining mechanical design, electronics, and software development to create 
+          cutting-edge mechatronic systems.
+        </p>
+        
+        <!-- ===== SOCIAL MEDIA LINKS ===== -->
+        <!-- Links to GitHub, LinkedIn, Twitter, Email -->
+        <div class="social-links">
+          <!-- GitHub link -->
+          <a href="https://github.com/Guilherme-Pantaleo" target="_blank" title="GitHub">
+            <!-- target="_blank" = opens link in new tab -->
+            <!-- title = tooltip text on hover -->
+            <i class="fab fa-github"></i>
+            <!-- Font Awesome GitHub icon -->
+          </a>
+          
+          <!-- LinkedIn link -->
+          <a href="https://linkedin.com/in/guilherme-pantaleo" target="_blank" title="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          
+          <!-- Twitter link -->
+          <a href="https://twitter.com/yourusername" target="_blank" title="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          
+          <!-- Email link -->
+          <a href="mailto:guilherme@example.com" title="Email">
+            <!-- mailto: = opens email client -->
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+        
+        <!-- ===== CALL-TO-ACTION BUTTONS ===== -->
+        <!-- Two buttons: "View My Work" and "Download CV" -->
+        <div class="cta-buttons">
+          <!-- Button 1: Link to Projects page -->
+          <a href="projects.html" class="btn btn-primary">View My Work</a>
+          <!-- class="btn btn-primary" = styling for primary button -->
+          
+          <!-- Button 2: Link to CV page -->
+          <a href="cv.html" class="btn btn-secondary">Download CV</a>
+          <!-- class="btn btn-secondary" = styling for secondary button -->
+        </div>
+      </div>
+
+      <!-- ===== RIGHT SIDE: ILLUSTRATION ===== -->
+      <!-- Decorative animated icons (like a UI visual element) -->
+      <div class="hero-illustration">
+        <!-- Floating icon 1: Microchip -->
+        <div class="floating-icon">
+          <i class="fas fa-microchip"></i>
+          <!-- Animation makes it float up and down -->
+        </div>
+        
+        <!-- Floating icon 2: Robot -->
+        <div class="floating-icon" style="animation-delay: 2s;">
+          <!-- style="animation-delay: 2s" = starts animation after 2 seconds delay -->
+          <!-- Similar to delay(2000) in Arduino -->
+          <i class="fas fa-robot"></i>
+        </div>
+        
+        <!-- Floating icon 3: Gears/Cogs -->
+        <div class="floating-icon" style="animation-delay: 4s;">
+          <i class="fas fa-cogs"></i>
+        </div>
+      </div>
     </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <ul>
-        <li><strong>Job Title</strong> @ Company – Dates<br />What you did.</li>
-        <li><strong>Job Title</strong> @ Company – Dates<br />What you did.</li>
-      </ul>
-    </section>
-
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>React</li>
-      </ul>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
-      <button onclick="downloadResume()">Download Resume</button>
+    <!-- ===== HIGHLIGHTS SECTION ===== -->
+    <!-- 
+      4 cards showing Education, Skills, Projects, Achievements
+      Like displaying sensor readings in a grid
+    -->
+    <section class="highlights">
+      <!-- Card 1: Education -->
+      <div class="highlight-card">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>Education</h3>
+        <p>Mechatronics Engineering degree with focus on robotics and automation</p>
+      </div>
+      
+      <!-- Card 2: Skills -->
+      <div class="highlight-card">
+        <i class="fas fa-wrench"></i>
+        <h3>Skills</h3>
+        <p>Robotics, CAD, Arduino, Python, C++, PLC programming, and more</p>
+      </div>
+      
+      <!-- Card 3: Projects -->
+      <div class="highlight-card">
+        <i class="fas fa-project-diagram"></i>
+        <h3>Projects</h3>
+        <p>Multiple innovative projects combining hardware and software</p>
+      </div>
+      
+      <!-- Card 4: Achievements -->
+      <div class="highlight-card">
+        <i class="fas fa-trophy"></i>
+        <h3>Achievements</h3>
+        <p>Recognition and awards in robotics competitions and engineering</p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2025 Your Name</p>
+  <!-- ===== FOOTER ===== -->
+  <!-- Bottom section with copyright info -->
+  <footer class="footer">
+    <p>&copy; 2026 Guilherme Pantaleo. All rights reserved.</p>
+    <!-- &copy; = HTML entity for © symbol -->
   </footer>
 
+  <!-- 
+    ===== JAVASCRIPT LINK =====
+    Import the script.js file for interactivity
+    Like #include "script.h" in C++
+  -->
   <script src="script.js"></script>
+  <!-- This makes the page interactive (dark mode, animations, etc.) -->
 </body>
 </html>
