@@ -1,0 +1,1675 @@
+
+<!DOCTYPE html>
+
+<!-- ==========================================================
+     GRANT PANTALEO | PERSONAL AND PROFESSIONAL PORTFOLIO
+     ==========================================================
+
+     FILE:        socials.html
+     VERSION:     1.0
+     LANGUAGE:    HTML5 and CSS3
+     PURPOSE:     Social media and professional connections
+     HOSTING:     GitHub Pages
+
+     RELATED FILES:
+
+     style.css       = Shared website appearance.
+     script.js       = Shared interactive functionality.
+     assets/images/  = Website branding.
+     assets/socials/ = Optional social media preview images.
+
+     CONTENT ORGANIZATION:
+
+     01. Website configuration
+     02. Social media styling
+     03. Website header and navigation
+     04. Page introduction
+     05. Social media profiles
+     06. Featured videos
+     07. Featured photographs
+     08. Professional inquiries
+     09. Website footer
+
+     PRIVACY:
+
+     Only publish social media accounts and contact
+     information intended for public access.
+
+     Comments are visible in the public HTML source.
+
+     ========================================================== -->
+
+<html lang="en-CA">
+
+<!-- ==========================================================
+     SECTION 01: WEBSITE CONFIGURATION
+     ========================================================== -->
+
+<head>
+
+    <!-- Support standard letters and special characters. -->
+    <meta charset="UTF-8">
+
+    <!-- Support desktop, tablet and mobile devices. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title. -->
+    <title>Grant Pantaleo | Socials</title>
+
+    <!-- Identify the website author. -->
+    <meta name="author" content="Grant Pantaleo">
+
+    <!-- Search engine description. -->
+    <meta name="description"
+          content="Connect with Grant Pantaleo and explore
+          his professional network, technical projects
+          and social media profiles.">
+
+    <!-- British Racing Green browser interface colour. -->
+    <meta name="theme-color" content="#004225">
+
+    <!-- Social media sharing information. -->
+    <meta property="og:title"
+          content="Grant Pantaleo | Socials">
+
+    <meta property="og:description"
+          content="Professional connections, technical
+          content and social media profiles.">
+
+    <meta property="og:type" content="website">
+
+    <!-- Original GP Machine Shop browser tab icon. -->
+    <link rel="icon"
+          type="image/png"
+          href="assets/images/gp-logo.png">
+
+    <!-- Load shared website styling. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load shared navigation and theme functionality. -->
+    <script src="script.js" defer></script>
+
+
+    <!-- ======================================================
+         SECTION 02: SOCIAL MEDIA SPECIFIC STYLING
+
+         These styles supplement style.css and apply only
+         to this page.
+
+         Theme-dependent colours use the existing website
+         variables to support light and dark mode.
+         ====================================================== -->
+
+    <style>
+
+        /* ==================================================
+           SECTION 02A: PLATFORM COLOURS
+           ================================================== */
+
+        :root {
+
+            /* Recognizable social media platform colours. */
+            --linkedin-blue: #0A66C2;
+            --youtube-red: #FF0000;
+            --instagram-purple: #C13584;
+            --instagram-orange: #F77737;
+            --instagram-violet: #833AB4;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02B: SOCIAL MEDIA CARD LAYOUT
+           ================================================== */
+
+        /* Arrange profile cards into responsive columns. */
+        .socials-grid {
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+            align-items: stretch;
+
+            gap: 24px;
+
+            margin-top: 32px;
+
+        }
+
+
+        /* Extend the shared social-card appearance. */
+        .social-card {
+
+            display: flex;
+            flex-direction: column;
+
+            position: relative;
+
+            /* Hide decorative elements outside the card. */
+            overflow: hidden;
+
+            /* Prevent long profile names from overflowing. */
+            min-width: 0;
+            overflow-wrap: anywhere;
+
+            padding-top: 32px;
+
+        }
+
+
+        /* Draw a coloured strip above each platform card. */
+        .social-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 5px;
+
+            background: var(--champagne-gold);
+
+        }
+
+
+        /* LinkedIn accent colour. */
+        .linkedin-card::before {
+
+            background: var(--linkedin-blue);
+
+        }
+
+
+        /* YouTube accent colour. */
+        .youtube-card::before {
+
+            background: var(--youtube-red);
+
+        }
+
+
+        /* Instagram gradient accent. */
+        .instagram-card::before {
+
+            background: linear-gradient(
+                90deg,
+                var(--instagram-orange),
+                var(--instagram-purple),
+                var(--instagram-violet)
+            );
+
+        }
+
+
+        /* ==================================================
+           SECTION 02C: SOCIAL MEDIA PLATFORM ICONS
+           ================================================== */
+
+        /* Shared icon container. */
+        .social-icon {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 64px;
+            height: 64px;
+
+            margin-bottom: 20px;
+
+            border-radius: 12px;
+
+            color: #FFFFFF;
+
+        }
+
+
+        /* Size the vector icons consistently. */
+        .social-icon svg {
+
+            width: 36px;
+            height: 36px;
+
+        }
+
+
+        /* Individual platform icon backgrounds. */
+        .linkedin-icon {
+
+            background: var(--linkedin-blue);
+
+        }
+
+        .youtube-icon {
+
+            background: var(--youtube-red);
+
+        }
+
+        .instagram-icon {
+
+            background: linear-gradient(
+                135deg,
+                var(--instagram-orange),
+                var(--instagram-purple),
+                var(--instagram-violet)
+            );
+
+        }
+
+
+        /* ==================================================
+           SECTION 02D: PROFILE INFORMATION
+           ================================================== */
+
+        /* Display the type of social media content. */
+        .social-category {
+
+            color: var(--accent-text) !important;
+
+            font-size: 0.78rem;
+            font-weight: 700;
+
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+
+        }
+
+
+        /* Display the profile or account name. */
+        .social-profile-name {
+
+            color: var(--text-primary) !important;
+
+            font-weight: 600;
+
+        }
+
+
+        /* Optional local screenshot of a public profile. */
+        .social-preview {
+
+            width: 100%;
+
+            aspect-ratio: 16 / 9;
+
+            /* Preserve the complete screenshot. */
+            object-fit: contain;
+
+            margin: 16px 0;
+
+            background: var(--surface-alt);
+
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-small);
+
+        }
+
+
+        /* Separate the profile action from its description. */
+        .social-actions {
+
+            margin-top: auto;
+
+            padding-top: 20px;
+
+        }
+
+
+        /* Make profile buttons fill the card width. */
+        .social-actions .button {
+
+            width: 100%;
+
+        }
+
+
+        /* LinkedIn profile button. */
+        .linkedin-button {
+
+            background: var(--linkedin-blue);
+            color: #FFFFFF;
+
+        }
+
+        .linkedin-button:hover {
+
+            background: #084E96;
+            color: #FFFFFF;
+
+        }
+
+
+        /* YouTube profile button. */
+        .youtube-button {
+
+            background: #C90000;
+            color: #FFFFFF;
+
+        }
+
+        .youtube-button:hover {
+
+            background: #A50000;
+            color: #FFFFFF;
+
+        }
+
+
+        /* Instagram profile button. */
+        .instagram-button {
+
+            background: #A52A70;
+            color: #FFFFFF;
+
+        }
+
+        .instagram-button:hover {
+
+            background: #832158;
+            color: #FFFFFF;
+
+        }
+
+
+        /* Use a clear focus outline for platform buttons. */
+        .social-actions .button:focus-visible {
+
+            outline: 3px solid var(--link-color);
+            outline-offset: 4px;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02E: UNAVAILABLE PROFILE PLACEHOLDERS
+
+           These are ordinary text panels rather than
+           clickable buttons.
+
+           This prevents visitors from opening invalid links.
+           ================================================== */
+
+        .social-pending {
+
+            padding: 12px 16px;
+
+            background: var(--surface-alt);
+            color: var(--text-secondary);
+
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-small);
+
+            font-size: 0.9rem;
+            font-weight: 500;
+
+            text-align: center;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02F: FEATURED VIDEO SECTION
+           ================================================== */
+
+        /* Arrange future video content into a grid. */
+        .video-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+
+            gap: 24px;
+
+            margin-top: 28px;
+
+        }
+
+
+        /* Individual video information card. */
+        .video-card {
+
+            padding: 20px;
+
+            background: var(--surface);
+
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+        }
+
+
+        /* Maintain the standard widescreen video ratio. */
+        .video-container {
+
+            position: relative;
+
+            width: 100%;
+            aspect-ratio: 16 / 9;
+
+            margin-bottom: 16px;
+
+            overflow: hidden;
+
+            background: #111111;
+
+            border-radius: var(--radius-small);
+
+        }
+
+
+        /* Make embedded videos fit their containers. */
+        .video-container iframe {
+
+            width: 100%;
+            height: 100%;
+
+            border: none;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02G: PHOTOGRAPH GALLERY
+           ================================================== */
+
+        /* Arrange future project photographs. */
+        .social-gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+
+            gap: 20px;
+
+            margin-top: 28px;
+
+        }
+
+
+        /* Individual gallery item. */
+        .gallery-item {
+
+            margin: 0;
+
+            overflow: hidden;
+
+            background: var(--surface);
+
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+
+        }
+
+
+        /* Maintain consistent photograph dimensions. */
+        .gallery-item img {
+
+            width: 100%;
+
+            aspect-ratio: 1 / 1;
+
+            object-fit: cover;
+
+        }
+
+
+        /* Display a description below each photograph. */
+        .gallery-item figcaption {
+
+            padding: 16px;
+
+            color: var(--text-secondary);
+
+            font-size: 0.9rem;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02H: PROFESSIONAL CONTACT PANEL
+           ================================================== */
+
+        /* Highlight the main professional contact area. */
+        .contact-panel {
+
+            max-width: 850px;
+
+            margin: 28px auto 0;
+
+            padding: clamp(24px, 5vw, 40px);
+
+            background: var(--surface);
+
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--champagne-gold);
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            text-align: center;
+
+        }
+
+
+        /* Arrange contact buttons. */
+        .contact-actions {
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 24px;
+
+        }
+
+
+        /* Small explanatory privacy text. */
+        .social-note {
+
+            color: var(--text-secondary);
+
+            font-size: 0.85rem;
+
+            margin-top: 20px;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02I: RESPONSIVE DESIGN
+           ================================================== */
+
+        @media (max-width: 480px) {
+
+            /* Stack the social media cards on narrow phones. */
+            .socials-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            /* Stack contact buttons vertically. */
+            .contact-actions {
+
+                flex-direction: column;
+
+            }
+
+            .contact-actions .button {
+
+                width: 100%;
+
+            }
+
+            /* Reduce icon dimensions on smaller screens. */
+            .social-icon {
+
+                width: 54px;
+                height: 54px;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 02J: PRINT STYLING
+           ================================================== */
+
+        @media print {
+
+            /* Hide decorative icons and embedded videos. */
+            .social-icon,
+            .video-container,
+            .social-preview {
+
+                display: none;
+
+            }
+
+            /* Keep individual profile cards together. */
+            .social-card,
+            .gallery-item {
+
+                break-inside: avoid;
+
+            }
+
+            /* Display active profile URLs in printed copies. */
+            .social-actions a {
+
+                display: block !important;
+
+                background: transparent !important;
+                color: black !important;
+
+                border: none;
+                padding: 0;
+
+            }
+
+            .social-actions a::after {
+
+                content: " (" attr(href) ")";
+
+                font-size: 9pt;
+
+                overflow-wrap: anywhere;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<!-- ==========================================================
+     SECTION 03: WEBSITE HEADER AND NAVIGATION
+     ========================================================== -->
+
+<body>
+
+    <!-- Accessibility shortcut for keyboard navigation. -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- Original GP logo acts as a homepage button. -->
+            <a href="index.html"
+               class="brand"
+               aria-label="Grant Pantaleo homepage">
+
+                <img src="assets/images/gp-logo.png"
+                     alt="GP Machine Shop logo"
+                     class="brand-logo"
+                     width="60"
+                     height="60">
+
+                <span class="brand-name">
+                    Grant Pantaleo
+                </span>
+
+            </a>
+
+
+            <!-- Mobile navigation menu button. -->
+            <button type="button"
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-controls="main-navigation"
+                    aria-expanded="false"
+                    hidden>
+
+                <span aria-hidden="true">&#9776;</span>
+
+            </button>
+
+
+            <!-- Shared website navigation. -->
+            <nav id="main-navigation"
+                 class="main-navigation"
+                 aria-label="Main navigation">
+
+                <ul class="nav-list">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="projects.html">Projects</a></li>
+
+                    <li>
+                        <a href="calculators.html">
+                            Calculators
+                        </a>
+                    </li>
+
+                    <li><a href="charts.html">Charts</a></li>
+
+                    <li>
+                        <a href="certifications.html">
+                            Certifications
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="achievements.html">
+                            Achievements
+                        </a>
+                    </li>
+
+                    <li><a href="cv.html">C.V.</a></li>
+
+                    <!-- Mark Socials as the current page. -->
+                    <li>
+                        <a href="socials.html"
+                           aria-current="page">
+                            Socials
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- Persistent light and dark mode control.
+
+                 These IDs match the shared script.js file. -->
+
+            <button type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch colour theme"
+                    aria-pressed="false"
+                    hidden>
+
+                <span id="theme-icon" aria-hidden="true">
+                    &#9790;
+                </span>
+
+                <span id="theme-label">Dark mode</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 04: PAGE INTRODUCTION
+         ====================================================== -->
+
+    <main id="main-content">
+
+        <section class="page-hero"
+                 aria-labelledby="page-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">
+
+                    Professional Network &amp; Online Presence
+
+                </p>
+
+                <h1 id="page-heading">
+
+                    Connect With Me
+
+                </h1>
+
+                <!-- Decorative champagne gold divider. -->
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <p class="page-description">
+
+                    Explore my professional network,
+                    technical projects and online presence.
+
+                </p>
+
+                <p class="page-description">
+
+                    This page provides a central location
+                    for connecting with me and following
+                    my professional and technical development.
+
+                </p>
+
+                <!-- Shortcuts to sections further down the page. -->
+                <div class="hero-actions">
+
+                    <a href="#social-profiles"
+                       class="button button-primary">
+
+                        Social Media Profiles
+
+                    </a>
+
+                    <a href="#contact"
+                       class="button button-secondary">
+
+                        Professional Inquiries
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 05: SOCIAL MEDIA PROFILES
+             ================================================== -->
+
+        <section id="social-profiles"
+                 class="section"
+                 aria-labelledby="profiles-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Online Platforms</p>
+
+                <h2 id="profiles-heading">
+
+                    Social Media Profiles
+
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <!-- Responsive social media card grid. -->
+                <div class="socials-grid">
+
+
+                    <!-- ======================================
+                         PROFILE 01: LINKEDIN
+                         ====================================== -->
+
+                    <article class="social-card linkedin-card"
+                             id="linkedin">
+
+                        <!-- Decorative LinkedIn-style icon.
+
+                             The SVG is hidden from screen
+                             readers because the platform
+                             name is already written below. -->
+
+                        <div class="social-icon linkedin-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="currentColor">
+
+                                <!-- Dot above the letter i. -->
+                                <circle cx="5" cy="5" r="2"/>
+
+                                <!-- Vertical letter i. -->
+                                <rect x="3" y="9"
+                                      width="4" height="12"/>
+
+                                <!-- Letter n. -->
+                                <path d="M10 9h4v2
+                                         c1-2 3-2 4-2
+                                         3 0 4 2 4 5v7h-4v-7
+                                         c0-2-1-2-2-2
+                                         s-2 1-2 3v6h-4z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <p class="social-category">
+
+                            Professional Networking
+
+                        </p>
+
+                        <h3>LinkedIn</h3>
+
+                        <!-- Public profile display name. -->
+                        <p class="social-profile-name">
+
+                            Grant Pantaleo
+
+                        </p>
+
+                        <p>
+
+                            Connect with me professionally
+                            and explore my academic background,
+                            technical experience, qualifications
+                            and professional development.
+
+                        </p>
+
+                        <ul>
+
+                            <li>Professional connections</li>
+
+                            <li>Education and qualifications</li>
+
+                            <li>Career development</li>
+
+                            <li>Technical accomplishments</li>
+
+                        </ul>
+
+
+                        <!-- OPTIONAL PROFILE PREVIEW
+
+                             Upload a privacy-reviewed screenshot
+                             of the public LinkedIn profile to:
+
+                             assets/socials/linkedin-preview.jpg
+
+                             Then uncomment the image below.
+
+                        <img src="assets/socials/linkedin-preview.jpg"
+                             alt="Preview of my LinkedIn profile"
+                             class="social-preview"
+                             loading="lazy">
+
+                        -->
+
+
+                        <!-- Active LinkedIn profile link.
+
+                             target="_blank" opens a new tab.
+
+                             rel="noopener noreferrer" provides
+                             additional security and privacy. -->
+
+                        <div class="social-actions">
+
+                            <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                               class="button linkedin-button"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Visit LinkedIn Profile &#8599;
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         PROFILE 02: YOUTUBE
+                         ====================================== -->
+
+                    <article class="social-card youtube-card"
+                             id="youtube">
+
+                        <!-- Decorative video play icon. -->
+                        <div class="social-icon youtube-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <!-- Rounded video outline. -->
+                                <rect x="2" y="5"
+                                      width="20" height="14"
+                                      rx="4"
+                                      fill="white"/>
+
+                                <!-- Play triangle. -->
+                                <path d="M10 8l6 4-6 4z"
+                                      fill="#FF0000"/>
+
+                            </svg>
+
+                        </div>
+
+                        <p class="social-category">
+
+                            Videos &amp; Demonstrations
+
+                        </p>
+
+                        <h3>YouTube</h3>
+
+                        <p class="social-profile-name">
+
+                            Profile details pending
+
+                        </p>
+
+                        <!-- Proposed content categories.
+                             These do not claim videos have
+                             already been published. -->
+
+                        <p>
+
+                            A future space for sharing
+                            technical videos, project
+                            demonstrations and hands-on
+                            engineering content.
+
+                        </p>
+
+                        <ul>
+
+                            <li>Machining and manufacturing</li>
+
+                            <li>Technical demonstrations</li>
+
+                            <li>Mechanical projects</li>
+
+                            <li>Electronics and repairs</li>
+
+                        </ul>
+
+
+                        <!-- OPTIONAL PROFILE PREVIEW
+
+                        <img src="assets/socials/youtube-preview.jpg"
+                             alt="Preview of my YouTube channel"
+                             class="social-preview"
+                             loading="lazy">
+
+                        -->
+
+
+                        <div class="social-actions">
+
+                            <!-- Non-clickable placeholder.
+                                 Remove this paragraph when
+                                 the channel link is available. -->
+
+                            <p class="social-pending">
+
+                                Profile link coming later
+
+                            </p>
+
+
+                            <!-- FUTURE YOUTUBE PROFILE LINK
+
+                                 Replace YOUR-CHANNEL-HANDLE
+                                 with your actual channel handle.
+
+                                 Remove the comment markers
+                                 after entering the correct URL.
+
+                            <a href="https://www.youtube.com/@YOUR-CHANNEL-HANDLE"
+                               class="button youtube-button"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Visit YouTube Channel &#8599;
+
+                            </a>
+
+                            -->
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         PROFILE 03: INSTAGRAM
+                         ====================================== -->
+
+                    <article class="social-card instagram-card"
+                             id="instagram">
+
+                        <!-- Decorative camera icon. -->
+                        <div class="social-icon instagram-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <!-- Camera body. -->
+                                <rect x="3" y="3"
+                                      width="18" height="18"
+                                      rx="5"/>
+
+                                <!-- Camera lens. -->
+                                <circle cx="12" cy="12" r="4"/>
+
+                                <!-- Camera indicator. -->
+                                <circle cx="17.5" cy="6.5"
+                                        r="1"
+                                        fill="currentColor"
+                                        stroke="none"/>
+
+                            </svg>
+
+                        </div>
+
+                        <p class="social-category">
+
+                            Photography &amp; Project Updates
+
+                        </p>
+
+                        <h3>Instagram</h3>
+
+                        <p class="social-profile-name">
+
+                            Profile details pending
+
+                        </p>
+
+                        <p>
+
+                            A future space for sharing
+                            photographs of technical projects,
+                            personal builds and other interests.
+
+                        </p>
+
+                        <ul>
+
+                            <li>Project photographs</li>
+
+                            <li>Workshop activities</li>
+
+                            <li>Personal technical interests</li>
+
+                            <li>Behind-the-scenes content</li>
+
+                        </ul>
+
+
+                        <!-- OPTIONAL PROFILE PREVIEW
+
+                        <img src="assets/socials/instagram-preview.jpg"
+                             alt="Preview of my Instagram profile"
+                             class="social-preview"
+                             loading="lazy">
+
+                        -->
+
+
+                        <div class="social-actions">
+
+                            <!-- Non-clickable placeholder. -->
+                            <p class="social-pending">
+
+                                Profile link coming later
+
+                            </p>
+
+
+                            <!-- FUTURE INSTAGRAM PROFILE LINK
+
+                                 Replace YOUR-USERNAME with
+                                 your actual Instagram username.
+
+                            <a href="https://www.instagram.com/YOUR-USERNAME/"
+                               class="button instagram-button"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Visit Instagram Profile &#8599;
+
+                            </a>
+
+                            -->
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 06: FEATURED YOUTUBE VIDEOS
+
+             This section is hidden until actual videos
+             are available.
+
+             To activate it:
+
+             1. Remove the hidden attribute from the section.
+             2. Uncomment the example video card.
+             3. Enter the correct public YouTube video ID.
+             4. Update the video title and description.
+
+             Only embed videos that permit embedding.
+
+             Embedded videos involve connections to YouTube,
+             so consider using ordinary links if you want
+             to avoid third-party embedded content.
+             ================================================== -->
+
+        <section id="featured-videos"
+                 class="section interests-section"
+                 aria-labelledby="videos-heading"
+                 hidden>
+
+            <div class="container">
+
+                <p class="eyebrow">Technical Media</p>
+
+                <h2 id="videos-heading">
+
+                    Featured Videos
+
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <p class="page-description">
+
+                    Selected technical videos and
+                    project demonstrations.
+
+                </p>
+
+                <div class="video-grid">
+
+
+                    <!-- FUTURE YOUTUBE VIDEO CARD
+
+                    <article class="video-card">
+
+                        <div class="video-container">
+
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                                title="Technical project demonstration"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+
+                        </div>
+
+                        <h3>Video Title</h3>
+
+                        <p>
+                            Description of the technical
+                            project or demonstration.
+                        </p>
+
+                        <a href="https://www.youtube.com/watch?v=VIDEO_ID"
+                           class="text-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Watch on YouTube &#8599;
+
+                        </a>
+
+                    </article>
+
+                    -->
+
+
+                    <!-- Copy the video card above for each
+                         additional featured video. -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 07: FEATURED PHOTOGRAPHS
+
+             This section is hidden until photographs
+             are uploaded.
+
+             Local photographs are used instead of an
+             automatically refreshed Instagram feed.
+
+             This avoids the need for an Instagram API key
+             or a paid social media feed service.
+
+             To activate this section:
+
+             1. Upload an approved photograph.
+             2. Uncomment the gallery item.
+             3. Update the photograph path and caption.
+             4. Remove the section's hidden attribute.
+             ================================================== -->
+
+        <section id="featured-photographs"
+                 class="section"
+                 aria-labelledby="photographs-heading"
+                 hidden>
+
+            <div class="container">
+
+                <p class="eyebrow">Visual Portfolio</p>
+
+                <h2 id="photographs-heading">
+
+                    Featured Photographs
+
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <div class="social-gallery">
+
+
+                    <!-- FUTURE GALLERY ITEM
+
+                    <figure class="gallery-item">
+
+                        <img src="assets/socials/project-photo-01.jpg"
+                             alt="Description of the technical project"
+                             width="800"
+                             height="800"
+                             loading="lazy">
+
+                        <figcaption>
+
+                            Description of the photograph
+                            and associated project.
+
+                        </figcaption>
+
+                    </figure>
+
+                    -->
+
+
+                    <!-- Copy the gallery item above for
+                         additional photographs. -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 08: PROFESSIONAL INQUIRIES
+             ================================================== -->
+
+        <section id="contact"
+                 class="section interests-section"
+                 aria-labelledby="contact-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Professional Contact</p>
+
+                <h2 id="contact-heading">
+
+                    Professional Inquiries
+
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <div class="contact-panel">
+
+                    <h3>Let's Connect</h3>
+
+                    <p>
+
+                        I welcome professional connections,
+                        technical discussions and inquiries
+                        related to my qualifications,
+                        projects and interests.
+
+                    </p>
+
+                    <p>
+
+                        My primary public professional
+                        contact channel is LinkedIn.
+
+                    </p>
+
+
+                    <!-- Approved general public location. -->
+                    <p class="location">
+
+                        Mississauga, Ontario, Canada
+
+                    </p>
+
+
+                    <!-- Main contact options. -->
+                    <div class="contact-actions">
+
+                        <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                           class="button button-primary"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Connect on LinkedIn &#8599;
+
+                        </a>
+
+                        <a href="cv.html"
+                           class="button button-secondary">
+
+                            View My C.V.
+
+                        </a>
+
+
+                        <!-- FUTURE PROFESSIONAL EMAIL
+
+                             Only activate this link when an
+                             email address has been approved
+                             for public distribution.
+
+                             Replace both the mailto address
+                             and the displayed text.
+
+                        <a href="mailto:YOUR-PUBLIC-EMAIL"
+                           class="button button-secondary">
+
+                            Send an Email
+
+                        </a>
+
+                        -->
+
+                    </div>
+
+                    <p class="social-note">
+
+                        Personal contact information is
+                        intentionally kept private.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             ADDITIONAL PORTFOLIO NAVIGATION
+             ================================================== -->
+
+        <section class="section connect-section"
+                 aria-labelledby="explore-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Explore My Portfolio</p>
+
+                <h2 id="explore-heading">
+
+                    Learn More About My Work
+
+                </h2>
+
+                <p>
+
+                    Explore my technical projects,
+                    professional qualifications,
+                    achievements and engineering resources.
+
+                </p>
+
+                <div class="contact-actions">
+
+                    <a href="projects.html"
+                       class="button button-primary">
+
+                        View Projects
+
+                    </a>
+
+                    <a href="achievements.html"
+                       class="button button-secondary">
+
+                        View Achievements
+
+                    </a>
+
+                    <a href="calculators.html"
+                       class="button button-secondary">
+
+                        Technical Calculators
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 09: WEBSITE FOOTER
+         ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- Original GP branding. -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   aria-label="Return to homepage">
+
+                    <img src="assets/images/gp-logo.png"
+                         alt="GP Machine Shop logo"
+                         class="footer-logo"
+                         width="48"
+                         height="48"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-name">
+
+                    Grant Pantaleo
+
+                </p>
+
+                <p>
+
+                    Mississauga, Ontario, Canada
+
+                </p>
+
+            </div>
+
+
+            <!-- Secondary website navigation. -->
+            <nav class="footer-navigation"
+                 aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="projects.html">Projects</a>
+
+                <a href="cv.html">C.V.</a>
+
+                <a href="socials.html">Socials</a>
+
+            </nav>
+
+
+            <!-- External social media links. -->
+            <div class="footer-socials">
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    LinkedIn &#8599;
+
+                </a>
+
+                <!-- Add confirmed YouTube and Instagram
+                     profile links here in the future.
+
+                     For consistency, update the footers
+                     of the other website pages as well. -->
+
+            </div>
+
+
+            <!-- Shared JavaScript updates the copyright year. -->
+            <p class="copyright">
+
+                &copy; <span id="current-year">2026</span>
+                Grant Pantaleo.
+
+            </p>
+
+
+            <!-- Return to the beginning of the webpage. -->
+            <a href="#main-content"
+               class="back-to-top">
+
+                Back to top &uarr;
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Display a notice if JavaScript is disabled. -->
+    <noscript>
+
+        <p class="noscript-message">
+
+            JavaScript is disabled. Social media links
+            remain available, but some interactive
+            website features may not function.
+
+        </p>
+
+    </noscript>
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF FILE: socials.html
+     ========================================================== -->
