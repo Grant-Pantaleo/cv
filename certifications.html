@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+
+<!-- ==========================================================
+     GRANT PANTALEO | PERSONAL AND PROFESSIONAL PORTFOLIO
+     ==========================================================
+
+     FILE:        certifications.html
+     VERSION:     1.0
+     LANGUAGE:    HTML5
+     PURPOSE:     Display certifications and qualifications
+     HOSTING:     GitHub Pages
+
+     RELATED FILES:
+
+     style.css              = Shared website appearance.
+     script.js              = Shared interactive functionality.
+     assets/certifications/ = Optional credential documents.
+     assets/images/         = Website branding.
+
+     PRIVACY REQUIREMENTS:
+
+     Do not publish driver's licence numbers, credential
+     identification numbers, signatures, dates of birth,
+     residential addresses or unredacted personal documents.
+
+     Only publish qualifications that have been obtained.
+
+     Comments are not displayed on the website, but they
+     remain visible in the public HTML source code.
+
+     ========================================================== -->
+
+<html lang="en-CA">
+
+<!-- ==========================================================
+     SECTION 01: WEBSITE CONFIGURATION
+     ========================================================== -->
+
+<head>
+
+    <!-- Enable standard characters and special symbols. -->
+    <meta charset="UTF-8">
+
+    <!-- Support desktop, tablet and mobile devices. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title. -->
+    <title>Grant Pantaleo | Certifications</title>
+
+    <!-- Identify the website author. -->
+    <meta name="author" content="Grant Pantaleo">
+
+    <!-- Description used by search engines. -->
+    <meta name="description"
+          content="Explore Grant Pantaleo's workplace safety
+          training, first aid certifications and additional
+          professional qualifications.">
+
+    <!-- British Racing Green browser interface colour. -->
+    <meta name="theme-color" content="#004225">
+
+    <!-- Social media sharing information. -->
+    <meta property="og:title"
+          content="Grant Pantaleo | Certifications">
+
+    <meta property="og:description"
+          content="Workplace safety, professional training
+          and personal qualifications.">
+
+    <meta property="og:type" content="website">
+
+    <!-- Use the original GP logo as the browser favicon. -->
+    <link rel="icon"
+          type="image/png"
+          href="assets/images/gp-logo.png">
+
+    <!-- Load the shared website stylesheet. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load shared navigation and theme functionality. -->
+    <script src="script.js" defer></script>
+
+
+    <!-- ======================================================
+         SECTION 02: CERTIFICATION-SPECIFIC STYLING
+
+         These styles supplement style.css.
+
+         All colours use the shared website variables so
+         the cards automatically support light and dark mode.
+         ====================================================== -->
+
+    <style>
+
+        /* Arrange credentials in responsive columns. */
+        .certifications-grid {
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+
+            gap: 24px;
+
+        }
+
+
+        /* Customize the shared certification card. */
+        .certification-card {
+
+            display: flex;
+            flex-direction: column;
+
+            /* Gold accent above each credential. */
+            border-top: 3px solid var(--champagne-gold);
+
+            /* Prevent long content from overflowing. */
+            min-width: 0;
+            overflow-wrap: anywhere;
+
+        }
+
+
+        /* Container for each credential's decorative icon. */
+        .credential-icon {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 60px;
+            height: 60px;
+
+            margin-bottom: 20px;
+
+            background: var(--surface-alt);
+            color: var(--heading-color);
+
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+
+        }
+
+
+        /* Set the dimensions of the SVG icons. */
+        .credential-icon svg {
+
+            width: 32px;
+            height: 32px;
+
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+
+            stroke-linecap: round;
+            stroke-linejoin: round;
+
+        }
+
+
+        /* Display the date each credential was obtained. */
+        .certification-date {
+
+            color: var(--accent-text) !important;
+
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+
+            letter-spacing: 0.04em;
+
+        }
+
+
+        /* Display the organization that issued a credential. */
+        .certification-issuer {
+
+            font-weight: 600;
+            color: var(--text-primary) !important;
+
+        }
+
+
+        /* Group credential metadata. */
+        .credential-metadata {
+
+            margin-top: auto;
+            margin-bottom: 0;
+
+            padding-top: 16px;
+
+            border-top: 1px solid var(--border-color);
+
+        }
+
+
+        /* Style the metadata labels. */
+        .credential-metadata dt {
+
+            font-size: 0.8rem;
+            font-weight: 600;
+
+            color: var(--text-secondary);
+
+        }
+
+
+        /* Style the metadata values. */
+        .credential-metadata dd {
+
+            margin: 4px 0 14px;
+
+            font-size: 0.95rem;
+
+        }
+
+
+        /* Remove spacing after the final metadata item. */
+        .credential-metadata dd:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        /* Style optional future certificate photographs. */
+        .certificate-image {
+
+            width: 100%;
+            height: auto;
+
+            margin-top: 20px;
+            margin-bottom: 20px;
+
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-small);
+
+            object-fit: contain;
+
+        }
+
+
+        /* Style certificate document and verification links. */
+        .credential-actions {
+
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 12px;
+            margin-top: 20px;
+
+        }
+
+
+        /* Provide a highlighted informational panel. */
+        .credential-notice {
+
+            padding: 24px;
+
+            background: var(--surface-alt);
+
+            border-left: 4px solid var(--champagne-gold);
+            border-radius: var(--radius-small);
+
+        }
+
+
+        /* Remove unnecessary space below notice text. */
+        .credential-notice p:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        /* Keep individual cards together when printing. */
+        @media print {
+
+            .certification-card {
+
+                break-inside: avoid;
+
+            }
+
+            .credential-actions {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<!-- ==========================================================
+     SECTION 03: WEBSITE BODY AND HEADER
+     ========================================================== -->
+
+<body>
+
+    <!-- Allow keyboard users to bypass navigation. -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- ==============================================
+                 SECTION 03A: GP LOGO AND HOMEPAGE BUTTON
+                 ============================================== -->
+
+            <a href="index.html"
+               class="brand"
+               aria-label="Grant Pantaleo homepage">
+
+                <!-- Original GP Machine Shop logo. -->
+                <img src="assets/images/gp-logo.png"
+                     alt="GP Machine Shop logo"
+                     class="brand-logo"
+                     width="60"
+                     height="60">
+
+                <!-- Website owner's name. -->
+                <span class="brand-name">
+                    Grant Pantaleo
+                </span>
+
+            </a>
+
+
+            <!-- ==============================================
+                 SECTION 03B: MOBILE NAVIGATION BUTTON
+
+                 The shared JavaScript activates this button
+                 when interactive navigation is available.
+                 ============================================== -->
+
+            <button type="button"
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-controls="main-navigation"
+                    aria-expanded="false"
+                    hidden>
+
+                <span aria-hidden="true">&#9776;</span>
+
+            </button>
+
+
+            <!-- ==============================================
+                 SECTION 03C: MAIN NAVIGATION
+                 ============================================== -->
+
+            <nav id="main-navigation"
+                 class="main-navigation"
+                 aria-label="Main navigation">
+
+                <ul class="nav-list">
+
+                    <!-- Homepage. -->
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <!-- Technical project portfolio. -->
+                    <li>
+                        <a href="projects.html">Projects</a>
+                    </li>
+
+                    <!-- Interactive engineering calculators. -->
+                    <li>
+                        <a href="calculators.html">
+                            Calculators
+                        </a>
+                    </li>
+
+                    <!-- Technical reference library. -->
+                    <li>
+                        <a href="charts.html">Charts</a>
+                    </li>
+
+                    <!-- Identify Certifications as the
+                         currently active website page. -->
+                    <li>
+                        <a href="certifications.html"
+                           aria-current="page">
+                            Certifications
+                        </a>
+                    </li>
+
+                    <!-- Awards and accomplishments. -->
+                    <li>
+                        <a href="achievements.html">
+                            Achievements
+                        </a>
+                    </li>
+
+                    <!-- Curriculum vitae. -->
+                    <li>
+                        <a href="cv.html">C.V.</a>
+                    </li>
+
+                    <!-- Social media profiles. -->
+                    <li>
+                        <a href="socials.html">Socials</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- ==============================================
+                 SECTION 03D: LIGHT AND DARK MODE
+
+                 The shared JavaScript remembers the selected
+                 theme when navigating between website pages.
+                 ============================================== -->
+
+            <button type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch colour theme"
+                    aria-pressed="false"
+                    hidden>
+
+                <!-- JavaScript updates the sun or moon icon. -->
+                <span id="theme-icon" aria-hidden="true">
+                    &#9790;
+                </span>
+
+                <!-- JavaScript updates the button label. -->
+                <span id="theme-label">Dark mode</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 04: PAGE INTRODUCTION
+         ====================================================== -->
+
+    <main id="main-content">
+
+        <section class="page-hero"
+                 aria-labelledby="page-heading">
+
+            <div class="container">
+
+                <!-- Small introductory heading. -->
+                <p class="eyebrow">
+                    Professional Qualifications
+                </p>
+
+                <!-- Main page title. -->
+                <h1 id="page-heading">
+                    Certifications &amp; Qualifications
+                </h1>
+
+                <!-- Decorative champagne gold divider. -->
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <!-- Explain the purpose of this page. -->
+                <p class="page-description">
+
+                    A collection of my workplace safety
+                    training, first aid certifications
+                    and additional qualifications.
+
+                </p>
+
+                <p class="page-description">
+
+                    These credentials reflect my commitment
+                    to workplace safety, professional
+                    development and continuous learning.
+
+                </p>
+
+                <!-- Shortcuts to the credential categories. -->
+                <div class="hero-actions">
+
+                    <a href="#workplace-safety"
+                       class="button button-primary">
+
+                        Workplace Safety
+
+                    </a>
+
+                    <a href="#additional-qualifications"
+                       class="button button-secondary">
+
+                        Additional Qualifications
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 05: WORKPLACE SAFETY AND FIRST AID
+
+             This section contains completed workplace safety
+             and emergency response training.
+
+             Dates indicate when training was obtained.
+             They do not automatically establish current
+             validity or expiry dates.
+             ================================================== -->
+
+        <section id="workplace-safety"
+                 class="section"
+                 aria-labelledby="safety-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    Safety &amp; Emergency Preparedness
+                </p>
+
+                <h2 id="safety-heading">
+                    Workplace Safety &amp; First Aid
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <!-- Responsive certification grid. -->
+                <div class="certifications-grid">
+
+
+                    <!-- ======================================
+                         CERTIFICATION 01: WORKING AT HEIGHTS
+                         ====================================== -->
+
+                    <article class="certification-card"
+                             id="working-at-heights">
+
+                        <!-- Original decorative hard hat icon.
+
+                             SVG creates a sharp vector image
+                             without requiring an image file. -->
+
+                        <div class="credential-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <!-- Helmet shell. -->
+                                <path d="M4 16v-3a8 8 0 0 1 16 0v3"/>
+
+                                <!-- Helmet rim. -->
+                                <path d="M2 16h20v3H2z"/>
+
+                                <!-- Reinforced top section. -->
+                                <path d="M10 5v7M14 5v7"/>
+
+                            </svg>
+
+                        </div>
+
+                        <!-- Credential category. -->
+                        <p class="card-number">
+                            01 | Workplace Safety
+                        </p>
+
+                        <!-- Credential title. -->
+                        <h3>Working at Heights</h3>
+
+                        <!-- Training organization. -->
+                        <p class="certification-issuer">
+                            Infrastructure Health &amp;
+                            Safety Association (IHSA)
+                        </p>
+
+                        <!-- Date obtained.
+
+                             The datetime attribute provides
+                             a machine-readable date. -->
+
+                        <p class="certification-date">
+
+                            <time datetime="2025-11">
+                                November 2025
+                            </time>
+
+                        </p>
+
+                        <!-- General description of the training. -->
+                        <p>
+
+                            Workplace safety training related
+                            to recognizing fall hazards and
+                            understanding fall prevention
+                            and protection practices.
+
+                        </p>
+
+
+                        <!-- Credential details.
+
+                             A description list pairs a label
+                             with its corresponding value. -->
+
+                        <dl class="credential-metadata">
+
+                            <dt>Category</dt>
+                            <dd>Occupational Health &amp; Safety</dd>
+
+                            <dt>Training Provider</dt>
+                            <dd>IHSA</dd>
+
+                            <dt>Current Validity</dt>
+                            <dd>Not independently verified</dd>
+
+                        </dl>
+
+
+                        <!-- OPTIONAL CERTIFICATE IMAGE
+
+                             Uncomment the image element only
+                             after uploading a redacted copy
+                             of the certificate.
+
+                        <img src="assets/certifications/working-at-heights.jpg"
+                             alt="Redacted Working at Heights certificate"
+                             class="certificate-image"
+                             loading="lazy">
+
+                        -->
+
+
+                        <!-- OPTIONAL DOCUMENT LINK
+
+                             Uncomment only after uploading
+                             the appropriate redacted PDF.
+
+                        <div class="credential-actions">
+
+                            <a href="assets/certifications/working-at-heights.pdf"
+                               class="button button-secondary"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                View Certificate
+
+                            </a>
+
+                        </div>
+
+                        -->
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CERTIFICATION 02: FIRST AID AND CPR
+                         ====================================== -->
+
+                    <article class="certification-card"
+                             id="first-aid-cpr">
+
+                        <!-- Decorative heart and pulse icon. -->
+                        <div class="credential-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <!-- Heart outline. -->
+                                <path d="M12 21
+                                         C9 18 2 13 2 8
+                                         C2 2 9 1 12 6
+                                         C15 1 22 2 22 8
+                                         C22 13 15 18 12 21Z"/>
+
+                                <!-- Pulse line. -->
+                                <path d="M4 12h4l2-4
+                                         3 8 2-4h5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <p class="card-number">
+                            02 | Emergency Response
+                        </p>
+
+                        <h3>CPR &amp; AED First Aid — Level C</h3>
+
+                        <!-- The issuing organization has not
+                             yet been confirmed. -->
+
+                        <p class="certification-issuer">
+                            First Aid &amp; Resuscitation Training
+                        </p>
+
+                        <p class="certification-date">
+
+                            <time datetime="2025-04">
+                                April 2025
+                            </time>
+
+                        </p>
+
+                        <p>
+
+                            Training in first aid,
+                            cardiopulmonary resuscitation
+                            (CPR) and the use of an automated
+                            external defibrillator (AED).
+
+                        </p>
+
+                        <dl class="credential-metadata">
+
+                            <dt>Category</dt>
+                            <dd>First Aid &amp; Emergency Response</dd>
+
+                            <dt>Qualification Level</dt>
+                            <dd>Level C</dd>
+
+                            <dt>Current Validity</dt>
+                            <dd>Not independently verified</dd>
+
+                        </dl>
+
+
+                        <!-- OPTIONAL CERTIFICATE IMAGE
+
+                        <img src="assets/certifications/first-aid-cpr.jpg"
+                             alt="Redacted First Aid and CPR certificate"
+                             class="certificate-image"
+                             loading="lazy">
+
+                        -->
+
+
+                        <!-- OPTIONAL CERTIFICATE PDF
+
+                        <div class="credential-actions">
+
+                            <a href="assets/certifications/first-aid-cpr.pdf"
+                               class="button button-secondary"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                View Certificate
+
+                            </a>
+
+                        </div>
+
+                        -->
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 06: ADDITIONAL QUALIFICATIONS
+
+             Qualifications that do not fall directly under
+             industrial workplace safety are displayed here.
+             ================================================== -->
+
+        <section id="additional-qualifications"
+                 class="section interests-section"
+                 aria-labelledby="additional-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    Supporting Qualifications
+                </p>
+
+                <h2 id="additional-heading">
+                    Additional Qualifications
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <div class="certifications-grid">
+
+
+                    <!-- ======================================
+                         QUALIFICATION 03: DRIVER'S LICENCE
+                         ====================================== -->
+
+                    <article class="certification-card"
+                             id="drivers-licence">
+
+                        <!-- Decorative automobile icon. -->
+                        <div class="credential-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <!-- Vehicle body. -->
+                                <path d="M3 12l2-6h14l2 6
+                                         v7H3z"/>
+
+                                <!-- Windshield boundary. -->
+                                <path d="M3 12h18"/>
+
+                                <!-- Headlights. -->
+                                <path d="M6 15h2M16 15h2"/>
+
+                                <!-- Wheels. -->
+                                <path d="M5 19v2M19 19v2"/>
+
+                            </svg>
+
+                        </div>
+
+                        <p class="card-number">
+                            03 | Transportation
+                        </p>
+
+                        <h3>Ontario Class G Driver's Licence</h3>
+
+                        <p class="certification-issuer">
+                            Province of Ontario
+                        </p>
+
+                        <p class="certification-date">
+
+                            <time datetime="2025-04">
+                                April 2025
+                            </time>
+
+                        </p>
+
+                        <p>
+
+                            Full Class G driver's licence
+                            obtained in Ontario.
+
+                        </p>
+
+                        <dl class="credential-metadata">
+
+                            <dt>Licence Class</dt>
+                            <dd>G</dd>
+
+                            <dt>Jurisdiction</dt>
+                            <dd>Ontario, Canada</dd>
+
+                            <dt>Documentation</dt>
+                            <dd>Not publicly displayed</dd>
+
+                        </dl>
+
+                        <!-- PRIVACY NOTICE:
+
+                             Do not upload a photograph or PDF
+                             of a driver's licence to a public
+                             GitHub repository.
+
+                             A licence contains sensitive
+                             personal information. -->
+
+                    </article>
+
+
+                    <!-- ======================================
+                         QUALIFICATION 04: BRONZE MEDALLION
+                         ====================================== -->
+
+                    <article class="certification-card"
+                             id="bronze-medallion">
+
+                        <!-- Decorative aquatic safety icon. -->
+                        <div class="credential-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <!-- Three water waves. -->
+                                <path d="M2 7
+                                         c3-3 7 3 10 0
+                                         s7-3 10 0"/>
+
+                                <path d="M2 12
+                                         c3-3 7 3 10 0
+                                         s7-3 10 0"/>
+
+                                <path d="M2 17
+                                         c3-3 7 3 10 0
+                                         s7-3 10 0"/>
+
+                            </svg>
+
+                        </div>
+
+                        <p class="card-number">
+                            04 | Aquatic Safety
+                        </p>
+
+                        <h3>Bronze Medallion</h3>
+
+                        <p class="certification-issuer">
+                            Aquatic Safety &amp; Lifesaving
+                        </p>
+
+                        <p class="certification-date">
+
+                            <time datetime="2023-08">
+                                August 2023
+                            </time>
+
+                        </p>
+
+                        <p>
+
+                            Aquatic safety and lifesaving
+                            qualification emphasizing
+                            water safety and rescue knowledge.
+
+                        </p>
+
+                        <dl class="credential-metadata">
+
+                            <dt>Category</dt>
+                            <dd>Aquatic Safety</dd>
+
+                            <dt>Qualification</dt>
+                            <dd>Bronze Medallion</dd>
+
+                            <dt>Current Validity</dt>
+                            <dd>Not independently verified</dd>
+
+                        </dl>
+
+
+                        <!-- OPTIONAL CERTIFICATE IMAGE
+
+                        <img src="assets/certifications/bronze-medallion.jpg"
+                             alt="Redacted Bronze Medallion certificate"
+                             class="certificate-image"
+                             loading="lazy">
+
+                        -->
+
+
+                        <!-- OPTIONAL CERTIFICATE PDF
+
+                        <div class="credential-actions">
+
+                            <a href="assets/certifications/bronze-medallion.pdf"
+                               class="button button-secondary"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                View Certificate
+
+                            </a>
+
+                        </div>
+
+                        -->
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 07: PROFESSIONAL DEVELOPMENT
+
+             This section explains the purpose of maintaining
+             an ongoing record of qualifications.
+
+             Only completed qualifications should be added
+             to the certification cards above.
+             ================================================== -->
+
+        <section class="section"
+                 aria-labelledby="development-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    Continuous Learning
+                </p>
+
+                <h2 id="development-heading">
+                    Professional Development
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <p class="page-description">
+
+                    I am committed to continuing my technical
+                    education and developing my knowledge
+                    in machining, manufacturing, mechanical
+                    systems, electrical systems and
+                    industrial controls.
+
+                </p>
+
+                <p class="page-description">
+
+                    Additional certifications and qualifications
+                    will be added to this portfolio as they
+                    are obtained.
+
+                </p>
+
+                <!-- Link to the academic and technical history. -->
+                <a href="cv.html"
+                   class="button button-primary">
+
+                    View My C.V.
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 08: CREDENTIAL VERIFICATION
+             ================================================== -->
+
+        <section class="section interests-section"
+                 aria-labelledby="verification-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    Documentation &amp; Verification
+                </p>
+
+                <h2 id="verification-heading">
+                    Credential Verification
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <div class="credential-notice">
+
+                    <h3>Certification Records</h3>
+
+                    <p>
+
+                        The qualifications listed on this page
+                        represent training and credentials
+                        obtained on the dates indicated.
+
+                        Current validity, renewal requirements
+                        and expiry dates should be verified
+                        where applicable.
+
+                    </p>
+
+                    <p>
+
+                        Personal identification numbers and
+                        sensitive credential information
+                        are not published on this website.
+
+                    </p>
+
+                    <p>
+
+                        Supporting documentation may be
+                        requested through my professional
+                        contact channels.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 09: PROFESSIONAL CONNECTIONS
+             ================================================== -->
+
+        <section class="section connect-section"
+                 aria-labelledby="connect-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    Professional Network
+                </p>
+
+                <h2 id="connect-heading">
+                    Let's Connect
+                </h2>
+
+                <p>
+
+                    Connect with me on LinkedIn to discuss
+                    my professional qualifications,
+                    technical background and experience.
+
+                </p>
+
+                <!-- Open LinkedIn in a separate browser tab. -->
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   class="button button-primary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Connect on LinkedIn &#8599;
+
+                </a>
+
+                <!-- Link to the website achievements page. -->
+                <a href="achievements.html"
+                   class="button button-secondary">
+
+                    View My Achievements
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 10: WEBSITE FOOTER
+
+         Maintain the same footer structure and identifiers
+         used on the homepage and Projects page.
+         ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- Footer branding. -->
+            <div class="footer-brand">
+
+                <!-- Logo acts as another homepage button. -->
+                <a href="index.html"
+                   aria-label="Return to homepage">
+
+                    <img src="assets/images/gp-logo.png"
+                         alt="GP Machine Shop logo"
+                         class="footer-logo"
+                         width="48"
+                         height="48"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-name">
+                    Grant Pantaleo
+                </p>
+
+                <!-- Approved general public location. -->
+                <p>
+                    Mississauga, Ontario, Canada
+                </p>
+
+            </div>
+
+
+            <!-- Secondary navigation links. -->
+            <nav class="footer-navigation"
+                 aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="projects.html">Projects</a>
+
+                <a href="cv.html">C.V.</a>
+
+                <a href="socials.html">Socials</a>
+
+            </nav>
+
+
+            <!-- Professional social media links. -->
+            <div class="footer-socials">
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    LinkedIn &#8599;
+
+                </a>
+
+            </div>
+
+
+            <!-- Shared JavaScript updates the copyright year. -->
+            <p class="copyright">
+
+                &copy; <span id="current-year">2026</span>
+                Grant Pantaleo.
+
+            </p>
+
+
+            <!-- Return to the beginning of the webpage. -->
+            <a href="#main-content"
+               class="back-to-top">
+
+                Back to top &uarr;
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 11: JAVASCRIPT DISABLED MESSAGE
+         ====================================================== -->
+
+    <noscript>
+
+        <p class="noscript-message">
+
+            JavaScript is disabled. Certification information
+            remains available, but some interactive website
+            features may not function.
+
+        </p>
+
+    </noscript>
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF FILE: certifications.html
+     ========================================================== -->
