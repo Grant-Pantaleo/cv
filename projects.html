@@ -1,208 +1,1073 @@
-<!-- 
-  ===== PROJECTS.HTML =====
-  PROJECTS PAGE - Shows all your engineering projects
-  Structure is similar to index.html but focused on displaying projects
--->
 
 <!DOCTYPE html>
-<html lang="en">
+
+<!-- ==========================================================
+     GRANT PANTALEO | PERSONAL AND PROFESSIONAL PORTFOLIO
+     ==========================================================
+
+     FILE:        projects.html
+     VERSION:     1.0
+     LANGUAGE:    HTML5
+     PURPOSE:     Display personal and technical projects
+     HOSTING:     GitHub Pages
+
+     RELATED FILES:
+
+     style.css        = Website appearance and layout.
+     script.js        = Website interactive functionality.
+     assets/projects/ = Project photographs and documentation.
+
+     HOW TO ADD A NEW PROJECT:
+
+     1. Locate Section 05.
+     2. Copy an existing project article.
+     3. Give the new project a unique ID.
+     4. Change its title, description and technical details.
+     5. Add a photograph when available.
+     6. Commit your changes to GitHub.
+
+     Comments explain the code and are not displayed
+     on the website.
+
+     ========================================================== -->
+
+
+<!-- Set the website language to Canadian English. -->
+<html lang="en-CA">
+
+
+<!-- ==========================================================
+     SECTION 01: WEBSITE CONFIGURATION
+
+     Information used by browsers and search engines.
+     ========================================================== -->
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects - Guilherme Pantaleo</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Support standard letters and special characters. -->
+    <meta charset="UTF-8">
+
+    <!-- Allow the page to resize on different devices. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Title displayed in the browser tab. -->
+    <title>Grant Pantaleo | Projects</title>
+
+    <!-- Identify the website author. -->
+    <meta name="author" content="Grant Pantaleo">
+
+    <!-- Describe this page for search engines. -->
+    <meta name="description"
+          content="Explore Grant Pantaleo's personal,
+          academic and technical projects in robotics,
+          electronics, mechanical systems and manufacturing.">
+
+    <!-- British Racing Green browser interface colour. -->
+    <meta name="theme-color" content="#004225">
+
+    <!-- Social media sharing information. -->
+    <meta property="og:title"
+          content="Grant Pantaleo | Projects">
+
+    <meta property="og:description"
+          content="A portfolio of personal and academic
+          technical projects.">
+
+    <meta property="og:type" content="website">
+
+    <!-- GP Machine Shop browser tab icon. -->
+    <link rel="icon"
+          type="image/png"
+          href="assets/images/gp-logo.png">
+
+    <!-- Load the shared website stylesheet. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load the shared JavaScript functionality. -->
+    <script src="script.js" defer></script>
+
 </head>
+
+
+<!-- ==========================================================
+     SECTION 02: WEBSITE BODY
+     ========================================================== -->
+
 <body>
-  <!-- ===== NAVIGATION BAR ===== (Same as index.html) -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <div class="nav-logo">
-        <a href="index.html">Guilherme Pantaleo</a>
-      </div>
-      <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <!-- 
-          Projects is now the active page, so add class="active"
-          This highlights the Projects tab in the menu
-        -->
-        <li><a href="projects.html" class="nav-link active">Projects</a></li>
-        <li><a href="cv.html" class="nav-link">CV</a></li>
-      </ul>
-      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
-        <i class="fas fa-moon"></i>
-      </button>
-    </div>
-  </nav>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="container">
-    <!-- ===== PROJECTS SECTION ===== -->
-    <section class="projects-section">
-      <!-- Page title -->
-      <h1 class="section-title">My Projects</h1>
-      
-      <!-- Page description -->
-      <p class="section-description">
-        A showcase of my engineering projects combining robotics, electronics, and software development
-      </p>
+    <!-- Allow keyboard users to bypass the navigation. -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
 
-      <!-- 
-        ===== PROJECTS GRID =====
-        Container that displays 6 project cards in a responsive grid
-        Like a 2D array of project data
-      -->
-      <div class="projects-grid">
-        
-        <!-- 
-          ===== PROJECT CARD 1 =====
-          Each card has:
-          - Image/icon area
-          - Title
-          - Description
-          - Technology tags (like labels)
-        -->
-        <div class="project-card">
-          <!-- Project image/icon area -->
-          <div class="project-image">
-            <!-- Icon representing the project -->
-            <i class="fas fa-robot"></i>
-          </div>
-          
-          <!-- Project information -->
-          <div class="project-content">
-            <!-- Project title -->
-            <h3>Robotic Arm Control System</h3>
-            
-            <!-- Project description -->
-            <p>6-DOF robotic arm with precise motion control and computer vision integration for automated pick-and-place operations.</p>
-            
-            <!-- 
-              Technology tags
-              Like ingredients in a recipe
-              These show what technologies/skills were used
-            -->
-            <div class="project-tech">
-              <span class="tech-tag">Arduino</span>
-              <span class="tech-tag">C++</span>
-              <span class="tech-tag">Servo Motors</span>
-              <span class="tech-tag">OpenCV</span>
-            </div>
-          </div>
+
+    <!-- ======================================================
+         SECTION 03: WEBSITE HEADER
+
+         This header matches the homepage header.
+
+         The Projects link is marked as the active page.
+         ====================================================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- ==============================================
+                 SECTION 03A: LOGO AND HOME BUTTON
+                 ============================================== -->
+
+            <a href="index.html"
+               class="brand"
+               aria-label="Grant Pantaleo homepage">
+
+                <!-- Original GP Machine Shop logo. -->
+                <img src="assets/images/gp-logo.png"
+                     alt="GP Machine Shop logo"
+                     class="brand-logo"
+                     width="60"
+                     height="60">
+
+                <!-- Website owner's name. -->
+                <span class="brand-name">
+                    Grant Pantaleo
+                </span>
+
+            </a>
+
+
+            <!-- ==============================================
+                 SECTION 03B: MOBILE MENU BUTTON
+
+                 JavaScript activates this button on
+                 smaller screens.
+                 ============================================== -->
+
+            <button type="button"
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-controls="main-navigation"
+                    aria-expanded="false"
+                    hidden>
+
+                <span aria-hidden="true">&#9776;</span>
+
+            </button>
+
+
+            <!-- ==============================================
+                 SECTION 03C: MAIN NAVIGATION
+                 ============================================== -->
+
+            <nav id="main-navigation"
+                 class="main-navigation"
+                 aria-label="Main navigation">
+
+                <ul class="nav-list">
+
+                    <!-- Homepage. -->
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <!-- Current page.
+
+                         aria-current tells browsers and
+                         assistive technology that this is
+                         the page currently being viewed. -->
+                    <li>
+                        <a href="projects.html"
+                           aria-current="page">
+                            Projects
+                        </a>
+                    </li>
+
+                    <!-- Technical calculators. -->
+                    <li>
+                        <a href="calculators.html">
+                            Calculators
+                        </a>
+                    </li>
+
+                    <!-- Technical reference charts. -->
+                    <li>
+                        <a href="charts.html">Charts</a>
+                    </li>
+
+                    <!-- Professional certifications. -->
+                    <li>
+                        <a href="certifications.html">
+                            Certifications
+                        </a>
+                    </li>
+
+                    <!-- Awards and accomplishments. -->
+                    <li>
+                        <a href="achievements.html">
+                            Achievements
+                        </a>
+                    </li>
+
+                    <!-- Curriculum vitae. -->
+                    <li>
+                        <a href="cv.html">C.V.</a>
+                    </li>
+
+                    <!-- Social media profiles. -->
+                    <li>
+                        <a href="socials.html">Socials</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- ==============================================
+                 SECTION 03D: LIGHT AND DARK MODE
+
+                 The shared JavaScript file remembers the
+                 visitor's theme across all website pages.
+                 ============================================== -->
+
+            <button type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch colour theme"
+                    aria-pressed="false"
+                    hidden>
+
+                <!-- Sun or moon symbol. -->
+                <span id="theme-icon" aria-hidden="true">
+                    &#9790;
+                </span>
+
+                <!-- Button description. -->
+                <span id="theme-label">Dark mode</span>
+
+            </button>
+
         </div>
 
-        <!-- PROJECT CARD 2 -->
-        <div class="project-card">
-          <div class="project-image">
-            <i class="fas fa-wifi"></i>
-            <!-- WiFi icon for IoT project -->
-          </div>
-          <div class="project-content">
-            <h3>IoT Sensor Network</h3>
-            <p>Wireless sensor network for environmental monitoring with real-time data collection, cloud integration, and mobile app dashboard.</p>
-            <div class="project-tech">
-              <span class="tech-tag">ESP32</span>
-              <!-- ESP32 = WiFi-enabled microcontroller (like Arduino but with WiFi) -->
-              <span class="tech-tag">MQTT</span>
-              <!-- MQTT = communication protocol for IoT -->
-              <span class="tech-tag">Node-RED</span>
-              <!-- Node-RED = visual programming tool -->
-              <span class="tech-tag">Python</span>
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 04: PAGE INTRODUCTION
+         ====================================================== -->
+
+    <main id="main-content">
+
+        <!-- Introductory banner for the Projects page. -->
+        <section class="page-hero"
+                 aria-labelledby="page-heading">
+
+            <div class="container">
+
+                <!-- Small heading above the page title. -->
+                <p class="eyebrow">Technical Portfolio</p>
+
+                <!-- Main page title. -->
+                <h1 id="page-heading">My Projects</h1>
+
+                <!-- Decorative champagne gold line. -->
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <!-- General introduction to the portfolio. -->
+                <p class="page-description">
+
+                    A collection of my personal, academic
+                    and technical projects, reflecting my
+                    interests in mechanical systems,
+                    electronics, robotics, machining
+                    and manufacturing.
+
+                </p>
+
+                <p class="page-description">
+
+                    This portfolio will continue to grow
+                    as I develop new skills and undertake
+                    additional projects.
+
+                </p>
+
             </div>
-          </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 05: PROJECT PORTFOLIO
+
+             The projects-grid class arranges the projects
+             into responsive columns.
+
+             Each article represents one individual project.
+
+             The details and summary elements create
+             expandable sections without requiring JavaScript.
+
+             Photographs are currently commented out so
+             missing files do not display broken images.
+             ================================================== -->
+
+        <section class="section"
+                 aria-labelledby="projects-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Project Collection</p>
+
+                <h2 id="projects-heading">
+                    Personal &amp; Academic Projects
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <!-- Begin the responsive project grid. -->
+                <div class="projects-grid">
+
+
+                    <!-- ======================================
+                         PROJECT 01: RC AIRPLANE
+                         ====================================== -->
+
+                    <article class="project-card"
+                             id="rc-airplane">
+
+                        <!-- FUTURE PROJECT PHOTOGRAPH
+
+                             Remove the comment markers around
+                             the image element below after
+                             uploading the photograph.
+
+                        <img src="assets/projects/rc-airplane.jpg"
+                             alt="My scratch-built RC airplane"
+                             class="project-image"
+                             loading="lazy">
+
+                        -->
+
+                        <!-- Temporary photograph placeholder.
+                             Delete this paragraph after
+                             activating the image above. -->
+                        <p class="eyebrow">
+                            Photograph Pending
+                        </p>
+
+                        <!-- Project category. -->
+                        <p class="card-number">
+                            01 | Aircraft Construction
+                        </p>
+
+                        <!-- Project title. -->
+                        <h3>Scratch-Built RC Airplane</h3>
+
+                        <!-- Model or product name. -->
+                        <p>
+                            <strong>
+                                Flite Test DIY Simple Cub
+                            </strong>
+                        </p>
+
+                        <!-- Short project description. -->
+                        <p>
+
+                            A scratch-built remote-controlled
+                            airplane based on the Flite Test
+                            Simple Cub design.
+
+                        </p>
+
+                        <!-- Expandable project information. -->
+                        <details>
+
+                            <!-- Clickable section heading. -->
+                            <summary class="text-link">
+                                Project Details
+                            </summary>
+
+                            <!-- Content displayed when expanded. -->
+                            <h4>Project Overview</h4>
+
+                            <p>
+                                Personal aircraft construction
+                                project based on a DIY
+                                remote-controlled airplane design.
+                            </p>
+
+                            <h4>Technical Areas</h4>
+
+                            <ul>
+                                <li>Aircraft construction</li>
+                                <li>Mechanical assembly</li>
+                                <li>Remote-control systems</li>
+                            </ul>
+
+                            <!-- Additional specifications will
+                                 be inserted here later. -->
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         PROJECT 02: ELECTRIC BICYCLE
+                         ====================================== -->
+
+                    <article class="project-card"
+                             id="electric-bicycle">
+
+                        <!-- FUTURE PROJECT PHOTOGRAPH
+
+                        <img src="assets/projects/electric-bicycle.jpg"
+                             alt="My Bafang electric bicycle conversion"
+                             class="project-image"
+                             loading="lazy">
+
+                        -->
+
+                        <p class="eyebrow">
+                            Photograph Pending
+                        </p>
+
+                        <p class="card-number">
+                            02 | Mechanical &amp; Electrical
+                        </p>
+
+                        <h3>Self-Built Electric Bicycle</h3>
+
+                        <p>
+                            <strong>
+                                Bafang Mid-Drive Conversion Kit
+                            </strong>
+                        </p>
+
+                        <p>
+
+                            A personal electric bicycle
+                            conversion using a Bafang
+                            mid-drive motor kit.
+
+                        </p>
+
+                        <details>
+
+                            <summary class="text-link">
+                                Project Details
+                            </summary>
+
+                            <h4>Project Overview</h4>
+
+                            <p>
+
+                                Installation of an electric
+                                bicycle conversion kit,
+                                combining mechanical and
+                                electrical components.
+
+                            </p>
+
+                            <h4>Technical Areas</h4>
+
+                            <ul>
+                                <li>Mechanical installation</li>
+                                <li>Electrical connections</li>
+                                <li>Electric motor integration</li>
+                                <li>Wiring protection</li>
+                            </ul>
+
+                            <!-- Personal modification described
+                                 in the original C.V. -->
+
+                            <h4>Additional Work</h4>
+
+                            <p>
+
+                                I added electrical tape around
+                                the electrical connections
+                                as an additional protective
+                                measure.
+
+                            </p>
+
+                            <!-- Motor power, battery voltage,
+                                 capacity and performance
+                                 specifications can be added
+                                 when confirmed. -->
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         PROJECT 03: FM RADIO
+                         ====================================== -->
+
+                    <article class="project-card"
+                             id="fm-radio">
+
+                        <!-- FUTURE PROJECT PHOTOGRAPH
+
+                        <img src="assets/projects/fm-radio.jpg"
+                             alt="My assembled ELENCO FM radio"
+                             class="project-image"
+                             loading="lazy">
+
+                        -->
+
+                        <p class="eyebrow">
+                            Photograph Pending
+                        </p>
+
+                        <p class="card-number">
+                            03 | Electronics
+                        </p>
+
+                        <h3>Auto-Scanning FM Radio</h3>
+
+                        <p>
+                            <strong>
+                                ELENCO&reg; FM-88K Kit
+                            </strong>
+                        </p>
+
+                        <p>
+
+                            A self-soldered auto-scanning
+                            FM radio assembled from an
+                            electronics kit.
+
+                        </p>
+
+                        <details>
+
+                            <summary class="text-link">
+                                Project Details
+                            </summary>
+
+                            <h4>Project Overview</h4>
+
+                            <p>
+
+                                Hands-on electronics assembly
+                                using the ELENCO FM-88K
+                                radio kit.
+
+                            </p>
+
+                            <h4>Technical Areas</h4>
+
+                            <ul>
+                                <li>Electronic soldering</li>
+                                <li>Component assembly</li>
+                                <li>Printed circuit boards</li>
+                                <li>Radio electronics</li>
+                            </ul>
+
+                            <!-- Assembly photographs and
+                                 testing results can be
+                                 inserted here later. -->
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         PROJECT 04: VEX ROBOTICS
+                         ====================================== -->
+
+                    <article class="project-card"
+                             id="vex-robotics">
+
+                        <!-- FUTURE PROJECT PHOTOGRAPH
+
+                        <img src="assets/projects/vex-robotics.jpg"
+                             alt="My VEX Robotics competition team robot"
+                             class="project-image"
+                             loading="lazy">
+
+                        -->
+
+                        <p class="eyebrow">
+                            Photograph Pending
+                        </p>
+
+                        <p class="card-number">
+                            04 | Competitive Robotics
+                        </p>
+
+                        <h3>VEX Robotics Competition</h3>
+
+                        <p>
+                            <strong>
+                                Teams 4659A and 4659B
+                            </strong>
+                        </p>
+
+                        <p>
+
+                            Competitive robotics experience
+                            at Port Credit Secondary School,
+                            including team leadership as
+                            co-captain during 2023–2024.
+
+                        </p>
+
+                        <details>
+
+                            <summary class="text-link">
+                                Project Details
+                            </summary>
+
+                            <h4>Organization</h4>
+
+                            <p>
+                                Port Credit Secondary School
+                            </p>
+
+                            <h4>Position</h4>
+
+                            <p>Team Co-Captain</p>
+
+                            <h4>Period</h4>
+
+                            <p>2023–2024</p>
+
+                            <h4>Technical Areas</h4>
+
+                            <ul>
+                                <li>Competitive robotics</li>
+                                <li>Team collaboration</li>
+                                <li>Technical problem-solving</li>
+                                <li>Team leadership</li>
+                            </ul>
+
+                            <h4>Competition Achievement</h4>
+
+                            <p>
+
+                                39th place at the 2023
+                                Ontario VRC Provincials.
+
+                            </p>
+
+                            <!-- Link to the achievements page. -->
+                            <a href="achievements.html"
+                               class="text-link">
+
+                                View Achievements &rarr;
+
+                            </a>
+
+                            <!-- Individual robot designs,
+                                 programming languages and
+                                 mechanisms can be added
+                                 when confirmed. -->
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         PROJECT 05: LINE-FOLLOWING ROBOT
+                         ====================================== -->
+
+                    <article class="project-card"
+                             id="line-following-robot">
+
+                        <!-- FUTURE PROJECT PHOTOGRAPH
+
+                        <img src="assets/projects/line-following-robot.jpg"
+                             alt="My CETA line-following robot"
+                             class="project-image"
+                             loading="lazy">
+
+                        -->
+
+                        <p class="eyebrow">
+                            Photograph Pending
+                        </p>
+
+                        <p class="card-number">
+                            05 | Automation &amp; Controls
+                        </p>
+
+                        <h3>CETA Line-Following Robot</h3>
+
+                        <p>
+                            <strong>
+                                Academic Project — 2024
+                            </strong>
+                        </p>
+
+                        <p>
+
+                            A line-following robotics project
+                            undertaken during my secondary
+                            school education.
+
+                        </p>
+
+                        <details>
+
+                            <summary class="text-link">
+                                Project Details
+                            </summary>
+
+                            <h4>Organization</h4>
+
+                            <p>
+                                Port Credit Secondary School
+                            </p>
+
+                            <h4>Project Year</h4>
+
+                            <p>2024</p>
+
+                            <h4>Technical Areas</h4>
+
+                            <ul>
+                                <li>Robotics</li>
+                                <li>Automation</li>
+                                <li>Line-following control</li>
+                            </ul>
+
+                            <!-- Controller model, sensors,
+                                 programming language and
+                                 competition results can be
+                                 added when confirmed. -->
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         ADDITIONAL PROJECTS
+
+                         To add another project, copy one
+                         of the articles above and paste
+                         it here.
+
+                         Remember to change:
+
+                         - Project ID
+                         - Project number
+                         - Project category
+                         - Project title
+                         - Description
+                         - Photograph filename
+                         - Technical details
+
+                         Each project must have a unique ID.
+                         ====================================== -->
+
+
+                </div>
+
+                <!-- End of the project grid. -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 06: TECHNICAL CAPABILITIES
+
+             This section describes general technical skills
+             and interests rather than claiming that every
+             skill was used in every project.
+             ================================================== -->
+
+        <section class="section interests-section"
+                 aria-labelledby="skills-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Technical Background</p>
+
+                <h2 id="skills-heading">
+                    Skills &amp; Capabilities
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <!-- Reuse the homepage technical card layout. -->
+                <div class="interests-grid">
+
+                    <!-- Machining skills. -->
+                    <article class="interest-card">
+
+                        <h3>Machining</h3>
+
+                        <ul>
+                            <li>Conventional milling</li>
+                            <li>CNC milling</li>
+                            <li>Engine lathe operation</li>
+                            <li>Metal band saw operation</li>
+                            <li>Precision measurement</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- Design and manufacturing software. -->
+                    <article class="interest-card">
+
+                        <h3>CAD &amp; CAM</h3>
+
+                        <ul>
+                            <li>Onshape</li>
+                            <li>Mastercam</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- Electrical and electronic skills. -->
+                    <article class="interest-card">
+
+                        <h3>Electrical &amp; Electronics</h3>
+
+                        <ul>
+                            <li>Electronic soldering</li>
+                            <li>Electrical sensors</li>
+                            <li>Electric motors</li>
+                            <li>Electronics repair</li>
+                            <li>Battery maintenance</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- Mechanical and fabrication skills. -->
+                    <article class="interest-card">
+
+                        <h3>Mechanical Systems</h3>
+
+                        <ul>
+                            <li>Mechanical assembly</li>
+                            <li>Metalworking</li>
+                            <li>Basic welding</li>
+                            <li>Tube bending</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- Networking skills and interests. -->
+                    <article class="interest-card">
+
+                        <h3>Networking</h3>
+
+                        <ul>
+                            <li>Wired infrastructure</li>
+                            <li>IoT networking</li>
+                            <li>Security camera systems</li>
+                            <li>Installation and repair</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- Leadership and professional skills. -->
+                    <article class="interest-card">
+
+                        <h3>Professional Skills</h3>
+
+                        <ul>
+                            <li>Team leadership</li>
+                            <li>Problem-solving</li>
+                            <li>Communication</li>
+                            <li>Collaboration</li>
+                            <li>Initiative</li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 07: PROFESSIONAL CONNECTIONS
+             ================================================== -->
+
+        <section class="section connect-section"
+                 aria-labelledby="connect-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Professional Network</p>
+
+                <h2 id="connect-heading">
+                    Interested in My Work?
+                </h2>
+
+                <p>
+
+                    Explore my professional background
+                    or connect with me on LinkedIn.
+
+                </p>
+
+                <!-- Link to the C.V. page. -->
+                <a href="cv.html"
+                   class="button button-primary">
+
+                    View My C.V.
+
+                </a>
+
+                <!-- External LinkedIn profile link.
+
+                     target="_blank" opens a new tab.
+
+                     rel="noopener noreferrer" provides
+                     additional security and privacy. -->
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   class="button button-secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Connect on LinkedIn &#8599;
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 08: WEBSITE FOOTER
+
+         Matches the footer used on the homepage.
+         ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- Website branding. -->
+            <div class="footer-brand">
+
+                <!-- Clicking the logo returns to the homepage. -->
+                <a href="index.html"
+                   aria-label="Return to homepage">
+
+                    <img src="assets/images/gp-logo.png"
+                         alt="GP Machine Shop logo"
+                         class="footer-logo"
+                         width="48"
+                         height="48"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-name">
+                    Grant Pantaleo
+                </p>
+
+                <p>
+                    Mississauga, Ontario, Canada
+                </p>
+
+            </div>
+
+
+            <!-- Secondary website navigation. -->
+            <nav class="footer-navigation"
+                 aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="projects.html">Projects</a>
+
+                <a href="cv.html">C.V.</a>
+
+                <a href="socials.html">Socials</a>
+
+            </nav>
+
+
+            <!-- Social media profile links. -->
+            <div class="footer-socials">
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    LinkedIn &#8599;
+
+                </a>
+
+            </div>
+
+
+            <!-- JavaScript automatically updates the year. -->
+            <p class="copyright">
+
+                &copy; <span id="current-year">2026</span>
+                Grant Pantaleo.
+
+            </p>
+
+
+            <!-- Scroll back to the top of the page. -->
+            <a href="#main-content"
+               class="back-to-top">
+
+                Back to top &uarr;
+
+            </a>
+
         </div>
 
-        <!-- PROJECT CARD 3 -->
-        <div class="project-card">
-          <div class="project-image">
-            <i class="fas fa-mobile-alt"></i>
-            <!-- Mobile device icon -->
-          </div>
-          <div class="project-content">
-            <h3>Autonomous Mobile Robot</h3>
-            <p>Self-navigating robot with SLAM (Simultaneous Localization and Mapping) for autonomous exploration and obstacle avoidance.</p>
-            <div class="project-tech">
-              <span class="tech-tag">ROS</span>
-              <!-- ROS = Robot Operating System -->
-              <span class="tech-tag">LiDAR</span>
-              <!-- LiDAR = laser sensor for distance measurement -->
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Computer Vision</span>
-            </div>
-          </div>
-        </div>
+    </footer>
 
-        <!-- PROJECT CARD 4 -->
-        <div class="project-card">
-          <div class="project-image">
-            <i class="fas fa-plug"></i>
-            <!-- Power plug icon -->
-          </div>
-          <div class="project-content">
-            <h3>Smart Power Management System</h3>
-            <p>Intelligent battery management and power distribution system with load balancing and efficiency optimization for robotic platforms.</p>
-            <div class="project-tech">
-              <span class="tech-tag">Electronics</span>
-              <span class="tech-tag">PCB Design</span>
-              <!-- PCB = Printed Circuit Board (like breadboard but permanent) -->
-              <span class="tech-tag">PLC Programming</span>
-              <!-- PLC = Programmable Logic Controller -->
-              <span class="tech-tag">SCADA</span>
-              <!-- SCADA = industrial control system -->
-            </div>
-          </div>
-        </div>
 
-        <!-- PROJECT CARD 5 -->
-        <div class="project-card">
-          <div class="project-image">
-            <i class="fas fa-cube"></i>
-            <!-- 3D cube icon -->
-          </div>
-          <div class="project-content">
-            <h3>3D Printing Automation</h3>
-            <p>Multi-material 3D printer controller with automated nozzle switching and print quality optimization using machine learning.</p>
-            <div class="project-tech">
-              <span class="tech-tag">Embedded Systems</span>
-              <span class="tech-tag">CAM Software</span>
-              <!-- CAM = Computer-Aided Manufacturing -->
-              <span class="tech-tag">Machine Learning</span>
-              <span class="tech-tag">G-code</span>
-              <!-- G-code = programming language for CNC machines -->
-            </div>
-          </div>
-        </div>
+    <!-- ======================================================
+         SECTION 09: JAVASCRIPT DISABLED MESSAGE
+         ====================================================== -->
 
-        <!-- PROJECT CARD 6 -->
-        <div class="project-card">
-          <div class="project-image">
-            <i class="fas fa-gamepad"></i>
-            <!-- Gamepad icon -->
-          </div>
-          <div class="project-content">
-            <h3>Motion Capture System</h3>
-            <p>Real-time motion capture using accelerometers and gyroscopes for robotics control and human-machine interaction applications.</p>
-            <div class="project-tech">
-              <span class="tech-tag">IMU Sensors</span>
-              <!-- IMU = Inertial Measurement Unit (accelerometer + gyroscope) -->
-              <span class="tech-tag">Kalman Filters</span>
-              <!-- Kalman Filter = mathematical algorithm to clean sensor noise -->
-              <span class="tech-tag">Real-time OS</span>
-              <span class="tech-tag">UDP/TCP</span>
-              <!-- Network protocols for communication -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    <noscript>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <p>&copy; 2026 Guilherme Pantaleo. All rights reserved.</p>
-  </footer>
+        <p class="noscript-message">
 
-  <!-- Load JavaScript for interactivity -->
-  <script src="script.js"></script>
+            JavaScript is disabled. Website content remains
+            available, but some interactive features may
+            not function.
+
+        </p>
+
+    </noscript>
+
 </body>
+
 </html>
+
+<!-- ==========================================================
+     END OF FILE: projects.html
+     ========================================================== -->
