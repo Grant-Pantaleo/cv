@@ -1,842 +1,2468 @@
-/* 
-  ===== STYLE.CSS =====
-  This file contains all the visual styling (colors, layout, fonts, animations)
-  
-  Think of CSS like:
-  - HTML = the structure (like int variable declarations)
-  - CSS = the appearance (like digitalWrite for LEDs)
-  - JavaScript = the behavior (like loop() logic)
-  
-  CSS works by:
-  1. Select an HTML element (selector)
-  2. Define properties (color, size, position, etc.)
-  3. Apply to all elements with that selector
-*/
 
-/* ===== ROOT VARIABLES ===== */
-/* 
-  :root = global variables for entire website
-  Like #define in C++ but for CSS
-  Benefit: Change color once, affects everywhere
-*/
+/* ==========================================================
+   GRANT PANTALEO | PERSONAL AND PROFESSIONAL PORTFOLIO
+   ==========================================================
+
+   FILE:        style.css
+   VERSION:     1.0
+   LANGUAGE:    CSS3
+   PURPOSE:     Website appearance and responsive design
+   HOSTING:     GitHub Pages
+
+   RELATED FILES:
+
+   index.html = Homepage structure and content.
+   script.js  = Interactive website functionality.
+
+   CSS TERMINOLOGY:
+
+   margin      = Space outside an element.
+   padding     = Space inside an element.
+   border      = Outline surrounding an element.
+   background  = Background colour or image.
+   color       = Text colour.
+   font-size   = Size of text.
+   display     = How elements are arranged.
+   gap         = Space between arranged elements.
+   rem         = Size relative to the root font size.
+   px          = Pixels, a standard screen measurement.
+   var()       = Retrieves a reusable CSS variable.
+
+   Comments are enclosed between slash-star and star-slash
+   markers. They explain the code without affecting the site.
+
+   ========================================================== */
+
+
+/* ==========================================================
+   SECTION 01: WEBSITE VARIABLES
+
+   Variables store reusable colours, fonts and measurements.
+
+   Changing a variable here updates every element that uses
+   that variable throughout the entire website.
+   ========================================================== */
+
 :root {
-    /* Primary color - main brand color */
-    --primary-color: #016b52;
-    /* Secondary color - complement */
-    --secondary-color: #016b5d;
-    /* Accent color - for highlights */
-    --accent-color: #016b68;
-    
-    /* Success, warning, danger colors */
-    --success-color: #4caf50;
-    --warning-color: #ffc107;
-    --danger-color: #f44336;
-    
-    /* Background colors (light theme) */
-    --bg-primary: #ffffff;      /* Pure white */
-    --bg-secondary: #f5f5f5;    /* Light gray */
-    --bg-tertiary: #e0e0e0;     /* Medium gray */
-    
-    /* Text colors */
-    --text-primary: #1a1a1a;    /* Almost black */
-    --text-secondary: #555555;  /* Dark gray */
-    --text-light: #999999;      /* Light gray */
-    
-    /* Other properties */
-    --border-color: #ddd;       /* Light border */
-    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);      /* Subtle shadow */
-    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15); /* Large shadow */
+
+    /* Tell the browser that the default theme is light. */
+    color-scheme: light;
+
+
+    /* ------------------------------------------------------
+       SECTION 01A: PERMANENT BRAND COLOURS
+
+       These colours remain consistent in both themes.
+       ------------------------------------------------------ */
+
+    --racing-green: #004225;
+    --forest-green: #002B19;
+    --champagne-gold: #C5A572;
+    --warm-ivory: #F5F3EA;
+    --sage-green: #A3B5A6;
+    --charcoal: #202522;
+    --porcelain-white: #FFFFFF;
+    --emerald-green: #39765A;
+    --bronze: #B07849;
+    --slate-blue: #708C9B;
+
+
+    /* ------------------------------------------------------
+       SECTION 01B: LIGHT MODE COLOURS
+
+       These variables control the default light appearance.
+       ------------------------------------------------------ */
+
+    /* Main website background. */
+    --background: var(--warm-ivory);
+
+    /* Background used for cards and panels. */
+    --surface: var(--porcelain-white);
+
+    /* Alternative background for alternating sections. */
+    --surface-alt: #E8EDE5;
+
+    /* Main paragraph text colour. */
+    --text-primary: var(--charcoal);
+
+    /* Secondary descriptions and supporting text. */
+    --text-secondary: #526057;
+
+    /* Colour of headings and titles. */
+    --heading-color: var(--racing-green);
+
+    /* Colour of ordinary hyperlinks. */
+    --link-color: var(--racing-green);
+
+    /* Darker gold for readable text on light backgrounds. */
+    --accent-text: #80643D;
+
+    /* Colour of borders surrounding cards. */
+    --border-color: #D8DED4;
+
+    /* Background used when hovering over cards. */
+    --hover-surface: #F0F4EE;
+
+    /* Shadow used to give cards visual depth. */
+    --shadow: 0 4px 16px rgba(0, 43, 25, 0.08);
+
+    /* Stronger shadow when hovering over a card. */
+    --shadow-hover: 0 8px 24px rgba(0, 43, 25, 0.15);
+
+
+    /* ------------------------------------------------------
+       SECTION 01C: TYPOGRAPHY
+
+       Multiple fonts are listed as fallbacks.
+
+       If the first font is unavailable, the browser tries
+       the next font in the list.
+
+       These fonts require no external downloads.
+       ------------------------------------------------------ */
+
+    /* Elegant serif font used for headings. */
+    --font-heading: Georgia, "Times New Roman", serif;
+
+    /* Clean, readable font used for ordinary text. */
+    --font-body: "Segoe UI", Arial, sans-serif;
+
+    /* Fixed-width font used for technical calculations. */
+    --font-mono: Consolas, "Courier New", monospace;
+
+
+    /* ------------------------------------------------------
+       SECTION 01D: WEBSITE DIMENSIONS
+
+       These values control the overall size and spacing.
+       ------------------------------------------------------ */
+
+    /* Maximum width of the main website content. */
+    --max-width: 1200px;
+
+    /* Space between the content and screen edges. */
+    --page-padding: 24px;
+
+    /* Rounded corners used on cards. */
+    --radius: 10px;
+
+    /* Smaller rounded corners used on buttons. */
+    --radius-small: 6px;
+
+    /* Larger rounded corners used on photographs. */
+    --radius-large: 16px;
+
+    /* Standard animation duration. */
+    --transition: 0.25s ease;
+
+
+    /* ------------------------------------------------------
+       SECTION 01E: CHART COLOURS
+
+       These colours will be reused on the Charts and
+       Calculators pages to maintain consistent branding.
+       ------------------------------------------------------ */
+
+    --chart-1: var(--racing-green);
+    --chart-2: var(--champagne-gold);
+    --chart-3: var(--sage-green);
+    --chart-4: var(--emerald-green);
+    --chart-5: var(--bronze);
+    --chart-6: var(--slate-blue);
+
 }
 
-/* ===== DARK MODE VARIABLES ===== */
-/* 
-  When body has class="dark-mode", these variables override the light theme
-  Like an if statement: if(darkModeEnabled) { use these colors }
-*/
-html.dark-mode {
-    /* Dark background colors */
-    --bg-primary: #1a1a1a;    /* Dark gray/black */
-    --bg-secondary: #2d2d2d;  /* Slightly lighter dark gray */
-    --bg-tertiary: #3d3d3d;   /* Medium dark gray */
-    
-    /* Light text colors for dark background */
-    --text-primary: #ffffff;   /* White */
-    --text-secondary: #e0e0e0; /* Light gray */
-    --text-light: #b0b0b0;     /* Medium gray */
-    
-    /* Darker shadows */
-    --border-color: #444;
-    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+/* ==========================================================
+   SECTION 02: DARK MODE
+
+   JavaScript will add data-theme="dark" to the HTML element.
+
+   When that happens, the following variables replace the
+   light mode variables automatically.
+
+   Permanent brand colours remain unchanged.
+   ========================================================== */
+
+html[data-theme="dark"] {
+
+    /* Tell the browser to use dark native controls. */
+    color-scheme: dark;
+
+    /* Main dark background. */
+    --background: #202522;
+
+    /* Dark card and panel background. */
+    --surface: #2B352E;
+
+    /* Alternative dark section background. */
+    --surface-alt: #252F28;
+
+    /* Main text becomes warm ivory. */
+    --text-primary: #F5F3EA;
+
+    /* Supporting text becomes light sage. */
+    --text-secondary: #B7C7BA;
+
+    /* Headings become warm ivory. */
+    --heading-color: #F5F3EA;
+
+    /* Links become champagne gold. */
+    --link-color: #C5A572;
+
+    /* Gold accent text is brighter in dark mode. */
+    --accent-text: #C5A572;
+
+    /* Borders become lighter than the background. */
+    --border-color: #46574B;
+
+    /* Card background when hovered over. */
+    --hover-surface: #354239;
+
+    /* Darker shadows for dark backgrounds. */
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.20);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+    /* Brighter chart colours improve dark mode visibility. */
+    --chart-1: #69A987;
+    --chart-2: #C5A572;
+    --chart-3: #A3B5A6;
+    --chart-4: #4C9573;
+    --chart-5: #D29A6C;
+    --chart-6: #92B0C0;
+
 }
 
-/* ===== GLOBAL STYLES ===== */
-/* 
-  * = select ALL elements
-  This applies to every single element on the page
-*/
-* {
-    /* Remove default margins */
-    margin: 0;
-    /* Remove default padding */
-    padding: 0;
-    /* box-sizing = include padding/border in width/height calculations */
+
+/* ==========================================================
+   SECTION 03: GLOBAL WEBSITE SETTINGS
+
+   These rules apply to the entire website.
+   ========================================================== */
+
+
+/* Include padding and borders in element size calculations. */
+*,
+*::before,
+*::after {
+
     box-sizing: border-box;
+
 }
 
-/* Smooth scrolling behavior */
+
+/* Configure the main HTML document. */
 html {
-    /* When you click a link, page scrolls smoothly instead of jumping */
+
+    /* Default text size: 1rem equals 16 pixels. */
+    font-size: 16px;
+
+    /* Smoothly scroll when clicking internal page links. */
     scroll-behavior: smooth;
+
+    /* Prevent sticky navigation from covering anchor links. */
+    scroll-padding-top: 120px;
+
 }
 
-/* Body = main container of all content */
+
+/* Configure the visible website body. */
 body {
-    /* Font family = which typeface to use */
-    /* Multiple options in case some fonts aren't available */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    
-    /* Background color (uses variable from :root) */
-    background-color: var(--bg-primary);
-    /* Text color */
+
+    /* Remove the browser's default outside spacing. */
+    margin: 0;
+
+    /* Ensure the page fills at least the entire screen. */
+    min-height: 100vh;
+
+    /* Apply the selected theme background and text colour. */
+    background-color: var(--background);
     color: var(--text-primary);
-    
-    /* 
-      Transition = smooth animation when colors change
-      Like digitalWrite with delay() but automatic
-      0.3s = takes 0.3 seconds to change
-    */
-    transition: background-color 0.3s ease, color 0.3s ease;
+
+    /* Apply the standard website font. */
+    font-family: var(--font-body);
+
+    /* Set comfortable spacing between lines of text. */
+    line-height: 1.7;
+
+    /* Arrange the header, content and footer vertically. */
+    display: flex;
+    flex-direction: column;
+
+    /* Smoothly animate theme colour changes. */
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
 }
 
-/* Container = wraps main content, limits max width */
+
+/* Allow main content to fill available vertical space.
+   This keeps the footer at the bottom on short pages. */
+main {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+
+/* Ensure elements marked hidden are actually hidden.
+
+   JavaScript will remove this attribute when elements
+   such as the theme button or photograph are ready. */
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Prevent images from exceeding their containers. */
+img {
+
+    display: block;
+    max-width: 100%;
+    height: auto;
+
+}
+
+
+/* Make form controls inherit the website's font. */
+button,
+input,
+select,
+textarea {
+
+    font: inherit;
+
+}
+
+
+/* Configure the appearance of selected text. */
+::selection {
+
+    background-color: var(--champagne-gold);
+    color: var(--forest-green);
+
+}
+
+
+/* ==========================================================
+   SECTION 04: TYPOGRAPHY
+
+   Controls headings, paragraphs, links and technical text.
+   ========================================================== */
+
+
+/* Apply consistent styling to all heading levels. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+
+    margin-top: 0;
+    margin-bottom: 16px;
+
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+
+    font-weight: 700;
+    line-height: 1.2;
+
+}
+
+
+/* Main page title.
+
+   clamp() allows text to resize automatically.
+
+   First value  = Minimum size.
+   Middle value = Preferred responsive size.
+   Last value   = Maximum size. */
+h1 {
+
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+
+}
+
+
+/* Major section headings. */
+h2 {
+
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+
+}
+
+
+/* Card headings and smaller section titles. */
+h3 {
+
+    font-size: 1.35rem;
+
+}
+
+
+/* Standard paragraph spacing. */
+p {
+
+    margin-top: 0;
+    margin-bottom: 16px;
+
+}
+
+
+/* Ordinary website hyperlinks. */
+a {
+
+    color: var(--link-color);
+
+    /* Remove default underlining. */
+    text-decoration: none;
+
+    /* Animate colour changes when hovered over. */
+    transition: color var(--transition);
+
+}
+
+
+/* Underline ordinary links when hovered over. */
+a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* Technical text and programming examples. */
+code,
+pre,
+kbd,
+samp {
+
+    font-family: var(--font-mono);
+
+}
+
+
+/* Allow long programming examples to scroll horizontally. */
+pre {
+
+    overflow-x: auto;
+    padding: 20px;
+
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+}
+
+
+/* ==========================================================
+   SECTION 05: SHARED LAYOUT
+
+   These classes will be reused across every website page.
+   ========================================================== */
+
+
+/* Centre the content and limit its maximum width. */
 .container {
-    /* Maximum width of content */
-    max-width: 1200px;
-    /* Center horizontally */
-    margin: 0 auto;
-    /* Add padding on left/right for mobile */
-    padding: 0 20px;
+
+    width: 100%;
+    max-width: var(--max-width);
+
+    margin-left: auto;
+    margin-right: auto;
+
+    padding-left: var(--page-padding);
+    padding-right: var(--page-padding);
+
 }
 
-/* ===== NAVIGATION BAR STYLING ===== */
 
-/* Main navbar container */
-.navbar {
-    /* Background color */
-    background: var(--bg-secondary);
-    /* Shadow for depth */
-    box-shadow: var(--shadow);
-    
-    /* 
-      position: sticky 
-      = navbar stays at top when scrolling
-      Like having a persistent menu
-    */
+/* Standard vertical spacing for major page sections. */
+.section {
+
+    padding-top: 72px;
+    padding-bottom: 72px;
+
+}
+
+
+/* Small uppercase text displayed above section headings. */
+.eyebrow {
+
+    margin-bottom: 12px;
+
+    color: var(--accent-text);
+
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    /* Increase the spacing between letters. */
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+
+}
+
+
+/* Decorative champagne gold line below headings. */
+.accent-line {
+
+    width: 64px;
+    height: 3px;
+
+    margin-top: 20px;
+    margin-bottom: 24px;
+
+    background-color: var(--champagne-gold);
+    border-radius: 2px;
+
+}
+
+
+/* ==========================================================
+   SECTION 06: ACCESSIBILITY
+
+   These rules improve usability for keyboard users and
+   visitors using assistive technology.
+   ========================================================== */
+
+
+/* Hide the skip link until it receives keyboard focus. */
+.skip-link {
+
+    position: absolute;
+
+    top: -100px;
+    left: 16px;
+
+    padding: 12px 20px;
+
+    background-color: var(--racing-green);
+    color: var(--porcelain-white);
+
+    border: 2px solid var(--champagne-gold);
+    border-radius: var(--radius-small);
+
+    z-index: 2000;
+
+}
+
+
+/* Display the skip link when selected with the Tab key. */
+.skip-link:focus {
+
+    top: 12px;
+
+}
+
+
+/* Highlight interactive elements during keyboard navigation. */
+:focus-visible {
+
+    outline: 3px solid var(--link-color);
+    outline-offset: 4px;
+
+}
+
+
+/* Use a brighter focus outline on dark green banners. */
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.button-primary:focus-visible {
+
+    outline-color: var(--champagne-gold);
+
+}
+
+
+/* ==========================================================
+   SECTION 07: WEBSITE HEADER
+
+   The header contains the GP logo, navigation links and
+   light/dark mode controls.
+   ========================================================== */
+
+.site-header {
+
+    /* Keep the navigation visible while scrolling. */
     position: sticky;
     top: 0;
-    
-    /* z-index = layer order (higher = on top) */
+
+    /* Display the header above other website elements. */
     z-index: 1000;
-    
-    /* Smooth color transition */
-    transition: background-color 0.3s ease;
+
+    background-color: var(--racing-green);
+    color: var(--warm-ivory);
+
+    /* Gold line underneath the header. */
+    border-bottom: 2px solid var(--champagne-gold);
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
 }
 
-/* Navigation container - flexbox for horizontal layout */
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 1rem 20px;
-    
-    /* Flexbox = flexible layout engine */
-    display: flex;
-    /* Space items apart */
-    justify-content: space-between;
-    /* Vertical center alignment */
-    align-items: center;
-}
 
-/* Logo text styling */
-.nav-logo a {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    text-decoration: none;
-    /* Smooth color change on hover */
-    transition: color 0.3s ease;
-}
+/* Arrange the header contents using Flexbox.
 
-/* Logo hover effect */
-.nav-logo a:hover {
-    color: var(--secondary-color);
-}
+   Flexbox allows elements to sit beside each other
+   while adapting to available screen space. */
+.header-container {
 
-/* Navigation menu - list of links */
-.nav-menu {
-    /* Flexbox for horizontal layout */
-    display: flex;
-    /* Remove bullet points */
-    list-style: none;
-    /* Space between items */
-    gap: 2rem;
-}
-
-/* Individual navigation links */
-.nav-link {
-    color: var(--text-primary);
-    text-decoration: none;
-    font-weight: 500;
-    /* position: relative = for positioning ::after pseudo-element */
-    position: relative;
-    transition: color 0.3s ease;
-}
-
-/* Hover and active state */
-.nav-link:hover,
-.nav-link.active {
-    color: var(--primary-color);
-}
-
-/* 
-  ::after = create element AFTER the link
-  Like drawing a line under the active link
-*/
-.nav-link.active::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    /* Underline width = full width of link */
-    width: 100%;
-    height: 2px;
-    background: var(--primary-color);
-}
-
-/* Dark mode toggle button */
-.theme-toggle {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: var(--text-primary);
-    cursor: pointer;
-    transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.theme-toggle:hover {
-    color: var(--primary-color);
-    /* Rotate icon slightly on hover */
-    transform: rotate(20deg);
-}
-
-/* ===== HERO SECTION ===== */
-
-.hero {
-    /* 
-      CSS Grid = 2D layout system
-      Like arranging items in a grid on Arduino display
-    */
-    display: grid;
-    /* Two equal columns */
-    grid-template-columns: 1fr 1fr;
-    /* Space between columns */
-    gap: 3rem;
-    /* Vertical centering */
-    align-items: center;
-    
-    padding: 5rem 0;
-    min-height: 600px;
-}
-
-/* Hero title styling */
-.hero-content h1 {
-    font-size: 3.5rem;
-    margin-bottom: 0.5rem;
-    
-    /* 
-      Gradient background effect
-      Color smoothly transitions from primary to secondary color
-    */
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    /* Clip text to background (shows gradient) */
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Hero subtitle */
-.hero-subtitle {
-    font-size: 1.5rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-}
-
-/* Hero description paragraph */
-.hero-description {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    /* Line height = space between lines */
-    line-height: 1.6;
-    margin-bottom: 2rem;
-}
-
-/* Social media links container */
-.social-links {
-    display: flex;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-}
-
-/* Individual social link styling */
-.social-links a {
-    font-size: 1.5rem;
-    color: var(--text-primary);
-    transition: all 0.3s ease;
-    
-    /* Make circular buttons */
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--bg-secondary);
-}
-
-/* Social link hover effect */
-.social-links a:hover {
-    background: var(--primary-color);
-    color: white;
-    /* Move up slightly on hover */
-    transform: translateY(-5px);
-}
-
-/* Call-to-action buttons container */
-.cta-buttons {
-    display: flex;
-    gap: 1rem;
-    /* Wrap buttons on small screens */
     flex-wrap: wrap;
+
+    gap: 12px 24px;
+
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 16px var(--page-padding);
+
 }
 
-/* General button styling */
-.btn {
-    padding: 0.75rem 2rem;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    
-    /* Flexbox for icon alignment */
+
+/* ==========================================================
+   SECTION 08: GP MACHINE SHOP LOGO
+
+   The logo and website name form a clickable Home button.
+   ========================================================== */
+
+.brand {
+
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    
-    transition: all 0.3s ease;
+
+    gap: 12px;
+
+    color: var(--warm-ivory);
+
+    /* Prevent the logo from being compressed. */
+    flex-shrink: 0;
+
+    text-decoration: none;
+
 }
 
-/* Primary button (filled) */
-.btn-primary {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
+
+/* Prevent underlining when hovering over the logo. */
+.brand:hover {
+
+    text-decoration: none;
+
 }
 
-.btn-primary:hover {
-    /* Move up on hover */
-    transform: translateY(-3px);
-    /* Bigger shadow on hover */
-    box-shadow: var(--shadow-lg);
+
+/* Style the original GP Machine Shop logo. */
+.brand-logo {
+
+    width: 52px;
+    height: 52px;
+
+    /* Preserve the original image proportions. */
+    object-fit: contain;
+
+    /* Ivory background complements the black logo. */
+    background-color: var(--warm-ivory);
+
+    padding: 4px;
+
+    border: 1px solid var(--champagne-gold);
+    border-radius: var(--radius-small);
+
+    transition: transform var(--transition);
+
 }
 
-/* Secondary button (outlined) */
-.btn-secondary {
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    border: 2px solid var(--primary-color);
+
+/* Slightly enlarge the logo when hovered over. */
+.brand:hover .brand-logo {
+
+    transform: scale(1.05);
+
 }
 
-.btn-secondary:hover {
-    background: var(--primary-color);
-    color: white;
+
+/* Website name displayed beside the logo. */
+.brand-name {
+
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    color: var(--warm-ivory);
+
 }
 
-/* ===== HERO ILLUSTRATION ===== */
-/* Container for floating icons */
-.hero-illustration {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    height: 400px;
+
+/* ==========================================================
+   SECTION 09: MAIN NAVIGATION MENU
+   ========================================================== */
+
+
+/* Allow the navigation to use available header space. */
+.main-navigation {
+
+    flex: 1 1 auto;
+
 }
 
-/* Floating icon styling */
-.floating-icon {
-    position: absolute;
-    font-size: 5rem;
-    color: var(--primary-color);
-    opacity: 0.8;
-    /* Apply floating animation */
-    animation: float 6s ease-in-out infinite;
-}
 
-/* 
-  Animation definition
-  Like a loop() that runs forever
-*/
-@keyframes float {
-    0%, 100% { 
-        /* Starting position */
-        transform: translateY(0); 
-    }
-    50% { 
-        /* Middle position (move up) */
-        transform: translateY(-20px); 
-    }
-}
+/* Arrange the navigation links horizontally. */
+.nav-list {
 
-/* ===== HIGHLIGHTS SECTION ===== */
-/* Container for 4 highlight cards */
-.highlights {
-    display: grid;
-    /* Auto-fit = responsive columns */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    padding: 3rem 0;
-}
-
-/* Individual highlight card */
-.highlight-card {
-    background: var(--bg-secondary);
-    padding: 2rem;
-    border-radius: 12px;
-    text-align: center;
-    transition: all 0.3s ease;
-}
-
-.highlight-card:hover {
-    /* Lift card on hover */
-    transform: translateY(-10px);
-    box-shadow: var(--shadow-lg);
-}
-
-/* Icon inside card */
-.highlight-card i {
-    font-size: 3rem;
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-}
-
-/* Card title */
-.highlight-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-}
-
-/* Card description */
-.highlight-card p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-}
-
-/* ===== PROJECTS SECTION ===== */
-
-.projects-section {
-    padding: 3rem 0;
-}
-
-/* Section title */
-.section-title {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    text-align: center;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Section description */
-.section-description {
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 1.1rem;
-    margin-bottom: 3rem;
-}
-
-/* Grid for project cards */
-.projects-grid {
-    display: grid;
-    /* Responsive: auto-fill creates as many columns as fit */
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
-    padding: 2rem 0;
-}
-
-/* Project card container */
-.project-card {
-    background: var(--bg-secondary);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: all 0.3s ease;
-    
-    /* Flexbox to stack items vertically */
-    display: flex;
-    flex-direction: column;
-}
-
-.project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: var(--shadow-lg);
-}
-
-/* Project image/icon area */
-.project-image {
-    height: 200px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 4rem;
-    color: white;
-}
-
-/* Project content area */
-.project-content {
-    padding: 2rem;
-    /* flex-grow: 1 = takes remaining vertical space */
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Project title */
-.project-content h3 {
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-}
-
-/* Project description */
-.project-content p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-    /* flex-grow: 1 = takes remaining vertical space */
-    flex-grow: 1;
-}
-
-/* Technology tags container */
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-/* Individual tech tag */
-.tech-tag {
-    background: var(--primary-color);
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-/* ===== CV SECTION ===== */
-
-/* Main CV container */
-.cv-container {
-    background: var(--bg-secondary);
-    border-radius: 12px;
-    padding: 3rem;
-    margin: 3rem 0;
-}
-
-/* CV header section */
-.cv-header {
-    text-align: center;
-    margin-bottom: 3rem;
-    border-bottom: 2px solid var(--border-color);
-    padding-bottom: 2rem;
-}
-
-/* CV header title */
-.cv-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Professional title under name */
-.cv-title {
-    font-size: 1.3rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-}
-
-/* Contact information layout */
-.cv-contact {
-    display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 2rem;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-}
 
-/* Individual contact item */
-.cv-contact span {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
+    gap: 4px;
 
-/* CV section container */
-.cv-section {
-    margin-bottom: 3rem;
-}
-
-/* CV section title */
-.cv-section-title {
-    font-size: 1.5rem;
-    color: var(--primary-color);
-    margin-bottom: 1.5rem;
-    border-bottom: 2px solid var(--border-color);
-    padding-bottom: 0.5rem;
-}
-
-/* CV item (job, education, etc.) */
-.cv-item {
-    margin-bottom: 2rem;
-}
-
-/* Header of CV item (job title + date) */
-.cv-item-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 0.5rem;
-}
-
-/* Job/position title */
-.cv-item h3 {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-}
-
-/* Date range styling */
-.cv-date {
-    color: var(--primary-color);
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
-/* Institution/company name */
-.cv-institution {
-    color: var(--text-secondary);
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-}
-
-/* Description text */
-.cv-description {
-    color: var(--text-secondary);
-    line-height: 1.6;
-}
-
-/* Bullet list in CV */
-.cv-list {
+    /* Remove the default bullet points. */
     list-style: none;
-    margin: 1rem 0;
+
+    margin: 0;
+    padding: 0;
+
 }
 
-/* List item */
-.cv-list li {
-    color: var(--text-secondary);
-    margin-bottom: 0.5rem;
-    padding-left: 1.5rem;
-    position: relative;
-    line-height: 1.6;
+
+/* Style each navigation link. */
+.nav-list a {
+
+    display: block;
+
+    padding: 8px 10px;
+
+    color: var(--warm-ivory);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    border-bottom: 2px solid transparent;
+    border-radius: 4px;
+
+    text-decoration: none;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+
 }
 
-/* Custom bullet point */
-.cv-list li:before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--primary-color);
+
+/* Highlight navigation links when hovered over. */
+.nav-list a:hover {
+
+    background-color: rgba(255, 255, 255, 0.10);
+
+    color: var(--champagne-gold);
+
+    text-decoration: none;
+
 }
 
-/* Skills grid layout */
-.skills-grid {
+
+/* Highlight the page currently being viewed.
+
+   Each HTML page identifies its own active navigation
+   link using aria-current="page". */
+.nav-list a[aria-current="page"] {
+
+    color: var(--champagne-gold);
+
+    border-bottom-color: var(--champagne-gold);
+
+}
+
+
+/* ==========================================================
+   SECTION 10: MOBILE MENU AND THEME BUTTONS
+   ========================================================== */
+
+
+/* Shared styling for both header buttons. */
+.menu-toggle,
+.theme-toggle {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 8px 12px;
+
+    background-color: transparent;
+    color: var(--warm-ivory);
+
+    border: 1px solid var(--champagne-gold);
+    border-radius: var(--radius-small);
+
+    /* Display a hand cursor when hovering. */
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
+}
+
+
+/* Invert button colours when hovered over. */
+.menu-toggle:hover,
+.theme-toggle:hover {
+
+    background-color: var(--champagne-gold);
+    color: var(--forest-green);
+
+}
+
+
+/* Hide the mobile menu button on desktop screens. */
+.menu-toggle {
+
+    display: none;
+
+    font-size: 1.4rem;
+
+}
+
+
+/* Prevent the theme button from shrinking. */
+.theme-toggle {
+
+    flex-shrink: 0;
+
+    font-size: 0.8rem;
+
+}
+
+
+/* Enlarge the sun or moon symbol. */
+#theme-icon {
+
+    font-size: 1.3rem;
+    line-height: 1;
+
+}
+
+
+/* ==========================================================
+   SECTION 11: HERO SECTION
+
+   The hero is the large introductory section at the top
+   of the homepage containing your name and photograph.
+   ========================================================== */
+
+.hero {
+
+    padding-top: 80px;
+    padding-bottom: 80px;
+
+    /* A subtle gradient adds depth to the background. */
+    background: linear-gradient(
+        135deg,
+        var(--background),
+        var(--surface-alt)
+    );
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* Arrange the introduction and photograph in two columns. */
+.hero-container {
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
+
+    /* The text column is slightly wider than the photo. */
+    grid-template-columns: 1.4fr 1fr;
+
+    align-items: center;
+
+    gap: 64px;
+
 }
 
-/* Skill category container */
-.skill-category h4 {
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-    font-size: 1.05rem;
+
+/* Prevent long text from overflowing the grid. */
+.hero-content {
+
+    min-width: 0;
+
 }
 
-/* Container for skill tags */
-.skill-tags {
+
+/* Reduce the spacing beneath the main name. */
+.hero-content h1 {
+
+    margin-bottom: 16px;
+
+    letter-spacing: -0.025em;
+
+}
+
+
+/* Professional title beneath the name. */
+.professional-title {
+
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+
+    font-weight: 500;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* Public geographic location. */
+.location {
+
+    font-size: 0.95rem;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* Technical interests displayed in the introduction. */
+.hero-description {
+
+    max-width: 580px;
+
+    font-size: 1.1rem;
+
+    color: var(--text-primary);
+
+}
+
+
+/* Arrange the Projects and C.V. buttons beside each other. */
+.hero-actions {
+
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+
+    gap: 14px;
+
+    margin-top: 28px;
+
 }
 
-/* Individual skill tag */
-.skill-tags span {
-    background: var(--primary-color);
-    color: white;
-    padding: 0.4rem 0.9rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 500;
+
+/* ==========================================================
+   SECTION 12: PROFILE PHOTOGRAPH
+
+   Until the photograph is uploaded, a GP monogram will
+   appear in its place.
+   ========================================================== */
+
+
+/* Container for the photograph or monogram. */
+.hero-portrait {
+
+    width: 100%;
+    max-width: 340px;
+
+    margin-left: auto;
+    margin-right: auto;
+
 }
 
-/* CV download section */
-.cv-download {
+
+/* Shared dimensions for the photograph and placeholder. */
+.profile-photo,
+.portrait-placeholder {
+
+    width: 100%;
+
+    /* Maintain a portrait-shaped frame. */
+    aspect-ratio: 4 / 5;
+
+    border: 3px solid var(--champagne-gold);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-hover);
+
+}
+
+
+/* Crop the photograph without stretching it. */
+.profile-photo {
+
+    object-fit: cover;
+
+    /* Position the photograph toward the upper centre. */
+    object-position: center 30%;
+
+}
+
+
+/* Temporary GP monogram design. */
+.portrait-placeholder {
+
+    display: grid;
+
+    /* Centre the GP lettering horizontally and vertically. */
+    place-items: center;
+
+    background: linear-gradient(
+        145deg,
+        var(--racing-green),
+        var(--forest-green)
+    );
+
+}
+
+
+/* Style the GP initials. */
+.portrait-placeholder span {
+
+    color: var(--champagne-gold);
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(4rem, 10vw, 7rem);
+
+    font-weight: 700;
+
+    letter-spacing: -0.06em;
+
+}
+
+
+/* ==========================================================
+   SECTION 13: WEBSITE BUTTONS
+
+   These button classes can be applied to links and
+   standard HTML button elements.
+   ========================================================== */
+
+
+/* Shared button appearance. */
+.button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 46px;
+
+    padding: 12px 24px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+
     text-align: center;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 2px solid var(--border-color);
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+
 }
 
-/* ===== FOOTER ===== */
 
-.footer {
-    background: var(--bg-secondary);
+/* Slightly lift buttons when hovered over. */
+.button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow);
+
+    text-decoration: none;
+
+}
+
+
+/* Return the button to its original position when clicked. */
+.button:active {
+
+    transform: translateY(0);
+
+}
+
+
+/* Primary button: British Racing Green background. */
+.button-primary {
+
+    background-color: var(--racing-green);
+    color: var(--porcelain-white);
+
+    border-color: var(--racing-green);
+
+}
+
+
+/* Darken the primary button when hovered over. */
+.button-primary:hover {
+
+    background-color: var(--forest-green);
+    color: var(--porcelain-white);
+
+}
+
+
+/* Add a visible border around primary buttons in dark mode. */
+html[data-theme="dark"] .button-primary {
+
+    border-color: var(--sage-green);
+
+}
+
+
+/* Secondary button: transparent with a gold outline. */
+.button-secondary {
+
+    background-color: transparent;
+
+    color: var(--link-color);
+
+    border-color: var(--champagne-gold);
+
+}
+
+
+/* Apply a gold background when hovered over. */
+.button-secondary:hover {
+
+    background-color: var(--champagne-gold);
+    color: var(--forest-green);
+
+}
+
+
+/* ==========================================================
+   SECTION 14: ABOUT ME SECTION
+   ========================================================== */
+
+.about-section {
+
+    background-color: var(--background);
+
+}
+
+
+/* Limit biography paragraph width for comfortable reading. */
+.about-section p:not(.eyebrow) {
+
+    max-width: 850px;
+
+    font-size: 1.05rem;
+
+}
+
+
+/* ==========================================================
+   SECTION 15: TECHNICAL INTERESTS
+   ========================================================== */
+
+.interests-section {
+
+    background-color: var(--surface-alt);
+
+}
+
+
+/* Arrange the six technical interest cards into columns. */
+.interests-grid {
+
+    display: grid;
+
+    /* Automatically create columns that fit the screen. */
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+
+    gap: 24px;
+
+    margin-top: 32px;
+
+}
+
+
+/* ==========================================================
+   SECTION 16: SHARED CARD DESIGN
+
+   These rules establish a consistent appearance for
+   interests, education, projects and other website cards.
+   ========================================================== */
+
+.interest-card,
+.education-card,
+.page-card,
+.project-card,
+.certification-card,
+.achievement-card,
+.calculator-card,
+.chart-card,
+.social-card {
+
+    background-color: var(--surface);
+
+    padding: 28px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+
+}
+
+
+/* Apply a subtle lifting effect to selected cards. */
+.interest-card:hover,
+.education-card:hover,
+.page-card:hover,
+.project-card:hover,
+.certification-card:hover,
+.achievement-card:hover,
+.social-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color: var(--champagne-gold);
+
+    box-shadow: var(--shadow-hover);
+
+}
+
+
+/* Supporting text inside cards. */
+.interest-card p,
+.education-card p,
+.page-card p,
+.project-card p,
+.certification-card p,
+.achievement-card p,
+.social-card p {
+
     color: var(--text-secondary);
+
+}
+
+
+/* Remove unnecessary spacing after the last paragraph. */
+.interest-card p:last-child,
+.education-card p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* Add a decorative green border above technical cards. */
+.interest-card {
+
+    border-top: 3px solid var(--racing-green);
+
+}
+
+
+/* Use gold borders above technical cards in dark mode. */
+html[data-theme="dark"] .interest-card {
+
+    border-top-color: var(--champagne-gold);
+
+}
+
+
+/* ==========================================================
+   SECTION 17: EDUCATION SECTION
+   ========================================================== */
+
+.education-section {
+
+    background-color: var(--background);
+
+}
+
+
+/* Arrange education cards into two columns when possible. */
+.education-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+
+    gap: 24px;
+
+    margin-top: 32px;
+    margin-bottom: 28px;
+
+}
+
+
+/* Decorative gold border on the left of education cards. */
+.education-card {
+
+    border-left: 4px solid var(--champagne-gold);
+
+}
+
+
+/* Graduation year. */
+.education-card .education-year {
+
+    color: var(--accent-text);
+
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+}
+
+
+/* Qualification title. */
+.education-card .qualification {
+
+    color: var(--text-primary);
+
+    font-weight: 600;
+
+}
+
+
+/* Highlight the academic honours distinction. */
+.education-card .honours {
+
+    display: inline-block;
+
+    padding: 4px 12px;
+
+    background-color: var(--racing-green);
+    color: var(--warm-ivory);
+
+    border: 1px solid var(--champagne-gold);
+    border-radius: var(--radius-small);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+}
+
+
+/* Standard text links used below sections. */
+.text-link {
+
+    font-weight: 600;
+
+    color: var(--link-color);
+
+}
+
+
+/* ==========================================================
+   SECTION 18: WEBSITE DIRECTORY CARDS
+
+   These cards link to the seven additional website pages.
+   ========================================================== */
+
+.explore-section {
+
+    background-color: var(--surface-alt);
+
+}
+
+
+/* Responsive grid for the website directory. */
+.page-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+
+    gap: 24px;
+
+    margin-top: 32px;
+
+}
+
+
+/* Make the entire card a clickable area. */
+.page-card {
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 210px;
+
+    color: var(--text-primary);
+
+    text-decoration: none;
+
+}
+
+
+/* Prevent underlining of the entire clickable card. */
+.page-card:hover {
+
+    background-color: var(--hover-surface);
+
+    text-decoration: none;
+
+}
+
+
+/* Decorative card number. */
+.card-number {
+
+    margin-bottom: 14px;
+
+    color: var(--accent-text);
+
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+
+}
+
+
+/* Keep card descriptions readable. */
+.page-card p {
+
+    margin-bottom: 20px;
+
+}
+
+
+/* Place the link description at the bottom of the card. */
+.card-link {
+
+    /* Automatically consume remaining vertical space. */
+    margin-top: auto;
+
+    color: var(--link-color);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+}
+
+
+/* ==========================================================
+   SECTION 19: PROFESSIONAL CONNECTIONS
+   ========================================================== */
+
+.connect-section {
+
+    background-color: var(--background);
+
     text-align: center;
-    padding: 2rem;
-    margin-top: 4rem;
-    border-top: 1px solid var(--border-color);
+
 }
 
-/* ===== RESPONSIVE DESIGN (Mobile) ===== */
-/* 
-  @media queries = different styles for different screen sizes
-  Like having different code paths based on button pressed
-  768px = typical tablet size
-*/
-@media (max-width: 768px) {
-    /* Hero section: stack columns vertically */
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 2rem 0;
-    }
 
-    /* Smaller title on mobile */
-    .hero-content h1 {
-        font-size: 2.5rem;
-    }
+/* Centre the connection section's description. */
+.connect-section p {
 
-    /* Tighter nav menu spacing */
-    .nav-menu {
-        gap: 1rem;
-        font-size: 0.9rem;
-    }
+    max-width: 650px;
 
-    /* Single column for projects */
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
+    margin-left: auto;
+    margin-right: auto;
 
-    /* Smaller CV padding */
-    .cv-container {
-        padding: 1.5rem;
-    }
-
-    /* Stack CV header items vertically */
-    .cv-item-header {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    /* Single column for skills */
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-
-    /* Stack buttons vertically */
-    .cta-buttons {
-        flex-direction: column;
-    }
-
-    /* Center button content */
-    .btn {
-        justify-content: center;
-    }
-
-    /* Center social links */
-    .social-links {
-        justify-content: center;
-    }
 }
 
-/* ===== RESPONSIVE DESIGN (Small Mobile) ===== */
-/* 480px = small phone size */
-@media (max-width: 480px) {
-    /* Even smaller titles */
-    .hero-content h1 {
-        font-size: 2rem;
-    }
 
-    .hero-subtitle {
-        font-size: 1.2rem;
-    }
+/* Add spacing above the LinkedIn button. */
+.connect-section .button {
 
-    .section-title {
-        font-size: 2rem;
-    }
+    margin-top: 12px;
 
-    /* Very compact nav */
-    .nav-menu {
-        gap: 0.5rem;
-        font-size: 0.8rem;
-    }
-
-    /* Stack contact info vertically */
-    .cv-contact {
-        flex-direction: column;
-        gap: 0.5rem;
-        font-size: 0.9rem;
-    }
 }
 
-/* ===== PRINT STYLES ===== */
-/* 
-  @media print = styles when printing/saving as PDF
-  Hide navigation, footer, buttons - just show content
-*/
-@media print {
-    /* Hide navigation when printing */
-    .navbar,
-    .footer,
-    .cta-buttons,
+
+/* ==========================================================
+   SECTION 20: WEBSITE FOOTER
+   ========================================================== */
+
+.site-footer {
+
+    padding-top: 48px;
+    padding-bottom: 24px;
+
+    background-color: var(--forest-green);
+    color: var(--warm-ivory);
+
+    border-top: 2px solid var(--champagne-gold);
+
+}
+
+
+/* Arrange footer content into a three-column grid. */
+.footer-container {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 24px;
+
+    align-items: start;
+
+}
+
+
+/* Footer version of the GP Machine Shop logo. */
+.footer-logo {
+
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+
+    padding: 3px;
+
+    background-color: var(--warm-ivory);
+
+    border: 1px solid var(--champagne-gold);
+    border-radius: var(--radius-small);
+
+    margin-bottom: 12px;
+
+}
+
+
+/* Website owner's name in the footer. */
+.footer-name {
+
+    color: var(--champagne-gold);
+
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* General footer paragraph styling. */
+.site-footer p {
+
+    font-size: 0.9rem;
+
+}
+
+
+/* Arrange footer links vertically. */
+.footer-navigation,
+.footer-socials {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+
+/* Footer hyperlinks. */
+.site-footer a {
+
+    color: var(--warm-ivory);
+
+    font-size: 0.9rem;
+
+}
+
+
+/* Highlight footer hyperlinks when hovered over. */
+.site-footer a:hover {
+
+    color: var(--champagne-gold);
+
+}
+
+
+/* Copyright information across the bottom of the footer. */
+.copyright {
+
+    /* Span the first two grid columns. */
+    grid-column: 1 / 3;
+
+    margin: 0;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(197, 165, 114, 0.35);
+
+    color: var(--sage-green);
+
+}
+
+
+/* Return-to-top link. */
+.back-to-top {
+
+    grid-column: 3;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(197, 165, 114, 0.35);
+
+    text-align: right;
+
+}
+
+
+/* ==========================================================
+   SECTION 21: ADDITIONAL PAGE LAYOUTS
+
+   These reusable styles prepare the website for the
+   remaining pages we will create later.
+   ========================================================== */
+
+
+/* Introductory banner for secondary website pages. */
+.page-hero {
+
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    background: linear-gradient(
+        135deg,
+        var(--background),
+        var(--surface-alt)
+    );
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* Description beneath secondary page headings. */
+.page-description {
+
+    max-width: 750px;
+
+    color: var(--text-secondary);
+
+    font-size: 1.1rem;
+
+}
+
+
+/* Responsive grids for future website pages. */
+.projects-grid,
+.certifications-grid,
+.achievements-grid,
+.calculators-grid,
+.charts-grid,
+.socials-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: 24px;
+
+}
+
+
+/* ==========================================================
+   SECTION 22: PROJECT IMAGES
+   ========================================================== */
+
+
+/* Maintain consistent dimensions for project photographs. */
+.project-image {
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    object-fit: cover;
+
+    border-radius: var(--radius-small);
+
+    margin-bottom: 20px;
+
+}
+
+
+/* ==========================================================
+   SECTION 23: TECHNICAL CALCULATORS
+
+   Shared form and output styling for future calculators.
+   The actual calculations will be implemented separately
+   using JavaScript.
+   ========================================================== */
+
+
+/* Group a label and its corresponding input field. */
+.form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* Form field labels. */
+label {
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+}
+
+
+/* Style common text fields and selection menus. */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    background-color: var(--background);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+}
+
+
+/* Allow text areas to be resized vertically. */
+textarea {
+
+    min-height: 100px;
+
+    resize: vertical;
+
+}
+
+
+/* Technical numerical inputs use a fixed-width font. */
+input[type="number"] {
+
+    font-family: var(--font-mono);
+
+}
+
+
+/* Highlight input fields when selected. */
+input:focus,
+select:focus,
+textarea:focus {
+
+    border-color: var(--link-color);
+
+}
+
+
+/* Style calculator result panels. */
+.calculator-result {
+
+    margin-top: 24px;
+    padding: 24px;
+
+    background-color: var(--surface-alt);
+
+    border-left: 4px solid var(--champagne-gold);
+    border-radius: var(--radius-small);
+
+}
+
+
+/* Large numerical result text. */
+.result-value {
+
+    color: var(--heading-color);
+
+    font-family: var(--font-mono);
+
+    font-size: clamp(1.5rem, 4vw, 2rem);
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================================
+   SECTION 24: TECHNICAL TABLES AND CHARTS
+   ========================================================== */
+
+
+/* Allow wide tables to scroll on smaller screens. */
+.table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+}
+
+
+/* Standard table layout. */
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 0.9rem;
+
+}
+
+
+/* Table heading cells. */
+th {
+
+    padding: 14px 16px;
+
+    background-color: var(--racing-green);
+    color: var(--warm-ivory);
+
+    text-align: left;
+
+}
+
+
+/* Ordinary table data cells. */
+td {
+
+    padding: 12px 16px;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* Alternate table row colours to improve readability. */
+tbody tr:nth-child(even) {
+
+    background-color: var(--surface-alt);
+
+}
+
+
+/* Highlight table rows when hovered over. */
+tbody tr:hover {
+
+    background-color: var(--hover-surface);
+
+}
+
+
+/* Reserve space for future interactive charts. */
+.chart-container {
+
+    position: relative;
+
+    width: 100%;
+    height: 320px;
+
+}
+
+
+/* ==========================================================
+   SECTION 25: JAVASCRIPT DISABLED MESSAGE
+   ========================================================== */
+
+.noscript-message {
+
+    margin: 0;
+    padding: 16px;
+
+    background-color: var(--champagne-gold);
+    color: var(--forest-green);
+
+    text-align: center;
+
+    font-size: 0.9rem;
+
+}
+
+
+/* ==========================================================
+   SECTION 26: RESPONSIVE DESIGN - TABLETS
+
+   Media queries apply different CSS rules depending on
+   the width of the visitor's screen.
+
+   This section applies to screens 1100 pixels wide
+   or smaller.
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    /* Allow the navigation to occupy a second header row. */
+    .main-navigation {
+
+        order: 3;
+
+        flex-basis: 100%;
+
+    }
+
+    /* Push the theme button toward the right. */
     .theme-toggle {
-        display: none;
+
+        margin-left: auto;
+
     }
 
-    /* Remove CV container background */
-    .cv-container {
-        box-shadow: none;
-        background: transparent;
+    /* Reduce the space between hero columns. */
+    .hero-container {
+
+        gap: 36px;
+
     }
 
-    /* Print in black and white */
-    body {
-        background: white;
-        color: black;
-    }
 }
+
+
+/* ==========================================================
+   SECTION 27: RESPONSIVE DESIGN - SMALL TABLETS
+
+   Applies to screens 900 pixels wide or smaller.
+   ========================================================== */
+
+@media (max-width: 900px) {
+
+    /* Reduce the spacing around page sections. */
+    .section {
+
+        padding-top: 56px;
+        padding-bottom: 56px;
+
+    }
+
+    /* Reduce hero spacing. */
+    .hero {
+
+        padding-top: 56px;
+        padding-bottom: 56px;
+
+    }
+
+    /* Reduce photograph width. */
+    .hero-portrait {
+
+        max-width: 280px;
+
+    }
+
+    /* Reduce padding inside cards. */
+    .interest-card,
+    .education-card,
+    .page-card,
+    .project-card,
+    .certification-card,
+    .achievement-card,
+    .calculator-card,
+    .chart-card,
+    .social-card {
+
+        padding: 22px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SECTION 28: RESPONSIVE DESIGN - MOBILE PHONES
+
+   Applies to screens 768 pixels wide or smaller.
+
+   JavaScript will add the js-enabled class to the HTML
+   element when interactive navigation is available.
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    /* Reduce the spacing between content and screen edges. */
+    :root {
+
+        --page-padding: 18px;
+
+    }
+
+    /* Adjust scrolling for the smaller navigation header. */
+    html {
+
+        scroll-padding-top: 90px;
+
+    }
+
+    /* Reduce header spacing. */
+    .header-container {
+
+        gap: 10px;
+
+        padding-top: 12px;
+        padding-bottom: 12px;
+
+    }
+
+    /* Reduce logo size on mobile devices. */
+    .brand-logo {
+
+        width: 44px;
+        height: 44px;
+
+    }
+
+    /* Reduce the website name size. */
+    .brand-name {
+
+        font-size: 1rem;
+
+    }
+
+    /* Show the mobile menu button when JavaScript is ready. */
+    .js-enabled .menu-toggle {
+
+        display: inline-flex;
+
+        margin-left: auto;
+
+    }
+
+    /* Hide the navigation until the menu button is pressed.
+
+       Without JavaScript, the navigation remains visible
+       so visitors can still access every page. */
+    .js-enabled .main-navigation {
+
+        display: none;
+
+    }
+
+    /* Display the navigation when JavaScript opens it. */
+    .js-enabled .main-navigation.is-open {
+
+        display: block;
+
+    }
+
+    /* Arrange mobile navigation links vertically. */
+    .nav-list {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 4px;
+
+        padding-top: 12px;
+
+        border-top: 1px solid var(--champagne-gold);
+
+    }
+
+    /* Increase the clickable area of mobile links. */
+    .nav-list a {
+
+        padding: 12px;
+
+        font-size: 0.95rem;
+
+    }
+
+    /* Make the theme button more compact. */
+    .theme-toggle {
+
+        margin-left: 0;
+
+        min-width: 44px;
+
+        padding: 8px;
+
+    }
+
+    /* Hide the theme label visually on mobile.
+       The button retains its accessible description. */
+    #theme-label {
+
+        display: none;
+
+    }
+
+    /* Stack the introduction and photograph vertically. */
+    .hero-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 36px;
+
+        text-align: center;
+
+    }
+
+    /* Display the portrait above the introduction. */
+    .hero-portrait {
+
+        order: -1;
+
+        max-width: 220px;
+
+    }
+
+    /* Centre the decorative gold line in the hero. */
+    .hero .accent-line {
+
+        margin-left: auto;
+        margin-right: auto;
+
+    }
+
+    /* Centre the hero description. */
+    .hero-description {
+
+        margin-left: auto;
+        margin-right: auto;
+
+    }
+
+    /* Centre the main action buttons. */
+    .hero-actions {
+
+        justify-content: center;
+
+    }
+
+    /* Reduce vertical section spacing. */
+    .section {
+
+        padding-top: 44px;
+        padding-bottom: 44px;
+
+    }
+
+    /* Reduce secondary page banner spacing. */
+    .page-hero {
+
+        padding-top: 40px;
+        padding-bottom: 40px;
+
+    }
+
+    /* Stack footer content vertically. */
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+    }
+
+    /* Centre the footer logo. */
+    .footer-logo {
+
+        margin-left: auto;
+        margin-right: auto;
+
+    }
+
+    /* Arrange footer navigation horizontally when possible. */
+    .footer-navigation {
+
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 16px;
+
+    }
+
+    /* Make copyright information occupy the full width. */
+    .copyright {
+
+        grid-column: 1;
+
+    }
+
+    /* Centre the back-to-top link. */
+    .back-to-top {
+
+        grid-column: 1;
+
+        text-align: center;
+
+        border-top: none;
+
+        padding-top: 0;
+
+    }
+
+    /* Reduce chart height for smaller displays. */
+    .chart-container {
+
+        height: 260px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SECTION 29: RESPONSIVE DESIGN - SMALL PHONES
+
+   Applies to screens 480 pixels wide or smaller.
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+    /* Further reduce the page edge spacing. */
+    :root {
+
+        --page-padding: 16px;
+
+    }
+
+    /* Prevent the brand from overflowing narrow screens. */
+    .brand {
+
+        flex-shrink: 1;
+        min-width: 0;
+
+        gap: 8px;
+
+    }
+
+    /* Allow the name to wrap if necessary. */
+    .brand-name {
+
+        font-size: 0.9rem;
+
+    }
+
+    /* Stack the main homepage buttons vertically. */
+    .hero-actions {
+
+        flex-direction: column;
+
+    }
+
+    /* Make the hero buttons fill the available width. */
+    .hero-actions .button {
+
+        width: 100%;
+
+    }
+
+    /* Display cards in a single column. */
+    .interests-grid,
+    .education-grid,
+    .page-grid,
+    .projects-grid,
+    .certifications-grid,
+    .achievements-grid,
+    .calculators-grid,
+    .charts-grid,
+    .socials-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+    /* Reduce card padding on small screens. */
+    .interest-card,
+    .education-card,
+    .page-card,
+    .project-card,
+    .certification-card,
+    .achievement-card,
+    .calculator-card,
+    .chart-card,
+    .social-card {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SECTION 30: REDUCED MOTION ACCESSIBILITY
+
+   Some visitors prefer fewer animations because movement
+   can cause discomfort.
+
+   Respect the operating system's reduced-motion setting.
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SECTION 31: PRINT STYLING
+
+   These rules apply when someone prints a website page.
+
+   This will be particularly useful on the C.V. page.
+   ========================================================== */
+
+@media print {
+
+    /* Use a simple black and white print layout. */
+    :root,
+    html[data-theme="dark"] {
+
+        --background: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-alt: #FFFFFF;
+
+        --text-primary: #000000;
+        --text-secondary: #333333;
+        --heading-color: #000000;
+        --link-color: #000000;
+        --accent-text: #333333;
+
+        --border-color: #CCCCCC;
+
+    }
+
+    /* Remove navigation and unnecessary interactive controls. */
+    .site-header,
+    .site-footer,
+    .hero-actions,
+    .theme-toggle,
+    .menu-toggle,
+    .skip-link,
+    .back-to-top,
+    .noscript-message,
+    .button {
+
+        display: none !important;
+
+    }
+
+    /* Remove decorative backgrounds and shadows. */
+    * {
+
+        box-shadow: none !important;
+
+        text-shadow: none !important;
+
+    }
+
+    /* Use standard printed text sizing. */
+    body {
+
+        background-color: #FFFFFF;
+        color: #000000;
+
+        font-size: 11pt;
+
+    }
+
+    /* Remove screen-oriented content width restrictions. */
+    .container {
+
+        max-width: none;
+
+        padding: 0;
+
+    }
+
+    /* Reduce vertical spacing to conserve paper. */
+    .section,
+    .hero,
+    .page-hero {
+
+        padding-top: 16px;
+        padding-bottom: 16px;
+
+        background: #FFFFFF;
+
+    }
+
+    /* Avoid splitting individual cards across printed pages. */
+    article,
+    .education-card,
+    .certification-card,
+    .achievement-card {
+
+        break-inside: avoid;
+
+    }
+
+    /* Keep headings with the content that follows them. */
+    h1,
+    h2,
+    h3 {
+
+        break-after: avoid;
+
+    }
+
+}
+
+
+/* ==========================================================
+   END OF FILE: style.css
+   ========================================================== */
