@@ -1639,7 +1639,7 @@ Mississauga, Ontario, Canada
 
 **Professional portfolio:**
 
-https://grant-pantaleo.github.io/
+https://grant-pantaleo.github.io/cv
 
 **LinkedIn:**
 
