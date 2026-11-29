@@ -1,240 +1,938 @@
-<!-- 
-  ===== INDEX.HTML =====
-  This is the HOME PAGE of the portfolio website
-  
-  Think of this like the main structure of your Arduino code:
-  - <!DOCTYPE html> = #include statements (tells browser what language this is)
-  - <html> = int main() (the main container)
-  - <head> = where you declare variables and import libraries
-  - <body> = where your setup() and loop() code goes
--->
 
 <!DOCTYPE html>
-<!-- Declares this is an HTML5 document -->
-<html lang="en">
-<!-- <html> = the root container (like curly braces { } in C++) -->
-<!-- lang="en" = language attribute (English) -->
+
+<!-- ==========================================================
+     GRANT PANTALEO | PERSONAL AND PROFESSIONAL PORTFOLIO
+     ==========================================================
+
+     FILE:        index.html
+     VERSION:     1.0
+     PURPOSE:     Main website homepage
+     LANGUAGE:    HTML5
+     HOSTING:     GitHub Pages
+
+     RELATED FILES:
+
+     style.css  = Website colours, fonts, spacing and layout.
+     script.js  = Interactive features and theme switching.
+     assets/    = Images, documents and other resources.
+
+     COMMENTS:
+     Comments explain the code and are not displayed on the
+     website. However, they are visible in the source code.
+
+     ========================================================== -->
+
+
+<!-- Set the website language to Canadian English. -->
+<html lang="en-CA">
+
+
+<!-- ==========================================================
+     SECTION 01: WEBSITE CONFIGURATION
+
+     The head contains information for browsers and search
+     engines. It does not contain the visible page content.
+     ========================================================== -->
 
 <head>
-  <!-- 
-    <head> section = Like #include statements and variable declarations in C++
-    Contains metadata, title, and imports
-  -->
-  
-  <!-- Character encoding - tells browser this is UTF-8 text -->
-  <meta charset="UTF-8">
-  
-  <!-- 
-    Viewport meta tag = tells mobile devices how to display the page
-    Similar to setting up Serial communication parameters in Arduino
-  -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Page title - appears in browser tab -->
-  <title>Guilherme Pantaleo - Mechatronics Engineer</title>
-  
-  <!-- Link to external CSS file (style.css)
-       This is like importing a library: #include "style.h"
-  -->
-  <link rel="stylesheet" href="style.css">
-  
-  <!-- 
-    Font Awesome icon library import
-    Provides icons like moon, star, github, linkedin, etc.
-    Similar to using external libraries like Servo.h in Arduino
-  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Allow standard letters, numbers and special characters. -->
+    <meta charset="UTF-8">
+
+    <!-- Make the website compatible with different screen sizes. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Set the title displayed in the browser tab. -->
+    <title>Grant Pantaleo | Home</title>
+
+    <!-- Identify the website author. -->
+    <meta name="author" content="Grant Pantaleo">
+
+    <!-- Describe the website for search engines. -->
+    <meta name="description"
+          content="Grant Pantaleo's personal portfolio featuring
+          machining, manufacturing, industrial controls,
+          technical projects and professional achievements.">
+
+    <!-- Set British Racing Green as the browser theme colour. -->
+    <meta name="theme-color" content="#004225">
+
+    <!-- Set the title used when sharing the website. -->
+    <meta property="og:title"
+          content="Grant Pantaleo | Personal Portfolio">
+
+    <!-- Set the description used when sharing the website. -->
+    <meta property="og:description"
+          content="Explore my projects, technical resources,
+          education, certifications and achievements.">
+
+    <!-- Identify this page as a website. -->
+    <meta property="og:type" content="website">
+
+    <!-- Use the GP Machine Shop logo as the browser tab icon. -->
+    <link rel="icon"
+          type="image/png"
+          href="assets/images/gp-logo.png">
+
+    <!-- Connect the external CSS design file. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Connect the external JavaScript file.
+         Defer allows the HTML to load before JavaScript runs. -->
+    <script src="script.js" defer></script>
+
 </head>
 
+
+<!-- ==========================================================
+     SECTION 02: WEBSITE BODY
+
+     Everything inside the body belongs to the visible website
+     or supports its interactive functionality.
+     ========================================================== -->
+
 <body>
-  <!-- Main body content - everything visible on the page goes here -->
-  
-  <!-- ===== NAVIGATION BAR ===== -->
-  <!-- This is the top menu bar with Home, Projects, CV tabs -->
-  <nav class="navbar">
-    <!-- <nav> = semantic HTML tag for navigation -->
-    <!-- class="navbar" = CSS styling identifier (like variable name) -->
-    
-    <div class="nav-container">
-      <!-- Container div groups related elements together -->
-      
-      <!-- Logo/Brand section -->
-      <div class="nav-logo">
-        <!-- Link back to homepage -->
-        <a href="index.html">Guilherme Pantaleo</a>
-      </div>
-      
-      <!-- Navigation menu items -->
-      <ul class="nav-menu">
-        <!-- <ul> = unordered list (like an array) -->
-        <!-- <li> = list item (array element) -->
-        
-        <!-- Home link -->
-        <li><a href="index.html" class="nav-link active">Home</a></li>
-        <!-- class="active" = currently selected page (CSS will highlight it) -->
-        
-        <!-- Projects link -->
-        <li><a href="projects.html" class="nav-link">Projects</a></li>
-        
-        <!-- CV link -->
-        <li><a href="cv.html" class="nav-link">CV</a></li>
-      </ul>
-      
-      <!-- Dark mode toggle button -->
-      <!-- 
-        This button switches between light and dark themes
-        Similar to digitalWrite(LED_PIN, HIGH) in Arduino - changes state
-      -->
-      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
-        <!-- <button> = clickable element -->
-        <!-- id="themeToggle" = unique identifier (for JavaScript) -->
-        <!-- <i> = icon tag from Font Awesome -->
-        <i class="fas fa-moon"></i>
-        <!-- fa-moon = Font Awesome moon icon -->
-      </button>
-    </div>
-  </nav>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="container">
-    <!-- <main> = semantic tag for main content -->
-    <!-- Similar to void loop() { } in Arduino -->
-    
-    <!-- ===== HERO SECTION ===== -->
-    <!-- Hero = large, prominent welcome section at top of page -->
-    <section class="hero">
-      <!-- <section> = logical grouping of related content -->
-      
-      <!-- Left side: text content -->
-      <div class="hero-content">
-        <!-- Main title/heading -->
-        <h1 class="hero-title">Guilherme Pantaleo</h1>
-        <!-- <h1> = heading level 1 (largest) -->
-        
-        <!-- Subtitle -->
-        <p class="hero-subtitle">Mechatronics Engineering Student</p>
-        <!-- <p> = paragraph of text -->
-        
-        <!-- Description paragraph -->
-        <p class="hero-description">
-          Passionate about robotics, automation, and innovative engineering solutions. 
-          Combining mechanical design, electronics, and software development to create 
-          cutting-edge mechatronic systems.
+    <!-- Accessibility feature for keyboard navigation. -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    <!-- ======================================================
+         SECTION 03: HEADER AND NAVIGATION
+
+         This section will be repeated on every website page.
+         ====================================================== -->
+
+    <header class="site-header">
+
+        <!-- Container used to align the header elements. -->
+        <div class="header-container">
+
+            <!-- Clicking the logo returns to the homepage. -->
+            <a href="index.html"
+               class="brand"
+               aria-label="Grant Pantaleo homepage">
+
+                <!-- Load the original GP Machine Shop logo. -->
+                <img src="assets/images/gp-logo.png"
+                     alt="GP Machine Shop logo"
+                     class="brand-logo"
+                     width="60"
+                     height="60">
+
+                <!-- Display the website name beside the logo. -->
+                <span class="brand-name">
+                    Grant Pantaleo
+                </span>
+
+            </a>
+
+
+            <!-- ==============================================
+                 SECTION 03A: MOBILE MENU BUTTON
+
+                 JavaScript will activate this button on
+                 smaller screens.
+                 ============================================== -->
+
+            <button type="button"
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-controls="main-navigation"
+                    aria-expanded="false"
+                    hidden>
+
+                <!-- Display the three-line menu symbol. -->
+                <span aria-hidden="true">&#9776;</span>
+
+            </button>
+
+
+            <!-- ==============================================
+                 SECTION 03B: MAIN NAVIGATION
+
+                 Each link points to a separate HTML file.
+                 Relative paths work with GitHub Pages.
+                 ============================================== -->
+
+            <nav id="main-navigation"
+                 class="main-navigation"
+                 aria-label="Main navigation">
+
+                <!-- Group the navigation links together. -->
+                <ul class="nav-list">
+
+                    <!-- aria-current marks the current page. -->
+                    <li>
+                        <a href="index.html"
+                           aria-current="page">
+                            Home
+                        </a>
+                    </li>
+
+                    <!-- Link to the engineering projects page. -->
+                    <li>
+                        <a href="projects.html">Projects</a>
+                    </li>
+
+                    <!-- Link to the interactive calculators. -->
+                    <li>
+                        <a href="calculators.html">Calculators</a>
+                    </li>
+
+                    <!-- Link to charts and data visualizations. -->
+                    <li>
+                        <a href="charts.html">Charts</a>
+                    </li>
+
+                    <!-- Link to professional qualifications. -->
+                    <li>
+                        <a href="certifications.html">
+                            Certifications
+                        </a>
+                    </li>
+
+                    <!-- Link to awards and accomplishments. -->
+                    <li>
+                        <a href="achievements.html">
+                            Achievements
+                        </a>
+                    </li>
+
+                    <!-- Link to the curriculum vitae. -->
+                    <li>
+                        <a href="cv.html">C.V.</a>
+                    </li>
+
+                    <!-- Link to social media profiles. -->
+                    <li>
+                        <a href="socials.html">Socials</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- ==============================================
+                 SECTION 03C: LIGHT AND DARK MODE
+
+                 JavaScript will change the website theme
+                 when this button is pressed.
+
+                 The selected theme will be remembered
+                 between visits and across website pages.
+                 ============================================== -->
+
+            <button type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch colour theme"
+                    aria-pressed="false"
+                    hidden>
+
+                <!-- JavaScript will update this symbol. -->
+                <span id="theme-icon" aria-hidden="true">
+                    &#9790;
+                </span>
+
+                <!-- Text describing the theme button. -->
+                <span id="theme-label">Dark mode</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 04: MAIN PAGE CONTENT
+
+         The main element identifies the primary content.
+         ====================================================== -->
+
+    <main id="main-content">
+
+
+        <!-- ==================================================
+             SECTION 05: HERO SECTION
+
+             The hero is the first major section visitors see.
+             It introduces the website owner and provides
+             shortcuts to important pages.
+             ================================================== -->
+
+        <section class="hero"
+                 aria-labelledby="hero-heading">
+
+            <div class="container hero-container">
+
+                <!-- Left side: personal introduction. -->
+                <div class="hero-content">
+
+                    <!-- Small introductory heading. -->
+                    <p class="eyebrow">
+                        Personal &amp; Professional Portfolio
+                    </p>
+
+                    <!-- Main heading of the entire homepage. -->
+                    <h1 id="hero-heading">
+                        Grant Pantaleo
+                    </h1>
+
+                    <!-- Current professional or academic title. -->
+                    <p class="professional-title">
+                        Student at Humber Polytechnic
+                    </p>
+
+                    <!-- Decorative gold divider.
+                         CSS will control its appearance. -->
+                    <div class="accent-line"
+                         aria-hidden="true">
+                    </div>
+
+                    <!-- General public location. -->
+                    <p class="location">
+                        Mississauga, Ontario, Canada
+                    </p>
+
+                    <!-- Short description of technical interests. -->
+                    <p class="hero-description">
+                        Machining, manufacturing, industrial
+                        controls, electronics and networking.
+                    </p>
+
+                    <!-- Main homepage action buttons. -->
+                    <div class="hero-actions">
+
+                        <!-- Primary button. -->
+                        <a href="projects.html"
+                           class="button button-primary">
+                            Explore My Projects
+                        </a>
+
+                        <!-- Secondary button. -->
+                        <a href="cv.html"
+                           class="button button-secondary">
+                            View My C.V.
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right side: personal photograph. -->
+                <div class="hero-portrait">
+
+                    <!-- Temporary placeholder.
+
+                         JavaScript will attempt to load
+                         assets/images/headshot.jpg.
+
+                         If the photograph does not exist,
+                         this GP monogram remains visible. -->
+
+                    <div id="portrait-placeholder"
+                         class="portrait-placeholder"
+                         role="img"
+                         aria-label="GP monogram">
+
+                        <span aria-hidden="true">GP</span>
+
+                    </div>
+
+                    <!-- The photograph is initially hidden.
+
+                         JavaScript will display it only
+                         after the image loads successfully. -->
+
+                    <img id="profile-photo"
+                         class="profile-photo"
+                         data-src="assets/images/headshot.jpg"
+                         alt="Portrait of Grant Pantaleo"
+                         width="400"
+                         height="500"
+                         hidden>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 06: ABOUT ME
+
+             This section contains the personal biography.
+             Edit the paragraphs to update the introduction.
+             ================================================== -->
+
+        <section id="about"
+                 class="section about-section"
+                 aria-labelledby="about-heading">
+
+            <div class="container">
+
+                <!-- Section heading. -->
+                <p class="eyebrow">Introduction</p>
+
+                <h2 id="about-heading">About Me</h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <!-- Biography paragraph 1. -->
+                <p>
+                    I am a student at Humber Polytechnic
+                    with a passion for machining, manufacturing,
+                    industrial controls, electronics and
+                    networking.
+                </p>
+
+                <!-- Biography paragraph 2. -->
+                <p>
+                    My technical background includes conventional
+                    and CNC machining, CAD/CAM, electrical systems
+                    and hands-on mechanical projects. Through my
+                    involvement in competitive robotics and the
+                    Royal Canadian Air Cadets, I have developed
+                    leadership, teamwork, discipline and
+                    problem-solving skills.
+                </p>
+
+                <!-- Biography paragraph 3. -->
+                <p>
+                    I enjoy designing, building, repairing and
+                    improving mechanical and electrical systems.
+                    This website serves as a collection of my
+                    projects, technical resources, professional
+                    qualifications and personal achievements
+                    as I continue developing my skills in the
+                    industrial trades.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 07: TECHNICAL INTERESTS
+
+             Each article represents an individual area of
+             technical knowledge or professional interest.
+             ================================================== -->
+
+        <section class="section interests-section"
+                 aria-labelledby="interests-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Technical Background</p>
+
+                <h2 id="interests-heading">
+                    Areas of Interest
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <!-- CSS will arrange these cards into a grid. -->
+                <div class="interests-grid">
+
+                    <!-- Interest 1: machining. -->
+                    <article class="interest-card">
+
+                        <h3>Machining</h3>
+
+                        <p>
+                            Conventional milling, CNC milling,
+                            engine lathes, precision measurement
+                            and metalworking.
+                        </p>
+
+                    </article>
+
+                    <!-- Interest 2: manufacturing. -->
+                    <article class="interest-card">
+
+                        <h3>Manufacturing</h3>
+
+                        <p>
+                            Mechanical assembly, fabrication,
+                            CAD/CAM, manufacturing processes
+                            and 3D printing.
+                        </p>
+
+                    </article>
+
+                    <!-- Interest 3: industrial controls. -->
+                    <article class="interest-card">
+
+                        <h3>Industrial Controls</h3>
+
+                        <p>
+                            Electrical sensors, motors,
+                            automation and industrial
+                            control systems.
+                        </p>
+
+                    </article>
+
+                    <!-- Interest 4: electronics. -->
+                    <article class="interest-card">
+
+                        <h3>Electronics</h3>
+
+                        <p>
+                            Soldering, electronic assembly,
+                            troubleshooting, repair and
+                            battery systems.
+                        </p>
+
+                    </article>
+
+                    <!-- Interest 5: networking. -->
+                    <article class="interest-card">
+
+                        <h3>Networking</h3>
+
+                        <p>
+                            Wired infrastructure, IoT devices,
+                            security camera systems, network
+                            installation and troubleshooting.
+                        </p>
+
+                    </article>
+
+                    <!-- Interest 6: mechanical systems. -->
+                    <article class="interest-card">
+
+                        <h3>Mechanical Systems</h3>
+
+                        <p>
+                            Mechanical maintenance, equipment
+                            assembly, repair and hands-on
+                            technical projects.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 08: EDUCATION
+
+             Only completed qualifications are published here.
+             Additional qualifications can be added later
+             by copying an existing education-card article.
+             ================================================== -->
+
+        <section class="section education-section"
+                 aria-labelledby="education-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Academic Background</p>
+
+                <h2 id="education-heading">Education</h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <div class="education-grid">
+
+                    <!-- Completed post-secondary qualification. -->
+                    <article class="education-card">
+
+                        <!-- Graduation year. -->
+                        <p class="education-year">2026</p>
+
+                        <!-- Institution name. -->
+                        <h3>Humber Polytechnic</h3>
+
+                        <!-- Qualification name. -->
+                        <p class="qualification">
+                            Certificate of Technical Studies
+                        </p>
+
+                        <!-- Program name. -->
+                        <p>Millwright Techniques</p>
+
+                        <!-- Academic distinction. -->
+                        <p class="honours">With Honours</p>
+
+                        <!-- Program description. -->
+                        <p>
+                            Machining, metalworking, welding,
+                            electrical sensors, motors and
+                            mechanical systems.
+                        </p>
+
+                    </article>
+
+                    <!-- Completed secondary qualification. -->
+                    <article class="education-card">
+
+                        <p class="education-year">2024</p>
+
+                        <h3>Port Credit Secondary School</h3>
+
+                        <p class="qualification">
+                            Ontario Secondary School Diploma
+                        </p>
+
+                        <p>Science and Technology Program</p>
+
+                        <p>
+                            Technical education, machining,
+                            competitive robotics and
+                            engineering-related projects.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <!-- Link to the complete education history. -->
+                <a href="cv.html" class="text-link">
+                    View Full C.V. &rarr;
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 09: EXPLORE THE WEBSITE
+
+             These cards provide shortcuts to the seven
+             additional pages of the website.
+
+             Each card is a clickable hyperlink.
+             ================================================== -->
+
+        <section class="section explore-section"
+                 aria-labelledby="explore-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Portfolio Directory</p>
+
+                <h2 id="explore-heading">
+                    Explore My Website
+                </h2>
+
+                <div class="accent-line"
+                     aria-hidden="true">
+                </div>
+
+                <div class="page-grid">
+
+                    <!-- Projects page card. -->
+                    <a href="projects.html" class="page-card">
+
+                        <span class="card-number">01</span>
+
+                        <h3>Projects</h3>
+
+                        <p>
+                            Mechanical, electrical, robotics
+                            and personal engineering projects.
+                        </p>
+
+                        <span class="card-link">
+                            Explore Projects &rarr;
+                        </span>
+
+                    </a>
+
+                    <!-- Calculators page card. -->
+                    <a href="calculators.html" class="page-card">
+
+                        <span class="card-number">02</span>
+
+                        <h3>Calculators</h3>
+
+                        <p>
+                            Interactive technical calculators
+                            and practical engineering tools.
+                        </p>
+
+                        <span class="card-link">
+                            Open Calculators &rarr;
+                        </span>
+
+                    </a>
+
+                    <!-- Charts page card. -->
+                    <a href="charts.html" class="page-card">
+
+                        <span class="card-number">03</span>
+
+                        <h3>Charts</h3>
+
+                        <p>
+                            Technical reference charts,
+                            graphs and data visualizations.
+                        </p>
+
+                        <span class="card-link">
+                            View Charts &rarr;
+                        </span>
+
+                    </a>
+
+                    <!-- Certifications page card. -->
+                    <a href="certifications.html"
+                       class="page-card">
+
+                        <span class="card-number">04</span>
+
+                        <h3>Certifications</h3>
+
+                        <p>
+                            Training, professional credentials
+                            and safety qualifications.
+                        </p>
+
+                        <span class="card-link">
+                            View Certifications &rarr;
+                        </span>
+
+                    </a>
+
+                    <!-- Achievements page card. -->
+                    <a href="achievements.html"
+                       class="page-card">
+
+                        <span class="card-number">05</span>
+
+                        <h3>Achievements</h3>
+
+                        <p>
+                            Awards, academic accomplishments,
+                            leadership and personal milestones.
+                        </p>
+
+                        <span class="card-link">
+                            View Achievements &rarr;
+                        </span>
+
+                    </a>
+
+                    <!-- Curriculum vitae page card. -->
+                    <a href="cv.html" class="page-card">
+
+                        <span class="card-number">06</span>
+
+                        <h3>C.V.</h3>
+
+                        <p>
+                            Education, technical skills,
+                            experience and volunteer work.
+                        </p>
+
+                        <span class="card-link">
+                            View C.V. &rarr;
+                        </span>
+
+                    </a>
+
+                    <!-- Social media page card. -->
+                    <a href="socials.html" class="page-card">
+
+                        <span class="card-number">07</span>
+
+                        <h3>Socials</h3>
+
+                        <p>
+                            Professional connections,
+                            social media and online content.
+                        </p>
+
+                        <span class="card-link">
+                            Connect With Me &rarr;
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 10: PROFESSIONAL CONNECTIONS
+
+             External links open in a separate browser tab.
+
+             Additional social media links will be added
+             when the correct profile URLs are available.
+             ================================================== -->
+
+        <section class="section connect-section"
+                 aria-labelledby="connect-heading">
+
+            <div class="container">
+
+                <p class="eyebrow">Professional Network</p>
+
+                <h2 id="connect-heading">Let's Connect</h2>
+
+                <p>
+                    Connect with me on LinkedIn to follow
+                    my professional and academic journey.
+                </p>
+
+                <!-- target="_blank" opens a new browser tab.
+
+                     rel="noopener noreferrer" provides
+                     additional security for external links. -->
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   class="button button-primary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Connect on LinkedIn &#8599;
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 11: WEBSITE FOOTER
+
+         The footer appears at the bottom of every page.
+         It contains branding, navigation and copyright.
+         ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- Footer branding. -->
+            <div class="footer-brand">
+
+                <!-- Logo also acts as a homepage button. -->
+                <a href="index.html"
+                   aria-label="Return to homepage">
+
+                    <img src="assets/images/gp-logo.png"
+                         alt="GP Machine Shop logo"
+                         class="footer-logo"
+                         width="48"
+                         height="48"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-name">Grant Pantaleo</p>
+
+                <p>Mississauga, Ontario, Canada</p>
+
+            </div>
+
+
+            <!-- Secondary navigation links. -->
+            <nav class="footer-navigation"
+                 aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="projects.html">Projects</a>
+
+                <a href="cv.html">C.V.</a>
+
+                <a href="socials.html">Socials</a>
+
+            </nav>
+
+
+            <!-- External social media links. -->
+            <div class="footer-socials">
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    LinkedIn &#8599;
+
+                </a>
+
+            </div>
+
+
+            <!-- Copyright notice.
+
+                 JavaScript will automatically update the
+                 year so it does not require annual editing. -->
+
+            <p class="copyright">
+
+                &copy; <span id="current-year">2026</span>
+                Grant Pantaleo.
+
+            </p>
+
+            <!-- Return to the beginning of the page. -->
+            <a href="#main-content" class="back-to-top">
+                Back to top &uarr;
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 12: JAVASCRIPT DISABLED MESSAGE
+
+         This message appears only when a visitor has
+         disabled JavaScript in their browser.
+         ====================================================== -->
+
+    <noscript>
+
+        <p class="noscript-message">
+
+            JavaScript is disabled. Website content remains
+            available, but some interactive features may
+            not function.
+
         </p>
-        
-        <!-- ===== SOCIAL MEDIA LINKS ===== -->
-        <!-- Links to GitHub, LinkedIn, Twitter, Email -->
-        <div class="social-links">
-          <!-- GitHub link -->
-          <a href="https://github.com/Guilherme-Pantaleo" target="_blank" title="GitHub">
-            <!-- target="_blank" = opens link in new tab -->
-            <!-- title = tooltip text on hover -->
-            <i class="fab fa-github"></i>
-            <!-- Font Awesome GitHub icon -->
-          </a>
-          
-          <!-- LinkedIn link -->
-          <a href="https://linkedin.com/in/guilherme-pantaleo" target="_blank" title="LinkedIn">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          
-          <!-- Twitter link -->
-          <a href="https://twitter.com/yourusername" target="_blank" title="Twitter">
-            <i class="fab fa-twitter"></i>
-          </a>
-          
-          <!-- Email link -->
-          <a href="mailto:guilherme@example.com" title="Email">
-            <!-- mailto: = opens email client -->
-            <i class="fas fa-envelope"></i>
-          </a>
-        </div>
-        
-        <!-- ===== CALL-TO-ACTION BUTTONS ===== -->
-        <!-- Two buttons: "View My Work" and "Download CV" -->
-        <div class="cta-buttons">
-          <!-- Button 1: Link to Projects page -->
-          <a href="projects.html" class="btn btn-primary">View My Work</a>
-          <!-- class="btn btn-primary" = styling for primary button -->
-          
-          <!-- Button 2: Link to CV page -->
-          <a href="cv.html" class="btn btn-secondary">Download CV</a>
-          <!-- class="btn btn-secondary" = styling for secondary button -->
-        </div>
-      </div>
 
-      <!-- ===== RIGHT SIDE: ILLUSTRATION ===== -->
-      <!-- Decorative animated icons (like a UI visual element) -->
-      <div class="hero-illustration">
-        <!-- Floating icon 1: Microchip -->
-        <div class="floating-icon">
-          <i class="fas fa-microchip"></i>
-          <!-- Animation makes it float up and down -->
-        </div>
-        
-        <!-- Floating icon 2: Robot -->
-        <div class="floating-icon" style="animation-delay: 2s;">
-          <!-- style="animation-delay: 2s" = starts animation after 2 seconds delay -->
-          <!-- Similar to delay(2000) in Arduino -->
-          <i class="fas fa-robot"></i>
-        </div>
-        
-        <!-- Floating icon 3: Gears/Cogs -->
-        <div class="floating-icon" style="animation-delay: 4s;">
-          <i class="fas fa-cogs"></i>
-        </div>
-      </div>
-    </section>
+    </noscript>
 
-    <!-- ===== HIGHLIGHTS SECTION ===== -->
-    <!-- 
-      4 cards showing Education, Skills, Projects, Achievements
-      Like displaying sensor readings in a grid
-    -->
-    <section class="highlights">
-      <!-- Card 1: Education -->
-      <div class="highlight-card">
-        <i class="fas fa-graduation-cap"></i>
-        <h3>Education</h3>
-        <p>Mechatronics Engineering degree with focus on robotics and automation</p>
-      </div>
-      
-      <!-- Card 2: Skills -->
-      <div class="highlight-card">
-        <i class="fas fa-wrench"></i>
-        <h3>Skills</h3>
-        <p>Robotics, CAD, Arduino, Python, C++, PLC programming, and more</p>
-      </div>
-      
-      <!-- Card 3: Projects -->
-      <div class="highlight-card">
-        <i class="fas fa-project-diagram"></i>
-        <h3>Projects</h3>
-        <p>Multiple innovative projects combining hardware and software</p>
-      </div>
-      
-      <!-- Card 4: Achievements -->
-      <div class="highlight-card">
-        <i class="fas fa-trophy"></i>
-        <h3>Achievements</h3>
-        <p>Recognition and awards in robotics competitions and engineering</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===== FOOTER ===== -->
-  <!-- Bottom section with copyright info -->
-  <footer class="footer">
-    <p>&copy; 2026 Guilherme Pantaleo. All rights reserved.</p>
-    <!-- &copy; = HTML entity for © symbol -->
-  </footer>
-
-  <!-- 
-    ===== JAVASCRIPT LINK =====
-    Import the script.js file for interactivity
-    Like #include "script.h" in C++
-  -->
-  <script src="script.js"></script>
-  <!-- This makes the page interactive (dark mode, animations, etc.) -->
 </body>
+
 </html>
+
+<!-- ==========================================================
+     END OF FILE: index.html
+     ========================================================== -->
