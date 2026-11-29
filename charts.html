@@ -1,0 +1,3556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==================================================
+         DOCUMENT CONFIGURATION
+         ================================================== -->
+
+    <meta charset="UTF-8">
+
+    <!-- Enable responsive layouts on mobile devices. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Search engine description. -->
+    <meta name="description"
+          content="GP Machine Shop technical reference library for machining,
+          mechanical systems, hydraulics, electrical engineering,
+          instrumentation and networking.">
+
+    <!-- Browser tab title. -->
+    <title>Technical Charts | Grant Pantaleo</title>
+
+    <!-- GP Machine Shop browser tab icon. -->
+    <link rel="icon" href="assets/images/gp-logo.png">
+
+    <!-- Load the shared website stylesheet. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load the shared website JavaScript. -->
+    <script src="script.js" defer></script>
+
+    <!-- ==================================================
+         CHART PAGE SPECIFIC STYLING
+         ================================================== -->
+
+    <style>
+
+        /* Define the technical library's colour palette. */
+
+        .reference-library {
+            --chart-green: #004225;
+            --chart-gold: #C5A572;
+            --chart-border: rgba(163, 181, 166, 0.55);
+            --chart-panel: rgba(163, 181, 166, 0.08);
+
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        /* Apply predictable sizing to library elements. */
+
+        .reference-library * {
+            box-sizing: border-box;
+        }
+
+        /* Main page introduction. */
+
+        .reference-intro {
+            padding: 35px 25px;
+            margin-bottom: 25px;
+            background: #004225;
+            color: #F5F3EA;
+            border: 1px solid #C5A572;
+            border-radius: 12px;
+        }
+
+        .reference-intro h1 {
+            color: #C5A572;
+            margin-top: 0;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+        }
+
+        /* Display summary statistics in a responsive grid. */
+
+        .reference-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .reference-stat {
+            padding: 15px;
+            border: 1px solid #C5A572;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .reference-stat strong {
+            display: block;
+            font-size: 1.8rem;
+            color: #C5A572;
+        }
+
+        /* Search and filtering controls. */
+
+        .reference-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .reference-toolbar input,
+        .reference-toolbar select,
+        .reference-toolbar button,
+        .reference-button {
+            font: inherit;
+            padding: 12px;
+            border: 1px solid var(--chart-border);
+            border-radius: 6px;
+        }
+
+        /* Inherit the current website theme. */
+
+        .reference-toolbar input,
+        .reference-toolbar select {
+            background: transparent;
+            color: inherit;
+        }
+
+        .reference-toolbar input {
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+
+        .reference-toolbar select {
+            flex: 1 1 220px;
+            max-width: 100%;
+        }
+
+        /* Keep dropdown options readable. */
+
+        .reference-toolbar option {
+            background: #F5F3EA;
+            color: #202522;
+        }
+
+        /* Style all library action buttons. */
+
+        .reference-toolbar button,
+        .reference-button {
+            background: #004225;
+            color: #FFFFFF;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .reference-toolbar button:hover,
+        .reference-button:hover {
+            background: #002B19;
+            border-color: #C5A572;
+        }
+
+        /* Accessible keyboard focus indicator. */
+
+        .reference-library :focus-visible {
+            outline: 3px solid #C5A572;
+            outline-offset: 3px;
+        }
+
+        /* Technical category headings. */
+
+        .reference-category {
+            margin: 40px 0;
+        }
+
+        .reference-category h2 {
+            border-bottom: 2px solid #C5A572;
+            padding-bottom: 10px;
+        }
+
+        /* Expandable individual reference cards. */
+
+        .reference-card {
+            margin-bottom: 14px;
+            border: 1px solid var(--chart-border);
+            border-radius: 8px;
+            background: var(--chart-panel);
+            overflow: hidden;
+        }
+
+        /* Clickable heading of each reference card. */
+
+        .reference-card summary {
+            padding: 18px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .reference-card summary:hover {
+            background: rgba(163, 181, 166, 0.15);
+        }
+
+        .reference-card[open] summary {
+            border-bottom: 1px solid var(--chart-border);
+        }
+
+        /* Content inside an expanded reference card. */
+
+        .reference-content {
+            padding: 20px;
+        }
+
+        /* Allow wide engineering tables to scroll on phones. */
+
+        .reference-table-wrapper {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .reference-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .reference-table th,
+        .reference-table td {
+            padding: 10px 14px;
+            border: 1px solid var(--chart-border);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .reference-table th {
+            background: #004225;
+            color: #F5F3EA;
+        }
+
+        /* Alternate row shading improves readability. */
+
+        .reference-table tbody tr:nth-child(even) {
+            background: rgba(163, 181, 166, 0.12);
+        }
+
+        .reference-table tbody tr:hover {
+            background: rgba(197, 165, 114, 0.18);
+        }
+
+        /* Display source information below each reference. */
+
+        .reference-source {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid var(--chart-border);
+        }
+
+        .reference-source a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        /* Technical warning and explanatory notes. */
+
+        .reference-note {
+            border-left: 4px solid #C5A572;
+            padding: 12px 16px;
+            margin: 15px 0;
+            background: rgba(197, 165, 114, 0.10);
+        }
+
+        /* Technical illustrations scale with screen width. */
+
+        .reference-diagram {
+            display: block;
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            margin: 20px auto;
+        }
+
+        /* Resistor and Ethernet wire colour samples. */
+
+        .colour-swatch {
+            display: inline-block;
+            width: 24px;
+            height: 18px;
+            border: 1px solid #888888;
+            border-radius: 3px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        /* Thermocouple graph styling. */
+
+        #thermocoupleGraph {
+            width: 100%;
+            height: auto;
+            max-width: 900px;
+            display: block;
+            margin: auto;
+        }
+
+        .graph-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .graph-controls label {
+            cursor: pointer;
+        }
+
+        #temperatureSlider {
+            width: 100%;
+            accent-color: #004225;
+        }
+
+        /* PDF reference library layout. */
+
+        .pdf-library {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .pdf-card {
+            border: 1px solid var(--chart-border);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* Ensure filtered elements remain hidden. */
+
+        .reference-library [hidden] {
+            display: none !important;
+        }
+
+        /* Adjust layout for smaller screens. */
+
+        @media (max-width: 600px) {
+
+            .reference-library {
+                padding: 15px 10px;
+            }
+
+            .reference-content {
+                padding: 12px;
+            }
+
+            .reference-toolbar button {
+                flex: 1;
+            }
+
+            .reference-table th,
+            .reference-table td {
+                padding: 8px 10px;
+            }
+
+        }
+
+        /* Remove unnecessary interface elements when printing. */
+
+        @media print {
+
+            header,
+            footer,
+            nav,
+            .reference-toolbar,
+            .graph-controls,
+            .reference-button,
+            #temperatureSlider {
+                display: none !important;
+            }
+
+            .reference-library {
+                max-width: none;
+                padding: 0;
+                color: black;
+                background: white;
+            }
+
+            .reference-card {
+                background: white;
+                border: 1px solid #AAAAAA;
+            }
+
+            .reference-table th {
+                color: black;
+                background: #EEEEEE;
+            }
+
+            .reference-table tr {
+                break-inside: avoid;
+            }
+
+            .reference-category h2 {
+                break-after: avoid;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         WEBSITE HEADER AND NAVIGATION
+         Match these classes and theme button ID to index.html
+         if your existing header uses different identifiers.
+         ================================================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- Clicking the original GP logo returns home. -->
+
+            <a href="index.html" class="logo">
+                <img src="assets/images/gp-logo.png"
+                     alt="GP Machine Shop — Home"
+                     width="60"
+                     height="60">
+            </a>
+
+            <!-- Shared website navigation links. -->
+
+            <nav class="site-nav" aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="calculators.html">Calculators</a>
+
+                <!-- Identify Charts as the currently active page. -->
+
+                <a href="charts.html"
+                   class="active"
+                   aria-current="page">Charts</a>
+
+                <a href="certifications.html">Certifications</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="cv.html">C.V.</a>
+                <a href="socials.html">Socials</a>
+
+            </nav>
+
+            <!-- Existing shared theme-switching functionality. -->
+
+            <button id="theme-toggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle light and dark mode">
+                ◐
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ==================================================
+         MAIN TECHNICAL REFERENCE LIBRARY
+         ================================================== -->
+
+    <main class="reference-library">
+
+        <!-- Page title and introduction. -->
+
+        <section class="reference-intro">
+
+            <p>GP MACHINE SHOP | TECHNICAL RESOURCES</p>
+
+            <h1>Technical Reference Library</h1>
+
+            <p>
+                A collection of engineering charts, technical tables,
+                formulas and reference materials for industrial trades,
+                manufacturing and technology.
+            </p>
+
+            <div class="reference-stats">
+
+                <div class="reference-stat">
+                    <strong>43</strong>
+                    Reference Topics
+                </div>
+
+                <div class="reference-stat">
+                    <strong>6</strong>
+                    Technical Disciplines
+                </div>
+
+                <div class="reference-stat">
+                    <strong>12</strong>
+                    Source Documents
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- General technical accuracy disclaimer. -->
+
+        <aside class="reference-note">
+
+            <strong>Technical reference notice:</strong>
+
+            These resources are intended for education and preliminary
+            calculations. Always verify dimensions, tolerances, torque,
+            electrical ratings and machining parameters against applicable
+            standards, equipment manuals and manufacturer specifications.
+
+        </aside>
+
+        <!-- Search, filtering and printing controls. -->
+
+        <section class="reference-toolbar"
+                 aria-label="Reference library controls">
+
+            <input type="search"
+                   id="chartSearch"
+                   placeholder="Search charts, formulas, threads..."
+                   aria-label="Search technical references">
+
+            <select id="categoryFilter"
+                    aria-label="Filter by technical category">
+
+                <option value="all">All Categories</option>
+                <option value="machining">Machining &amp; Metrology</option>
+                <option value="mechanical">Mechanical</option>
+                <option value="hydraulics">Hydraulics &amp; Pneumatics</option>
+                <option value="electrical">Electrical &amp; Electronics</option>
+                <option value="instrumentation">
+                    Industrial Instrumentation &amp; Controls
+                </option>
+                <option value="networking">Networking</option>
+
+            </select>
+
+            <button type="button" id="expandCharts">
+                Expand All
+            </button>
+
+            <button type="button" id="collapseCharts">
+                Collapse All
+            </button>
+
+            <button type="button" id="printCharts">
+                Print
+            </button>
+
+        </section>
+
+        <!-- Dynamically display the number of matching charts. -->
+
+        <p id="searchStatus" aria-live="polite"></p>
+
+        <!-- JavaScript generates all 43 reference cards here. -->
+
+        <div id="referenceContainer"></div>
+
+        <!-- Message displayed when a search returns no matches. -->
+
+        <p id="noResults" hidden>
+            No matching technical references were found.
+        </p>
+
+        <!-- Explain that JavaScript is required for this page. -->
+
+        <noscript>
+            Please enable JavaScript to view the interactive
+            technical reference library.
+        </noscript>
+
+        <!-- ==================================================
+             PDF REFERENCE LIBRARY
+             ================================================== -->
+
+        <section id="pdfReferences">
+
+            <h2>PDF Reference Library</h2>
+
+            <p>
+                Original technical publications and supporting
+                reference documents.
+            </p>
+
+            <div class="reference-note">
+
+                Third-party documents remain the property of their
+                respective copyright holders. Local PDF links are
+                enabled only after redistribution permission has
+                been confirmed.
+
+            </div>
+
+            <!-- JavaScript generates the PDF reference cards. -->
+
+            <div id="pdfContainer" class="pdf-library"></div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================================================
+         WEBSITE FOOTER
+         ================================================== -->
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; <span id="referenceYear"></span>
+            Grant Pantaleo | GP Machine Shop
+        </p>
+
+        <p>Technical Resources &amp; Industrial Reference Library</p>
+
+    </footer>
+
+    <!-- ==================================================
+         TECHNICAL REFERENCE JAVASCRIPT
+         ================================================== -->
+
+    <script>
+
+        "use strict";
+
+        /* ==================================================
+           SECTION 1 — GENERAL HELPER FUNCTIONS
+           ================================================== */
+
+        // Format numerical values to a specified decimal precision.
+
+        function formatNumber(value, precision = 4) {
+            return Number(value.toFixed(precision)).toString();
+        }
+
+        // Calculate the greatest common divisor of two integers.
+        // This is used to simplify fractional inch measurements.
+
+        function gcd(a, b) {
+
+            while (b !== 0) {
+                [a, b] = [b, a % b];
+            }
+
+            return Math.abs(a);
+
+        }
+
+        // Convert text into safe HTML before displaying it.
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, character => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+
+            })[character]);
+
+        }
+
+        // Generate a responsive HTML table from headings and rows.
+
+        function table(headers, rows) {
+
+            const headingHTML = headers.map(header =>
+                `<th scope="col">${escapeHTML(header)}</th>`
+            ).join("");
+
+            const rowHTML = rows.map(row =>
+                `<tr>${row.map(cell =>
+                    `<td>${escapeHTML(cell)}</td>`
+                ).join("")}</tr>`
+            ).join("");
+
+            return `
+                <div class="reference-table-wrapper">
+                    <table class="reference-table">
+                        <thead>
+                            <tr>${headingHTML}</tr>
+                        </thead>
+                        <tbody>${rowHTML}</tbody>
+                    </table>
+                </div>
+            `;
+
+        }
+
+        // Generate a highlighted explanatory or warning note.
+
+        function note(message) {
+            return `<div class="reference-note">
+                ${escapeHTML(message)}
+            </div>`;
+        }
+
+        // Create a reference card's data structure.
+        // Source defaults to general engineering knowledge.
+
+        function reference(title, description, content,
+                           source = "General educational reference.") {
+
+            return {
+                title,
+                description,
+                content,
+                source
+            };
+
+        }
+
+        /* ==================================================
+           SECTION 2 — SOURCE DOCUMENT CONFIGURATION
+
+           Set localEnabled to true ONLY after confirming that
+           public redistribution of the document is permitted.
+
+           The file must also be uploaded to the exact path.
+           ================================================== */
+
+        const pdfReferences = [
+
+            {
+                id: "digikey",
+                title: "DigiKey Electrical Charts",
+                file: "electrical/digikey-charts.pdf",
+                pages: 1,
+                localEnabled: false
+            },
+
+            {
+                id: "hydraulic-guide",
+                title: "Hydraulic Hose & Pipe Fitting Guides",
+                file: "hydraulics/hydraulic-fitting-guide.pdf",
+                pages: 8,
+                localEnabled: false
+            },
+
+            {
+                id: "jic",
+                title: "JIC 37° Fitting Guide",
+                file: "hydraulics/jic.pdf",
+                pages: 2,
+                localEnabled: false
+            },
+
+            {
+                id: "npt",
+                title: "NPT Fitting Guide",
+                file: "hydraulics/npt.pdf",
+                pages: 2,
+                localEnabled: false
+            },
+
+            {
+                id: "orfs",
+                title: "ORFS Fitting Guide",
+                file: "hydraulics/orfs.pdf",
+                pages: 2,
+                localEnabled: false
+            },
+
+            {
+                id: "sae",
+                title: "SAE O-Ring Fitting Guide",
+                file: "hydraulics/sae.pdf",
+                pages: 2,
+                localEnabled: false
+            },
+
+            {
+                id: "swagelok",
+                title: "Swagelok Tube Fitter's Manual",
+                file: null,
+                pages: 321,
+                localEnabled: false,
+                external: "https://www.swagelok.com/TFM"
+            },
+
+            {
+                id: "thread-guide",
+                title: "Checkfluid Thread Guide",
+                file: "hydraulics/thread-guide.pdf",
+                pages: 1,
+                localEnabled: false
+            },
+
+            {
+                id: "type-t",
+                title: "Type T Thermocouple Reference",
+                file: "instrumentation/type-t.pdf",
+                pages: 2,
+                localEnabled: false
+            },
+
+            {
+                id: "type-k",
+                title: "Type K Thermocouple Reference",
+                file: "instrumentation/type-k.pdf",
+                pages: 4,
+                localEnabled: false
+            },
+
+            {
+                id: "type-j",
+                title: "Type J Thermocouple Reference",
+                file: "instrumentation/type-j.pdf",
+                pages: 3,
+                localEnabled: false
+            },
+
+            {
+                id: "pid",
+                title: "P&ID Symbols",
+                file: "instrumentation/pid-symbols.pdf",
+                pages: 10,
+                localEnabled: false,
+                external:
+                    "https://blog.projectmaterials.com/instrumentation/pid-symbols/"
+            }
+
+        ];
+
+        /* ==================================================
+           SECTION 3 — FRACTIONAL INCH REFERENCE DATA
+           ================================================== */
+
+        // Generate every fractional inch increment from 1/64
+        // through 1 inch, simplifying each fraction.
+
+        const fractionRows = [];
+
+        for (let numerator = 1; numerator <= 64; numerator++) {
+
+            const divisor = gcd(numerator, 64);
+            const decimal = numerator / 64;
+
+            fractionRows.push([
+
+                numerator === 64
+                    ? "1"
+                    : `${numerator / divisor}/${64 / divisor}`,
+
+                decimal.toFixed(6),
+
+                (decimal * 25.4).toFixed(5)
+
+            ]);
+
+        }
+
+        /* ==================================================
+           SECTION 4 — DRILL SIZE REFERENCE DATA
+           ================================================== */
+
+        // Standard US numbered drill diameters.
+        // Array begins with drill #1 and ends with drill #80.
+
+        const numberDrills = [
+
+            .2280, .2210, .2130, .2090, .2055,
+            .2040, .2010, .1990, .1960, .1935,
+            .1910, .1890, .1850, .1820, .1800,
+            .1770, .1730, .1695, .1660, .1610,
+            .1590, .1570, .1540, .1520, .1495,
+            .1470, .1440, .1405, .1360, .1285,
+            .1200, .1160, .1130, .1110, .1100,
+            .1065, .1040, .1015, .0995, .0980,
+            .0960, .0935, .0890, .0860, .0820,
+            .0810, .0785, .0760, .0730, .0700,
+            .0670, .0635, .0595, .0550, .0520,
+            .0465, .0430, .0420, .0410, .0400,
+            .0390, .0380, .0370, .0360, .0350,
+            .0330, .0320, .0310, .0292, .0280,
+            .0260, .0250, .0240, .0225, .0210,
+            .0200, .0180, .0160, .0145, .0135
+
+        ];
+
+        // Standard US letter drill diameters, A through Z.
+
+        const letterDrills = [
+
+            .234, .238, .242, .246, .250, .257,
+            .261, .266, .272, .277, .281, .290,
+            .295, .302, .316, .323, .332, .339,
+            .348, .358, .368, .377, .386, .397,
+            .404, .413
+
+        ];
+
+        // Convert numbered drill diameters into table rows.
+
+        const numberDrillRows = numberDrills.map((diameter, index) => [
+
+            `#${index + 1}`,
+            diameter.toFixed(4),
+            (diameter * 25.4).toFixed(4)
+
+        ]);
+
+        // Convert letter drill diameters into table rows.
+
+        const letterDrillRows = letterDrills.map((diameter, index) => [
+
+            String.fromCharCode(65 + index),
+            diameter.toFixed(4),
+            (diameter * 25.4).toFixed(4)
+
+        ]);
+
+        /* ==================================================
+           SECTION 5 — MACHINING AND METROLOGY
+           ================================================== */
+
+        const machiningReferences = [
+
+            // Chart 01 — Fractional inch conversion.
+
+            reference(
+
+                "Fractional, Decimal and Metric Equivalency",
+
+                "Fractional inch conversions in 1/64-inch increments.",
+
+                table(
+                    ["Fraction (in)", "Decimal (in)", "Metric (mm)"],
+                    fractionRows
+                )
+
+            ),
+
+            // Chart 02 — Number, letter and fractional drill sizes.
+
+            reference(
+
+                "Number, Letter and Fractional Drill Sizes",
+
+                "Standard drill diameter reference tables.",
+
+                "<h4>Number Drills — #1 to #80</h4>" +
+
+                table(
+                    ["Drill", "Diameter (in)", "Diameter (mm)"],
+                    numberDrillRows
+                ) +
+
+                "<h4>Letter Drills — A to Z</h4>" +
+
+                table(
+                    ["Drill", "Diameter (in)", "Diameter (mm)"],
+                    letterDrillRows
+                ) +
+
+                "<h4>Fractional Drills</h4>" +
+
+                table(
+                    ["Fraction", "Diameter (in)", "Diameter (mm)"],
+                    fractionRows
+                )
+
+            ),
+
+            // Chart 03 — Unified imperial tap drill sizes.
+
+            reference(
+
+                "UNC and UNF Tap Drill Sizes",
+
+                "Common cutting-tap drill selections.",
+
+                table(
+
+                    ["Nominal Size", "UNC", "UNC Drill",
+                     "UNF", "UNF Drill"],
+
+                    [
+                        ["#4", "4-40", "#43", "4-48", "#42"],
+                        ["#6", "6-32", "#36", "6-40", "#33"],
+                        ["#8", "8-32", "#29", "8-36", "#29"],
+                        ["#10", "10-24", "#25", "10-32", "#21"],
+                        ["1/4", "1/4-20", "#7", "1/4-28", "#3"],
+                        ["5/16", "5/16-18", "F", "5/16-24", "I"],
+                        ["3/8", "3/8-16", "5/16", "3/8-24", "Q"],
+                        ["7/16", "7/16-14", "U", "7/16-20", "25/64"],
+                        ["1/2", "1/2-13", "27/64", "1/2-20", "29/64"],
+                        ["5/8", "5/8-11", "17/32", "5/8-18", "37/64"],
+                        ["3/4", "3/4-10", "21/32", "3/4-16", "11/16"],
+                        ["1", "1-8", "7/8", "1-12", "59/64"]
+                    ]
+
+                ) +
+
+                note("For cutting taps only. Forming taps require different hole diameters. Verify the required thread engagement and tap manufacturer recommendations.")
+
+            ),
+
+            // Chart 04 — ISO metric tap drills.
+
+            reference(
+
+                "Metric Tap Drill Sizes",
+
+                "Common metric coarse and fine cutting-tap sizes.",
+
+                table(
+
+                    ["Thread", "Pitch (mm)", "Tap Drill (mm)"],
+
+                    [
+                        ["M3", "0.5", "2.5"],
+                        ["M4", "0.7", "3.3"],
+                        ["M5", "0.8", "4.2"],
+                        ["M6", "1.0", "5.0"],
+                        ["M8", "1.25", "6.8"],
+                        ["M8", "1.0", "7.0"],
+                        ["M10", "1.5", "8.5"],
+                        ["M10", "1.25", "8.8"],
+                        ["M12", "1.75", "10.2"],
+                        ["M12", "1.5", "10.5"],
+                        ["M16", "2.0", "14.0"],
+                        ["M20", "2.5", "17.5"],
+                        ["M24", "3.0", "21.0"]
+                    ]
+
+                ) +
+
+                note("Approximate cutting-tap drill diameter = nominal thread diameter minus thread pitch.")
+
+            ),
+
+            // Chart 05 — Illustrative cutting speed ranges.
+
+            reference(
+
+                "Cutting Speed Reference",
+
+                "Illustrative HSS cutting speed starting ranges.",
+
+                table(
+
+                    ["Material", "HSS (SFM)", "HSS (m/min)"],
+
+                    [
+                        ["Low-carbon steel", "60–100", "18–30"],
+                        ["Stainless steel", "20–40", "6–12"],
+                        ["Aluminium", "200–300", "61–91"],
+                        ["Brass", "100–200", "30–61"],
+                        ["Grey cast iron", "50–80", "15–24"]
+                    ]
+
+                ) +
+
+                note("Illustrative educational ranges, not validated settings for a specific tool or machine. Material grade, hardness, operation, coolant, tool geometry and rigidity affect the correct cutting speed. Use tool manufacturer data.")
+
+            ),
+
+            // Chart 06 — Surface roughness unit conversion.
+
+            reference(
+
+                "Surface Finish and Roughness",
+
+                "Arithmetic average surface roughness, Ra.",
+
+                table(
+
+                    ["Ra (µm)", "Ra (µin), approximate"],
+
+                    [0.025, 0.05, 0.1, 0.2, 0.4,
+                     0.8, 1.6, 3.2, 6.3, 12.5, 25].map(value => [
+
+                        value,
+                        formatNumber(value / 0.0254, 2)
+
+                    ])
+
+                ) +
+
+                note("Ra and Rz are different roughness parameters and cannot be converted using a universal constant.")
+
+            ),
+
+            // Chart 07 — Gauge blocks.
+
+            reference(
+
+                "Gauge Blocks and Wringing",
+
+                "Precision dimensional reference standards.",
+
+                table(
+
+                    ["Term", "Description"],
+
+                    [
+                        ["Gauge block", "Calibrated length standard"],
+                        ["Wringing", "Joining clean precision faces"],
+                        ["Stack", "Combination of gauge blocks"],
+                        ["Reference temperature", "20°C"],
+                        ["Materials", "Steel, carbide or ceramic"]
+                    ]
+
+                ) +
+
+                "<h4>Example Imperial Stack</h4>" +
+
+                table(
+
+                    ["Block", "Length (in)"],
+
+                    [
+                        ["Block 1", "1.0000"],
+                        ["Block 2", "0.1005"],
+                        ["Block 3", "0.1250"],
+                        ["Total", "1.2255"]
+                    ]
+
+                ) +
+
+                note("Use clean, undamaged blocks and minimize the number of blocks in a stack. Actual accuracy depends on calibration, temperature and wringing condition.")
+
+            ),
+
+            // Chart 08 — Machining equations.
+
+            reference(
+
+                "Machining Formulas",
+
+                "Common turning, milling and drilling calculations.",
+
+                table(
+
+                    ["Calculation", "Formula"],
+
+                    [
+                        ["Imperial spindle speed", "RPM = 12 × SFM / (π × D)"],
+                        ["Metric spindle speed", "RPM = 1000 × Vc / (π × D)"],
+                        ["Imperial cutting speed", "SFM = π × D × RPM / 12"],
+                        ["Metric cutting speed", "Vc = π × D × RPM / 1000"],
+                        ["Milling feed rate", "F = RPM × z × fz"],
+                        ["Turning feed rate", "F = RPM × feed/revolution"],
+                        ["Cutting time", "t = travel distance / feed rate"],
+                        ["Milling removal rate", "MRR = width × depth × feed rate"],
+                        ["SFM to m/min", "Vc = SFM × 0.3048"]
+                    ]
+
+                ) +
+
+                note("D is diameter in inches for imperial formulas and millimetres for metric formulas. z is the number of cutting teeth and fz is feed per tooth. Keep all units consistent.") +
+
+                '<p><a href="calculators.html">Open machining calculators</a></p>'
+
+            ),
+
+            // Chart 09 — Fits and tolerances.
+
+            reference(
+
+                "Fits and Tolerances",
+
+                "Dimensional limits and common fit designations.",
+
+                table(
+
+                    ["Fit Type", "Description", "Example ISO Fit"],
+
+                    [
+                        ["Clearance", "Hole remains larger than shaft", "H7/g6"],
+                        ["Transition", "Clearance or interference possible", "H7/k6"],
+                        ["Interference", "Shaft remains larger than hole", "H7/p6"]
+                    ]
+
+                ) +
+
+                table(
+
+                    ["Calculation", "Formula"],
+
+                    [
+                        ["Tolerance", "Upper limit − lower limit"],
+                        ["Maximum clearance", "Largest hole − smallest shaft"],
+                        ["Minimum clearance", "Smallest hole − largest shaft"]
+                    ]
+
+                ) +
+
+                note("Actual ISO fit limits depend on nominal diameter. Consult ISO 286-2 for dimensional deviations.")
+
+            )
+
+        ];
+
+        /* ==================================================
+           SECTION 6 — MECHANICAL REFERENCES
+           ================================================== */
+
+        const mechanicalReferences = [
+
+            // Chart 10 — Metric and imperial fasteners.
+
+            reference(
+
+                "Metric and Imperial Fasteners",
+
+                "Common bolt markings and strength classifications.",
+
+                table(
+
+                    ["System", "Grade / Class", "Nominal Tensile Strength"],
+
+                    [
+                        ["Metric", "4.6", "400 MPa"],
+                        ["Metric", "8.8", "800 MPa"],
+                        ["Metric", "10.9", "1000 MPa"],
+                        ["Metric", "12.9", "1200 MPa"],
+                        ["SAE", "Grade 2", "Size dependent"],
+                        ["SAE", "Grade 5", "Size dependent"],
+                        ["SAE", "Grade 8", "150 ksi minimum within specified range"]
+                    ]
+
+                ) +
+
+                note("Metric property-class markings indicate nominal strength relationships. Actual requirements depend on diameter and applicable standard. Refer to ISO 898-1 or SAE J429.")
+
+            ),
+
+            // Chart 11 — Bearing identification.
+
+            reference(
+
+                "Bearing Identification",
+
+                "Common rolling-element bearing designations.",
+
+                table(
+
+                    ["Bearing", "Bore (mm)", "OD (mm)", "Width (mm)"],
+
+                    [
+                        ["6000", "10", "26", "8"],
+                        ["6001", "12", "28", "8"],
+                        ["6002", "15", "32", "9"],
+                        ["6200", "10", "30", "9"],
+                        ["6201", "12", "32", "10"],
+                        ["6202", "15", "35", "11"],
+                        ["6203", "17", "40", "12"],
+                        ["6204", "20", "47", "14"],
+                        ["6205", "25", "52", "15"],
+                        ["6305", "25", "62", "17"]
+                    ]
+
+                ) +
+
+                table(
+
+                    ["Common Suffix", "Meaning"],
+
+                    [
+                        ["2RS", "Seals on both sides"],
+                        ["ZZ / 2Z", "Shields on both sides"],
+                        ["C3", "Greater than normal internal clearance"]
+                    ]
+
+                ) +
+
+                note("Suffixes and internal designs vary by manufacturer. Bore codes 04 and above commonly represent the bore in millimetres divided by five, subject to exceptions.")
+
+            ),
+
+            // Chart 12 — Gear terminology.
+
+            reference(
+
+                "Gear Terminology and Formulas",
+
+                "Basic external spur gear relationships.",
+
+                table(
+
+                    ["Parameter", "Formula"],
+
+                    [
+                        ["Gear ratio", "Driven teeth / driver teeth"],
+                        ["Output speed", "Input RPM / gear ratio"],
+                        ["Ideal output torque", "Input torque × gear ratio"],
+                        ["Metric module", "Pitch diameter (mm) / teeth"],
+                        ["Diametral pitch", "Teeth / pitch diameter (in)"],
+                        ["Standard metric outside diameter", "m × (z + 2)"],
+                        ["Standard centre distance", "m × (z1 + z2) / 2"]
+                    ]
+
+                ) +
+
+                note("Outside diameter and centre distance formulas assume standard unshifted external spur gears with compatible module.")
+
+            ),
+
+            // Chart 13 — Thread pitch identification.
+
+            reference(
+
+                "Thread Pitch Identification",
+
+                "Relationship between threads per inch and metric pitch.",
+
+                table(
+
+                    ["Threads per Inch", "Pitch (mm)"],
+
+                    [8, 10, 11, 12, 13, 14, 16, 18,
+                     20, 24, 27, 28, 32, 40, 48].map(tpi => [
+
+                        tpi,
+                        formatNumber(25.4 / tpi, 4)
+
+                    ])
+
+                ) +
+
+                note("Thread identification requires diameter, pitch, thread angle, taper and sealing method. Similar pitch values do not guarantee compatibility.")
+
+            ),
+
+            // Chart 14 — Metric parallel key dimensions.
+
+            reference(
+
+                "Key and Keyway Dimensions",
+
+                "Selected common metric parallel key sizes.",
+
+                table(
+
+                    ["Shaft Diameter (mm)", "Key Width (mm)",
+                     "Key Height (mm)"],
+
+                    [
+                        [">10 to 12", "4", "4"],
+                        [">12 to 17", "5", "5"],
+                        [">17 to 22", "6", "6"],
+                        [">22 to 30", "8", "7"],
+                        [">30 to 38", "10", "8"],
+                        [">38 to 44", "12", "8"],
+                        [">44 to 50", "14", "9"],
+                        [">50 to 58", "16", "10"]
+                    ]
+
+                ) +
+
+                note("Nominal parallel key sizes commonly associated with DIN 6885. Verify shaft and hub keyway depths, tolerances and torque capacity against the actual standard.")
+
+            )
+
+        ];
+
+        /* ==================================================
+           SECTION 7 — HYDRAULIC THREAD DATA
+
+           Selected dimensions transcribed from the uploaded
+           Checkfluid Thread Guide, page 1.
+           ================================================== */
+
+        const hydraulicThreads = [
+
+            ["-02", "1/8-27", "5/16-24", "—"],
+            ["-03", "—", "3/8-24", "—"],
+            ["-04", "1/4-18", "7/16-20", "9/16-18"],
+            ["-05", "—", "1/2-20", "—"],
+            ["-06", "3/8-18", "9/16-18", "11/16-16"],
+            ["-08", "1/2-14", "3/4-16", "13/16-16"],
+            ["-10", "—", "7/8-14", "1-14"],
+            ["-12", "3/4-14", "1 1/16-12", "1 3/16-12"],
+            ["-14", "—", "1 3/16-12", "—"],
+            ["-16", "1-11.5", "1 5/16-12", "1 7/16-12"],
+            ["-20", "1 1/4-11.5", "1 5/8-12", "1 11/16-12"],
+            ["-24", "1 1/2-11.5", "1 7/8-12", "2-12"],
+            ["-32", "2-11.5", "2 1/2-12", "—"]
+
+        ];
+
+        // Select a particular fitting family's thread dimensions.
+
+        function fittingTable(column) {
+
+            return table(
+
+                ["Dash Size", "Thread Designation"],
+
+                hydraulicThreads
+                    .filter(row => row[column] !== "—")
+                    .map(row => [row[0], row[column]])
+
+            );
+
+        }
+
+        /* ==================================================
+           SECTION 8 — HYDRAULICS AND PNEUMATICS
+           ================================================== */
+
+        const hydraulicReferences = [
+
+            // Chart 15 — JIC flare fittings.
+
+            reference(
+
+                "JIC 37° Flare Fittings",
+
+                "Straight-thread fittings with a 37-degree flare seal.",
+
+                fittingTable(2) +
+
+                note("JIC fittings seal at the mating flare surfaces, not at the threads. Do not confuse JIC 37° with SAE 45° flare fittings."),
+
+                "Surplus Center JIC 37° Fitting Guide, page 1; Checkfluid Thread Guide, page 1."
+
+            ),
+
+            // Chart 16 — NPT pipe fittings.
+
+            reference(
+
+                "NPT Tapered Pipe Fittings",
+
+                "Nominal pipe thread sizes and sealing characteristics.",
+
+                table(
+
+                    ["Nominal NPT Size", "Threads per Inch"],
+
+                    [
+                        ["1/8", "27"],
+                        ["1/4", "18"],
+                        ["3/8", "18"],
+                        ["1/2", "14"],
+                        ["3/4", "14"],
+                        ["1", "11.5"],
+                        ["1 1/4", "11.5"],
+                        ["1 1/2", "11.5"],
+                        ["2", "11.5"]
+                    ]
+
+                ) +
+
+                note("NPT uses tapered threads. NPTF has additional dryseal requirements. Nominal pipe size is not the measured outside thread diameter. Follow the fitting manufacturer's sealant and assembly instructions."),
+
+                "Surplus Center NPT Fitting Guide, page 1; general thread terminology."
+
+            ),
+
+            // Chart 17 — SAE O-ring boss.
+
+            reference(
+
+                "SAE O-Ring Boss Fittings (ORB)",
+
+                "Straight-thread fittings sealing against an O-ring.",
+
+                fittingTable(2) +
+
+                note("ORB fittings use an O-ring at the port sealing surface. JIC and ORB may share thread dimensions but have different sealing geometries."),
+
+                "Surplus Center SAE O-Ring Fitting Guide, page 1; Checkfluid Thread Guide, page 1."
+
+            ),
+
+            // Chart 18 — O-ring face seal.
+
+            reference(
+
+                "O-Ring Face Seal Fittings (ORFS)",
+
+                "Straight-thread fittings with a flat-face O-ring seal.",
+
+                fittingTable(3) +
+
+                note("The O-ring is compressed between mating flat faces. Verify the correct seal material, size and assembly specifications."),
+
+                "Surplus Center ORFS Fitting Guide, page 1; Checkfluid Thread Guide, page 1."
+
+            ),
+
+            // Chart 19 — British Standard Pipe threads.
+
+            reference(
+
+                "BSPP and BSPT Fittings",
+
+                "British Standard Pipe parallel and tapered threads.",
+
+                table(
+
+                    ["Nominal Size", "BSP Threads per Inch"],
+
+                    [
+                        ["1/8", "28"],
+                        ["1/4", "19"],
+                        ["3/8", "19"],
+                        ["1/2", "14"],
+                        ["3/4", "14"],
+                        ["1", "11"],
+                        ["1 1/4", "11"],
+                        ["1 1/2", "11"],
+                        ["2", "11"]
+                    ]
+
+                ) +
+
+                table(
+
+                    ["Thread Family", "Thread Angle", "Geometry"],
+
+                    [
+                        ["BSPP", "55°", "Parallel"],
+                        ["BSPT", "55°", "Tapered male"],
+                        ["NPT", "60°", "Tapered"]
+                    ]
+
+                ) +
+
+                note("BSPP and BSPT are not interchangeable with NPT merely because their nominal sizes or pitches are similar."),
+
+                "Checkfluid Thread Guide, page 1; general thread geometry."
+
+            ),
+
+            // Chart 20 — Hydraulic torque references.
+
+            reference(
+
+                "Hydraulic Fitting Torque References",
+
+                "Selected manufacturer-specific wet-torque values.",
+
+                table(
+
+                    ["Dash", "JIC 37° (ft·lbf)", "ORFS (ft·lbf)"],
+
+                    [
+                        ["-04", "9–12", "10–12"],
+                        ["-06", "18–20", "18–20"],
+                        ["-08", "27–39", "32–35"],
+                        ["-10", "36–63", "45–50"],
+                        ["-12", "65–88", "65–70"],
+                        ["-16", "85–113", "92–100"],
+                        ["-20", "115–133", "125–140"],
+                        ["-24", "125–167", "150–165"]
+                    ]
+
+                ) +
+
+                note("These values are examples from the supplied Surplus Center guides, not universal torque specifications. Do not apply them to unknown fittings. Depressurize and isolate hydraulic systems before servicing."),
+
+                "Surplus Center JIC and ORFS Fitting Guides, page 1, revision 111209."
+
+            ),
+
+            // Chart 21 — Dash size conversion.
+
+            reference(
+
+                "Dash Size Conversion",
+
+                "Nominal sixteenths-of-an-inch size convention.",
+
+                table(
+
+                    ["Dash", "Nominal Size (in)", "Equivalent (mm)"],
+
+                    [2, 3, 4, 5, 6, 8, 10, 12,
+                     14, 16, 20, 24, 32].map(dash => [
+
+                        `-${String(dash).padStart(2, "0")}`,
+                        formatNumber(dash / 16),
+                        formatNumber(dash / 16 * 25.4)
+
+                    ])
+
+                ) +
+
+                note("Dash size is a nominal sizing convention. It does not universally describe the actual thread diameter or fitting bore."),
+
+                "Surplus Center Hydraulic Hose & Pipe Fitting Guides, page 2; calculated nominal conversions."
+
+            ),
+
+            // Chart 22 — Thread family comparison.
+
+            reference(
+
+                "Thread Identification and Comparison",
+
+                "Selected hydraulic thread designations by dash size.",
+
+                table(
+
+                    ["Dash", "NPTF", "JIC / ORB", "ORFS"],
+                    hydraulicThreads
+
+                ) +
+
+                note("A dash indicates that the selected source table does not list a corresponding size. Thread compatibility also depends on sealing geometry."),
+
+                "Checkfluid Thread Guide, page 1."
+
+            ),
+
+            // Chart 23 — Swagelok manual.
+
+            reference(
+
+                "Swagelok Tube Fitting Reference",
+
+                "Tube fitting selection, installation and maintenance.",
+
+                table(
+
+                    ["Chapter", "Subject"],
+
+                    [
+                        ["1", "The Swagelok Tube Fitting"],
+                        ["2", "Tubing specification and ordering"],
+                        ["3", "Handling and installation"],
+                        ["4", "Severe service"],
+                        ["5", "Troubleshooting"],
+                        ["6", "Special purpose fittings"],
+                        ["7", "Testing and evaluation"],
+                        ["8", "Threads"],
+                        ["9", "Pressure ratings"],
+                        ["10", "Costs of leakage"]
+                    ]
+
+                ) +
+
+                `<p><a class="reference-button"
+                    href="https://www.swagelok.com/TFM"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Official Swagelok Reference
+                </a></p>`,
+
+                "Swagelok Tube Fitter's Manual, Rev J, 2025, contents page."
+
+            ),
+
+            // Chart 24 — Fluid power symbols.
+
+            reference(
+
+                "Hydraulic and Pneumatic Symbols",
+
+                "Simplified introductory fluid power illustrations.",
+
+                `<svg class="reference-diagram"
+                      viewBox="0 0 360 230"
+                      role="img"
+                      aria-label="Simplified pump, motor and cylinder symbols">
+
+                    <g fill="none"
+                       stroke="currentColor"
+                       stroke-width="2">
+
+                        <!-- Hydraulic pump. -->
+
+                        <circle cx="80" cy="50" r="25"/>
+                        <path d="M80 25 V10 M80 75 V90"/>
+                        <path d="M70 48 L90 48 L80 30 Z"
+                              fill="currentColor"/>
+
+                        <!-- Hydraulic motor. -->
+
+                        <circle cx="260" cy="50" r="25"/>
+                        <path d="M260 25 V10 M260 75 V90"/>
+                        <path d="M250 35 L270 35 L260 53 Z"
+                              fill="currentColor"/>
+
+                        <!-- Double-acting cylinder. -->
+
+                        <rect x="100" y="140"
+                              width="120" height="40"/>
+                        <path d="M150 140 V180
+                                 M150 160 H250
+                                 M115 180 V200
+                                 M205 180 V200"/>
+
+                    </g>
+
+                    <g fill="currentColor"
+                       font-size="13"
+                       text-anchor="middle">
+
+                        <text x="80" y="110">Pump</text>
+                        <text x="260" y="110">Motor</text>
+                        <text x="180" y="220">
+                            Double-acting cylinder
+                        </text>
+
+                    </g>
+
+                </svg>` +
+
+                note("Simplified educational illustrations. Use ISO 1219 and the drawing legend for complete fluid power symbols.")
+
+            )
+
+        ];
+
+        /* ==================================================
+           SECTION 9 — ELECTRICAL FORMULA WHEEL
+
+           Generate an original SVG illustration using the
+           GP Machine Shop colour palette.
+           ================================================== */
+
+        function ohmsLawWheel() {
+
+            // Define each quadrant and its three formulas.
+
+            const quadrants = [
+
+                {
+                    label: "V",
+                    unit: "Volts",
+                    formulas: ["I × R", "P / I", "√(P × R)"]
+                },
+
+                {
+                    label: "R",
+                    unit: "Ohms",
+                    formulas: ["V / I", "V² / P", "P / I²"]
+                },
+
+                {
+                    label: "I",
+                    unit: "Amps",
+                    formulas: ["√(P / R)", "P / V", "V / R"]
+                },
+
+                {
+                    label: "P",
+                    unit: "Watts",
+                    formulas: ["I² × R", "I × V", "V² / R"]
+                }
+
+            ];
+
+            let svg = `
+                <svg class="reference-diagram"
+                     viewBox="0 0 360 360"
+                     role="img"
+                     aria-label="Ohm's law and electrical power formula wheel">
+            `;
+
+            // Draw each quadrant using a rotated circular sector.
+
+            quadrants.forEach((quadrant, index) => {
+
+                const rotation = index * 90;
+
+                svg += `
+                    <path d="M180 180 L180 10
+                             A170 170 0 0 1 350 180 Z"
+                          transform="rotate(${rotation} 180 180)"
+                          fill="${index % 2 ? "#315E49" : "#004225"}"
+                          stroke="#C5A572"
+                          stroke-width="2"/>
+                `;
+
+                // Draw formula text and radial divider lines.
+
+                quadrant.formulas.forEach((formula, formulaIndex) => {
+
+                    const angle =
+                        (rotation - 75 + formulaIndex * 30)
+                        * Math.PI / 180;
+
+                    const x = 180 + 126 * Math.cos(angle);
+                    const y = 184 + 126 * Math.sin(angle);
+
+                    svg += `
+                        <text x="${x}" y="${y}"
+                              fill="white"
+                              text-anchor="middle"
+                              font-size="13"
+                              font-weight="bold">
+                            ${formula}
+                        </text>
+                    `;
+
+                    if (formulaIndex > 0) {
+
+                        const dividerAngle =
+                            (rotation - 90 + formulaIndex * 30)
+                            * Math.PI / 180;
+
+                        svg += `
+                            <line x1="180" y1="180"
+                                  x2="${180 + 170 * Math.cos(dividerAngle)}"
+                                  y2="${180 + 170 * Math.sin(dividerAngle)}"
+                                  stroke="#C5A572"/>
+                        `;
+
+                    }
+
+                });
+
+            });
+
+            // Draw the centre circle and dividing lines.
+
+            svg += `
+                <circle cx="180" cy="180" r="70"
+                        fill="#F5F3EA"
+                        stroke="#C5A572"
+                        stroke-width="2"/>
+
+                <path d="M110 180 H250 M180 110 V250"
+                      stroke="#004225"/>
+            `;
+
+            // Label the centre quadrants.
+
+            const positions = [
+                [210, 150],
+                [210, 210],
+                [150, 210],
+                [150, 150]
+            ];
+
+            quadrants.forEach((quadrant, index) => {
+
+                const [x, y] = positions[index];
+
+                svg += `
+                    <text x="${x}" y="${y}"
+                          text-anchor="middle"
+                          fill="#004225"
+                          font-size="24"
+                          font-weight="bold">
+                        ${quadrant.label}
+                    </text>
+
+                    <text x="${x}" y="${y + 14}"
+                          text-anchor="middle"
+                          fill="#004225"
+                          font-size="10">
+                        ${quadrant.unit}
+                    </text>
+                `;
+
+            });
+
+            return svg + "</svg>";
+
+        }
+
+        /* ==================================================
+           SECTION 10 — RESISTOR COLOUR CODE DATA
+           ================================================== */
+
+        const resistorColours = [
+
+            ["Black", "#171717", "0", "×1", "—"],
+            ["Brown", "#804020", "1", "×10", "±1%"],
+            ["Red", "#DF2929", "2", "×100", "±2%"],
+            ["Orange", "#F28C28", "3", "×1k", "—"],
+            ["Yellow", "#F2D329", "4", "×10k", "—"],
+            ["Green", "#29954B", "5", "×100k", "±0.5%"],
+            ["Blue", "#245EDB", "6", "×1M", "±0.25%"],
+            ["Violet", "#943DC4", "7", "×10M", "±0.1%"],
+            ["Grey", "#888888", "8", "×100M", "±0.05%"],
+            ["White", "#FFFFFF", "9", "×1G", "—"],
+            ["Gold", "#C5A044", "—", "×0.1", "±5%"],
+            ["Silver", "#B9BEC5", "—", "×0.01", "±10%"]
+
+        ];
+
+        // Generate a table containing visible colour samples.
+
+        function resistorTable() {
+
+            return `
+                <div class="reference-table-wrapper">
+                    <table class="reference-table">
+
+                        <thead>
+                            <tr>
+                                <th>Colour</th>
+                                <th>Digit</th>
+                                <th>Multiplier</th>
+                                <th>Tolerance</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            ${resistorColours.map(row => `
+                                <tr>
+                                    <td>
+                                        <span class="colour-swatch"
+                                              style="background:${row[1]}">
+                                        </span>
+                                        ${row[0]}
+                                    </td>
+                                    <td>${row[2]}</td>
+                                    <td>${row[3]}</td>
+                                    <td>${row[4]}</td>
+                                </tr>
+                            `).join("")}
+
+                        </tbody>
+
+                    </table>
+                </div>
+            `;
+
+        }
+
+        /* ==================================================
+           SECTION 11 — AMERICAN WIRE GAUGE DATA
+
+           AWG diameter formula:
+           d = 0.127 × 92^((36 − AWG) / 39), in millimetres.
+           ================================================== */
+
+        const awgRows = [];
+
+        // Generate AWG 4/0 through AWG 40.
+
+        for (let gauge = -3; gauge <= 40; gauge++) {
+
+            const diameter =
+                0.127 * Math.pow(92, (36 - gauge) / 39);
+
+            const area =
+                Math.PI * Math.pow(diameter, 2) / 4;
+
+            const designation = gauge <= 0
+                ? `${1 - gauge}/0`
+                : String(gauge);
+
+            awgRows.push([
+
+                designation,
+                diameter.toFixed(4),
+                (diameter / 25.4).toFixed(5),
+                area.toFixed(4)
+
+            ]);
+
+        }
+
+        /* ==================================================
+           SECTION 12 — ELECTRICAL AND ELECTRONICS
+           ================================================== */
+
+        const electricalReferences = [
+
+            // Chart 25 — Ohm's law wheel.
+
+            reference(
+
+                "Ohm's Law Formula Wheel",
+
+                "Voltage, current, resistance and power relationships.",
+
+                ohmsLawWheel() +
+
+                note("These equations apply to DC resistive circuits and appropriate RMS resistive AC conditions."),
+
+                "Uploaded DigiKey Charts, page 1. Original GP-themed illustration."
+
+            ),
+
+            // Chart 26 — Electrical power.
+
+            reference(
+
+                "Electrical Power Formulas",
+
+                "Common DC and AC real-power calculations.",
+
+                table(
+
+                    ["Circuit", "Real Power Formula"],
+
+                    [
+                        ["DC", "P = V × I"],
+                        ["Resistive load", "P = I² × R"],
+                        ["Resistive load", "P = V² / R"],
+                        ["Single-phase AC", "P = V × I × PF"],
+                        ["Balanced three-phase AC", "P = √3 × VL × IL × PF"],
+                        ["Electrical energy", "E (Wh) = P (W) × t (h)"]
+                    ]
+
+                ) +
+
+                note("AC voltage and current are RMS values. VL and IL are line quantities. PF is power factor."),
+
+                "Uploaded DigiKey Charts, page 1, for DC formulas; supplementary general AC engineering relationships."
+
+            ),
+
+            // Chart 27 — Resistor colour codes.
+
+            reference(
+
+                "Resistor Colour Codes",
+
+                "Four-band and five-band resistor identification.",
+
+                `<svg class="reference-diagram"
+                      viewBox="0 0 360 100"
+                      role="img"
+                      aria-label="Green blue yellow gold resistor, 560 kilo-ohms">
+
+                    <path d="M10 50 H350"
+                          stroke="#999999"
+                          stroke-width="6"/>
+
+                    <rect x="65" y="20"
+                          width="230" height="60"
+                          rx="20"
+                          fill="#DFC69A"
+                          stroke="#A78E63"/>
+
+                    <rect x="95" y="20"
+                          width="15" height="60"
+                          fill="#29954B"/>
+
+                    <rect x="125" y="20"
+                          width="15" height="60"
+                          fill="#245EDB"/>
+
+                    <rect x="155" y="20"
+                          width="15" height="60"
+                          fill="#F2D329"/>
+
+                    <rect x="260" y="20"
+                          width="15" height="60"
+                          fill="#C5A044"/>
+
+                </svg>
+
+                <p><strong>Example:</strong>
+                    Green – Blue – Yellow – Gold
+                    = 560 kΩ ±5%.
+                </p>` +
+
+                resistorTable() +
+
+                table(
+
+                    ["Band Count", "Interpretation"],
+
+                    [
+                        ["4", "2 digits, multiplier, tolerance"],
+                        ["5", "3 digits, multiplier, tolerance"]
+                    ]
+
+                ),
+
+                "Uploaded DigiKey Charts, page 1."
+
+            ),
+
+            // Chart 28 — American Wire Gauge.
+
+            reference(
+
+                "AWG Wire Sizes",
+
+                "Calculated nominal bare solid conductor dimensions.",
+
+                table(
+
+                    ["AWG", "Diameter (mm)",
+                     "Diameter (in)", "Area (mm²)"],
+
+                    awgRows
+
+                ) +
+
+                note("Conductor area is not an ampacity rating. Current capacity depends on insulation, temperature, installation, conductor material and applicable electrical code.")
+
+            ),
+
+            // Chart 29 — Electrical schematic symbols.
+
+            reference(
+
+                "Electrical Schematic Symbols",
+
+                "Selected introductory circuit symbols.",
+
+                `<svg class="reference-diagram"
+                      viewBox="0 0 360 280"
+                      role="img"
+                      aria-label="Resistor, capacitor, switch, battery and ground symbols">
+
+                    <g fill="none"
+                       stroke="currentColor"
+                       stroke-width="2">
+
+                        <!-- Resistor, ANSI-style zigzag. -->
+
+                        <path d="M20 25 H45
+                                 L50 15 L60 35
+                                 L70 15 L80 35
+                                 L90 15 L100 25 H125"/>
+
+                        <!-- Capacitor. -->
+
+                        <path d="M20 75 H65
+                                 M65 60 V90
+                                 M75 60 V90
+                                 M75 75 H125"/>
+
+                        <!-- Normally open switch. -->
+
+                        <path d="M20 125 H55
+                                 M55 125 L95 105
+                                 M95 125 H125"/>
+
+                        <circle cx="55" cy="125" r="3"/>
+                        <circle cx="95" cy="125" r="3"/>
+
+                        <!-- Single battery cell. -->
+
+                        <path d="M20 175 H65
+                                 M65 155 V195
+                                 M75 165 V185
+                                 M75 175 H125"/>
+
+                        <!-- Earth ground. -->
+
+                        <path d="M75 215 V240
+                                 M55 240 H95
+                                 M62 247 H88
+                                 M69 254 H81"/>
+
+                    </g>
+
+                    <g fill="currentColor" font-size="14">
+
+                        <text x="155" y="30">Resistor</text>
+                        <text x="155" y="80">Capacitor</text>
+                        <text x="155" y="130">Open switch</text>
+                        <text x="155" y="180">Cell</text>
+                        <text x="155" y="245">Earth ground</text>
+
+                    </g>
+
+                </svg>` +
+
+                note("Symbol conventions may differ between IEC and ANSI drawings. Always consult the schematic legend.")
+
+            ),
+
+            // Chart 30 — Metric electrical prefixes.
+
+            reference(
+
+                "Metric Electrical Prefixes",
+
+                "Common SI prefixes used in electrical measurements.",
+
+                table(
+
+                    ["Prefix", "Symbol", "Multiplier"],
+
+                    [
+                        ["Tera", "T", "10¹²"],
+                        ["Giga", "G", "10⁹"],
+                        ["Mega", "M", "10⁶"],
+                        ["Kilo", "k", "10³"],
+                        ["Base unit", "—", "10⁰"],
+                        ["Milli", "m", "10⁻³"],
+                        ["Micro", "µ", "10⁻⁶"],
+                        ["Nano", "n", "10⁻⁹"],
+                        ["Pico", "p", "10⁻¹²"],
+                        ["Femto", "f", "10⁻¹⁵"]
+                    ]
+
+                )
+
+            )
+
+        ];
+
+        /* ==================================================
+           SECTION 13 — THERMOCOUPLE REFERENCE DATA
+
+           Selected verified points from the uploaded tables.
+           All voltages are in millivolts.
+           Reference junction temperature = 0 degrees Celsius.
+
+           These are sampled values, not complete NIST tables.
+           ================================================== */
+
+        const thermocoupleData = {
+
+            J: [
+                [-200, -7.890],
+                [-150, -6.500],
+                [-100, -4.633],
+                [-50, -2.431],
+                [0, 0.000],
+                [250, 13.555],
+                [300, 16.327],
+                [350, 19.090],
+                [650, 36.071],
+                [700, 39.132]
+            ],
+
+            K: [
+                [-200, -5.891],
+                [-150, -4.913],
+                [-100, -3.554],
+                [0, 0.000],
+                [100, 4.096],
+                [150, 6.138],
+                [200, 8.138],
+                [250, 10.153],
+                [300, 12.209],
+                [600, 24.905],
+                [700, 29.129]
+            ],
+
+            T: [
+                [-200, -5.603],
+                [-150, -4.648],
+                [-100, -3.379],
+                [-50, -1.819],
+                [0, 0.000],
+                [200, 9.288],
+                [250, 12.013],
+                [300, 14.862]
+            ]
+
+        };
+
+        // Generate an individual thermocouple reference table.
+
+        function thermocoupleTable(type) {
+
+            return table(
+
+                ["Temperature (°C)", "Temperature (°F)", "EMF (mV)"],
+
+                thermocoupleData[type].map(point => [
+
+                    point[0],
+                    formatNumber(point[0] * 9 / 5 + 32, 1),
+                    point[1].toFixed(3)
+
+                ])
+
+            ) +
+
+            note("Selected reference points only. Reference junction = 0°C. Use the complete source table or an approved thermocouple reference function for accurate measurements.");
+
+        }
+
+        /* ==================================================
+           SECTION 14 — INTERACTIVE THERMOCOUPLE GRAPH
+           ================================================== */
+
+        function thermocoupleGraphHTML() {
+
+            return `
+
+                <div class="graph-controls">
+
+                    <label>
+                        <input type="checkbox"
+                               class="thermocouple-toggle"
+                               value="J" checked>
+                        Type J
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               class="thermocouple-toggle"
+                               value="K" checked>
+                        Type K
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               class="thermocouple-toggle"
+                               value="T" checked>
+                        Type T
+                    </label>
+
+                </div>
+
+                <svg id="thermocoupleGraph"
+                     viewBox="0 0 760 360"
+                     role="img"
+                     aria-label="Thermocouple temperature versus voltage graph">
+                </svg>
+
+                <label for="temperatureSlider">
+                    Comparison temperature:
+                    <strong id="selectedTemperature">0°C</strong>
+                </label>
+
+                <input id="temperatureSlider"
+                       type="range"
+                       min="-200"
+                       max="300"
+                       step="1"
+                       value="0">
+
+                <div id="thermocoupleReadings"
+                     aria-live="polite">
+                </div>
+
+            ` +
+
+            note("Graph lines connect sampled source values using linear interpolation. Interpolated values are approximate and are not suitable for calibration or safety-critical temperature measurement.");
+
+        }
+
+        // Linearly interpolate between two available data points.
+
+        function interpolate(points, temperature) {
+
+            // Prevent extrapolation beyond the available data.
+
+            if (temperature < points[0][0] ||
+                temperature > points[points.length - 1][0]) {
+
+                return null;
+
+            }
+
+            // Locate the interval containing the temperature.
+
+            for (let i = 0; i < points.length - 1; i++) {
+
+                const [x1, y1] = points[i];
+                const [x2, y2] = points[i + 1];
+
+                if (temperature >= x1 && temperature <= x2) {
+
+                    return y1 +
+                        (temperature - x1) *
+                        (y2 - y1) / (x2 - x1);
+
+                }
+
+            }
+
+            return points[points.length - 1][1];
+
+        }
+
+        // Draw the interactive SVG graph.
+
+        function drawThermocoupleGraph() {
+
+            const graph =
+                document.getElementById("thermocoupleGraph");
+
+            if (!graph) return;
+
+            const temperature = Number(
+                document.getElementById("temperatureSlider").value
+            );
+
+            // Define a common comparison range for all three types.
+
+            const xMin = -200;
+            const xMax = 300;
+            const yMin = -10;
+            const yMax = 20;
+
+            const left = 65;
+            const right = 730;
+            const top = 20;
+            const bottom = 300;
+
+            // Convert engineering units into SVG coordinates.
+
+            const x = value =>
+                left + (value - xMin) /
+                (xMax - xMin) * (right - left);
+
+            const y = value =>
+                bottom - (value - yMin) /
+                (yMax - yMin) * (bottom - top);
+
+            let markup = "";
+
+            // Draw vertical temperature grid lines.
+
+            for (let value = -200; value <= 300; value += 100) {
+
+                markup += `
+                    <line x1="${x(value)}" y1="${top}"
+                          x2="${x(value)}" y2="${bottom}"
+                          stroke="currentColor" opacity="0.15"/>
+
+                    <text x="${x(value)}" y="320"
+                          text-anchor="middle"
+                          fill="currentColor"
+                          font-size="12">${value}</text>
+                `;
+
+            }
+
+            // Draw horizontal voltage grid lines.
+
+            for (let value = -10; value <= 20; value += 5) {
+
+                markup += `
+                    <line x1="${left}" y1="${y(value)}"
+                          x2="${right}" y2="${y(value)}"
+                          stroke="currentColor" opacity="0.15"/>
+
+                    <text x="52" y="${y(value) + 4}"
+                          text-anchor="end"
+                          fill="currentColor"
+                          font-size="12">${value}</text>
+                `;
+
+            }
+
+            // Draw axis labels and plot boundaries.
+
+            markup += `
+                <path d="M${left} ${top}
+                         V${bottom} H${right}"
+                      fill="none"
+                      stroke="currentColor"/>
+
+                <text x="400" y="348"
+                      text-anchor="middle"
+                      fill="currentColor"
+                      font-size="14">
+                    Temperature (°C)
+                </text>
+
+                <text x="15" y="160"
+                      transform="rotate(-90 15 160)"
+                      text-anchor="middle"
+                      fill="currentColor"
+                      font-size="14">
+                    Voltage (mV)
+                </text>
+            `;
+
+            // Use different colours for each thermocouple type.
+
+            const colours = {
+
+                J: "#C45C48",
+                K: "#3386C7",
+                T: "#B69A45"
+
+            };
+
+            const readings = [];
+
+            // Draw each enabled thermocouple series.
+
+            document.querySelectorAll(
+                ".thermocouple-toggle:checked"
+            ).forEach(control => {
+
+                const type = control.value;
+
+                const points = thermocoupleData[type]
+                    .filter(point =>
+                        point[0] >= xMin && point[0] <= xMax
+                    );
+
+                const coordinates = points.map(point =>
+                    `${x(point[0])},${y(point[1])}`
+                ).join(" ");
+
+                markup += `
+                    <polyline points="${coordinates}"
+                              fill="none"
+                              stroke="${colours[type]}"
+                              stroke-width="3"/>
+                `;
+
+                // Draw a dot at each original sampled value.
+
+                points.forEach(point => {
+
+                    markup += `
+                        <circle cx="${x(point[0])}"
+                                cy="${y(point[1])}"
+                                r="3"
+                                fill="${colours[type]}">
+                            <title>
+                                Type ${type}: ${point[0]}°C,
+                                ${point[1]} mV
+                            </title>
+                        </circle>
+                    `;
+
+                });
+
+                // Calculate the approximate selected voltage.
+
+                const voltage =
+                    interpolate(thermocoupleData[type], temperature);
+
+                if (voltage !== null) {
+
+                    readings.push([
+                        `Type ${type}`,
+                        voltage.toFixed(3)
+                    ]);
+
+                    markup += `
+                        <circle cx="${x(temperature)}"
+                                cy="${y(voltage)}"
+                                r="5"
+                                fill="${colours[type]}"
+                                stroke="currentColor"/>
+                    `;
+
+                }
+
+            });
+
+            // Draw the movable temperature cursor.
+
+            markup += `
+                <line x1="${x(temperature)}" y1="${top}"
+                      x2="${x(temperature)}" y2="${bottom}"
+                      stroke="currentColor"
+                      stroke-dasharray="5 5"/>
+            `;
+
+            graph.innerHTML = markup;
+
+            // Update the selected temperature and voltage table.
+
+            document.getElementById(
+                "selectedTemperature"
+            ).textContent = `${temperature}°C`;
+
+            document.getElementById(
+                "thermocoupleReadings"
+            ).innerHTML = table(
+                ["Thermocouple", "Approximate EMF (mV)"],
+                readings
+            );
+
+        }
+
+        /* ==================================================
+           SECTION 15 — INDUSTRIAL INSTRUMENTATION
+           ================================================== */
+
+        const instrumentationReferences = [
+
+            // Chart 31 — Type J thermocouple.
+
+            reference(
+
+                "Type J Thermocouple Reference Table",
+
+                "Selected Type J temperature-to-voltage values.",
+
+                thermocoupleTable("J"),
+
+                "Uploaded J-Type PDF, Table 7."
+
+            ),
+
+            // Chart 32 — Type K thermocouple.
+
+            reference(
+
+                "Type K Thermocouple Reference Table",
+
+                "Selected Type K temperature-to-voltage values.",
+
+                thermocoupleTable("K"),
+
+                "Uploaded K-Type PDF, Table 9."
+
+            ),
+
+            // Chart 33 — Type T thermocouple.
+
+            reference(
+
+                "Type T Thermocouple Reference Table",
+
+                "Selected Type T temperature-to-voltage values.",
+
+                thermocoupleTable("T"),
+
+                "Uploaded T-Type PDF, Table 17."
+
+            ),
+
+            // Chart 34 — Interactive comparison.
+
+            reference(
+
+                "Interactive Thermocouple Comparison Graph",
+
+                "Compare Type J, K and T thermoelectric voltage.",
+
+                thermocoupleGraphHTML(),
+
+                "Uploaded Type J, K and T thermocouple tables. Sampled values with linear interpolation."
+
+            ),
+
+            // Chart 35 — P&ID instrument identification.
+
+            reference(
+
+                "P&ID Instrument Identification",
+
+                "Functional identification and instrument loop numbers.",
+
+                `<svg class="reference-diagram"
+                      viewBox="0 0 360 140"
+                      role="img"
+                      aria-label="Field and panel instrument identification examples">
+
+                    <g fill="none"
+                       stroke="currentColor"
+                       stroke-width="1.8">
+
+                        <circle cx="60" cy="55" r="36"/>
+                        <circle cx="180" cy="55" r="36"/>
+                        <circle cx="300" cy="55" r="36"/>
+
+                        <path d="M144 55 H216"/>
+
+                        <path d="M264 55 H336"
+                              stroke-dasharray="5 4"/>
+
+                    </g>
+
+                    <g fill="currentColor"
+                       text-anchor="middle">
+
+                        <text x="60" y="45">TRC</text>
+                        <text x="60" y="72">101A</text>
+
+                        <text x="180" y="45">TRC</text>
+                        <text x="180" y="72">101A</text>
+
+                        <text x="300" y="45">TRC</text>
+                        <text x="300" y="72">101A</text>
+
+                        <text x="60" y="115"
+                              font-size="12">Field</text>
+
+                        <text x="180" y="115"
+                              font-size="12">Control room</text>
+
+                        <text x="300" y="115"
+                              font-size="12">Technical room</text>
+
+                    </g>
+
+                </svg>` +
+
+                table(
+
+                    ["Letter", "Measured Variable / Function"],
+
+                    [
+                        ["F", "Flow"],
+                        ["L", "Level"],
+                        ["P", "Pressure"],
+                        ["T", "Temperature"],
+                        ["I", "Indicate, when used as a function"],
+                        ["R", "Record, when used as a function"],
+                        ["C", "Control, when used as a function"],
+                        ["A", "Alarm, when used as a function"]
+                    ]
+
+                ) +
+
+                note("The example uses TRC-101A for a temperature recording controller. Drawing conventions and instrument accessibility must be checked against the project legend and applicable ISA standard."),
+
+                "Uploaded P&ID Symbols, pages 1–2; supplementary common instrument-letter definitions."
+
+            ),
+
+            // Chart 36 — P&ID valve symbols.
+
+            reference(
+
+                "P&ID Valve Symbols",
+
+                "Simplified examples of common valve representations.",
+
+                `<svg class="reference-diagram"
+                      viewBox="0 0 360 190"
+                      role="img"
+                      aria-label="Generic valve and ball valve illustrations">
+
+                    <g stroke="currentColor"
+                       fill="none"
+                       stroke-width="2">
+
+                        <!-- Generic two-way valve body. -->
+
+                        <path d="M15 45 H45
+                                 L95 20 V70
+                                 L45 45
+                                 M45 20 V70
+                                 L95 45 H125
+                                 M45 20 L95 45
+                                 M45 70 L95 45"/>
+
+                        <!-- Ball valve representation. -->
+
+                        <path d="M15 125 H45
+                                 L95 100 V150
+                                 L45 125
+                                 M45 100 V150
+                                 L95 125 H125
+                                 M45 100 L95 125
+                                 M45 150 L95 125"/>
+
+                        <circle cx="70" cy="125" r="9"
+                                fill="currentColor"/>
+
+                    </g>
+
+                    <g fill="currentColor" font-size="13">
+
+                        <text x="155" y="50">
+                            Generic valve body
+                        </text>
+
+                        <text x="155" y="130">
+                            Ball valve example
+                        </text>
+
+                    </g>
+
+                </svg>` +
+
+                table(
+
+                    ["Valve", "Typical Function"],
+
+                    [
+                        ["Gate", "Isolation"],
+                        ["Globe", "Throttling or isolation"],
+                        ["Ball", "Quarter-turn isolation"],
+                        ["Butterfly", "Quarter-turn flow control"],
+                        ["Check", "Prevent reverse flow"],
+                        ["Relief", "Limit excessive pressure"]
+                    ]
+
+                ) +
+
+                note("The illustrations are introductory examples, not a complete ISA symbol catalogue."),
+
+                "Uploaded P&ID Symbols, valve identification section; supplementary educational illustrations."
+
+            ),
+
+            // Chart 37 — P&ID actuators.
+
+            reference(
+
+                "P&ID Actuator Symbols",
+
+                "Simplified valve actuator identification.",
+
+                `<svg class="reference-diagram"
+                      viewBox="0 0 360 155"
+                      role="img"
+                      aria-label="Manual, diaphragm and motor actuator examples">
+
+                    <g stroke="currentColor"
+                       fill="none"
+                       stroke-width="2">
+
+                        <!-- Manual actuator. -->
+
+                        <path d="M35 35 H85
+                                 M60 35 V85
+                                 M35 70 L85 100
+                                 V70 L35 100 Z"/>
+
+                        <!-- Diaphragm actuator. -->
+
+                        <path d="M150 45
+                                 A30 30 0 0 1 210 45 Z
+                                 M180 45 V85
+                                 M155 70 L205 100
+                                 V70 L155 100 Z"/>
+
+                        <!-- Motor actuator. -->
+
+                        <circle cx="300" cy="30" r="20"/>
+                        <path d="M300 50 V85
+                                 M275 70 L325 100
+                                 V70 L275 100 Z"/>
+
+                    </g>
+
+                    <g fill="currentColor"
+                       text-anchor="middle"
+                       font-size="13">
+
+                        <text x="300" y="35">M</text>
+                        <text x="60" y="130">Manual</text>
+                        <text x="180" y="130">Diaphragm</text>
+                        <text x="300" y="130">Motor</text>
+
+                    </g>
+
+                </svg>` +
+
+                table(
+
+                    ["Actuator", "Operating Principle"],
+
+                    [
+                        ["Manual", "Handwheel or lever"],
+                        ["Pneumatic", "Compressed air"],
+                        ["Hydraulic", "Pressurized fluid"],
+                        ["Electric", "Motor or solenoid"]
+                    ]
+
+                ) +
+
+                note("Verify the actual actuator symbol and fail position against the drawing legend."),
+
+                "Uploaded P&ID Symbols, actuator identification section; supplementary educational illustrations."
+
+            ),
+
+            // Chart 38 — Instrument signal and supply lines.
+
+            reference(
+
+                "P&ID Signal and Supply Symbols",
+
+                "Common instrument connection and utility terminology.",
+
+                table(
+
+                    ["Abbreviation", "Meaning"],
+
+                    [
+                        ["AS", "Air supply"],
+                        ["ES", "Electrical supply"],
+                        ["HS", "Hydraulic supply"],
+                        ["NS", "Nitrogen supply"],
+                        ["SS", "Steam supply"],
+                        ["WS", "Water supply"]
+                    ]
+
+                ) +
+
+                `<svg class="reference-diagram"
+                      viewBox="0 0 360 130"
+                      role="img"
+                      aria-label="Examples of solid and dashed line patterns">
+
+                    <g stroke="currentColor"
+                       stroke-width="2">
+
+                        <path d="M10 25 H150"/>
+
+                        <path d="M10 65 H150"
+                              stroke-dasharray="8 5"/>
+
+                        <path d="M10 105 H150"
+                              stroke-dasharray="10 3 2 3"/>
+
+                    </g>
+
+                    <g fill="currentColor" font-size="13">
+
+                        <text x="170" y="30">Solid line</text>
+                        <text x="170" y="70">Dashed line</text>
+                        <text x="170" y="110">Dash-dot line</text>
+
+                    </g>
+
+                </svg>` +
+
+                note("Line patterns are illustrative. Electrical, pneumatic, hydraulic and digital signal assignments must follow the applicable drawing legend."),
+
+                "Uploaded P&ID Symbols, supply and signal section; supplementary general instrumentation terminology."
+
+            ),
+
+            // Chart 39 — Industrial analogue current loops.
+
+            reference(
+
+                "4–20 mA Instrumentation Reference",
+
+                "Linear analogue process signal scaling.",
+
+                table(
+
+                    ["Current (mA)", "Span (%)", "Example 0–100 PSI"],
+
+                    [4, 6, 8, 10, 12, 14, 16, 18, 20]
+                        .map(current => [
+
+                            current,
+                            (current - 4) / 16 * 100,
+                            (current - 4) / 16 * 100
+
+                        ])
+
+                ) +
+
+                table(
+
+                    ["Calculation", "Formula"],
+
+                    [
+                        ["Percentage", "(I − 4) / 16 × 100"],
+                        ["Process value", "LRV + (I − 4) / 16 × (URV − LRV)"],
+                        ["Output current", "4 + 16 × (PV − LRV) / (URV − LRV)"],
+                        ["250 Ω resistor", "4–20 mA produces 1–5 V"]
+                    ]
+
+                ) +
+
+                note("LRV is lower range value, URV is upper range value and PV is process value. Fault current limits depend on transmitter configuration and applicable standards.")
+
+            )
+
+        ];
+
+        /* ==================================================
+           SECTION 16 — NETWORKING COLOUR DATA
+           ================================================== */
+
+        const ethernetColours = {
+
+            "White/Green": "#FFFFFF",
+            "Green": "#269447",
+            "White/Orange": "#FFFFFF",
+            "Orange": "#F28C28",
+            "Blue": "#2866D8",
+            "White/Blue": "#FFFFFF",
+            "White/Brown": "#FFFFFF",
+            "Brown": "#804020"
+
+        };
+
+        // T568A conductor order, pins 1 through 8.
+
+        const t568a = [
+
+            "White/Green",
+            "Green",
+            "White/Orange",
+            "Blue",
+            "White/Blue",
+            "Orange",
+            "White/Brown",
+            "Brown"
+
+        ];
+
+        // T568B conductor order, pins 1 through 8.
+
+        const t568b = [
+
+            "White/Orange",
+            "Orange",
+            "White/Green",
+            "Blue",
+            "White/Blue",
+            "Green",
+            "White/Brown",
+            "Brown"
+
+        ];
+
+        // Generate a striped or solid conductor colour.
+
+        function wireColour(name) {
+
+            if (name.startsWith("White/")) {
+
+                const stripe = ethernetColours[name.split("/")[1]];
+
+                return `repeating-linear-gradient(
+                    135deg,
+                    white 0px,
+                    white 6px,
+                    ${stripe} 6px,
+                    ${stripe} 9px
+                )`;
+
+            }
+
+            return ethernetColours[name];
+
+        }
+
+        // Generate a numbered Ethernet pinout illustration.
+
+        function ethernetPinout(wires) {
+
+            return `
+
+                <div class="reference-table-wrapper">
+
+                    <table class="reference-table">
+
+                        <thead>
+                            <tr>
+                                <th>Pin</th>
+                                <th>Conductor Colour</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            ${wires.map((wire, index) => `
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td>
+                                        <span class="colour-swatch"
+                                              style="background:${wireColour(wire)}">
+                                        </span>
+                                        ${wire}
+                                    </td>
+                                </tr>
+                            `).join("")}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            ` +
+
+            note("Pin numbers refer to the standard 8P8C connector contact numbering. Verify plug orientation before termination.");
+
+        }
+
+        /* ==================================================
+           SECTION 17 — NETWORKING REFERENCES
+           ================================================== */
+
+        const networkingReferences = [
+
+            // Chart 40 — T568A wiring.
+
+            reference(
+
+                "RJ45 T568A Wiring",
+
+                "T568A Ethernet conductor assignments.",
+
+                ethernetPinout(t568a),
+
+                "General reference based on ANSI/TIA-568 wiring conventions."
+
+            ),
+
+            // Chart 41 — T568B wiring.
+
+            reference(
+
+                "RJ45 T568B Wiring",
+
+                "T568B Ethernet conductor assignments.",
+
+                ethernetPinout(t568b) +
+
+                note("Use the same wiring scheme at both ends for a conventional straight-through cable."),
+
+                "General reference based on ANSI/TIA-568 wiring conventions."
+
+            ),
+
+            // Chart 42 — Ethernet cable categories.
+
+            reference(
+
+                "Ethernet Cable Categories",
+
+                "Common balanced twisted-pair cabling classifications.",
+
+                table(
+
+                    ["Category", "Bandwidth",
+                     "Common Ethernet Application", "Channel Length"],
+
+                    [
+                        ["Cat 5e", "100 MHz", "1 Gb/s", "100 m"],
+                        ["Cat 6", "250 MHz", "1 Gb/s", "100 m"],
+                        ["Cat 6", "250 MHz", "10 Gb/s", "Up to 55 m*"],
+                        ["Cat 6A", "500 MHz", "10 Gb/s", "100 m"],
+                        ["Cat 8", "2000 MHz", "25/40 Gb/s", "30 m"]
+                    ]
+
+                ) +
+
+                note("*Cat 6 operation at 10 Gb/s depends on installation and alien crosstalk conditions. Channel length includes patch cables. Category alone does not guarantee network performance."),
+
+                "General ANSI/TIA and IEEE Ethernet reference."
+
+            ),
+
+            // Chart 43 — Power over Ethernet.
+
+            reference(
+
+                "Power over Ethernet Standards",
+
+                "Standard PoE power delivery classifications.",
+
+                table(
+
+                    ["IEEE Standard", "Type",
+                     "Maximum PSE Power", "Maximum PD Power"],
+
+                    [
+                        ["802.3af", "Type 1", "15.4 W", "12.95 W"],
+                        ["802.3at", "Type 2", "30 W", "25.5 W"],
+                        ["802.3bt", "Type 3", "60 W", "51 W"],
+                        ["802.3bt", "Type 4", "90 W", "71.3 W"]
+                    ]
+
+                ) +
+
+                note("PSE means power sourcing equipment. PD means powered device. Actual available power depends on classification, cable losses and equipment capabilities. Passive PoE is not equivalent to IEEE negotiated PoE."),
+
+                "General IEEE 802.3 PoE reference."
+
+            )
+
+        ];
+
+        /* ==================================================
+           SECTION 18 — LIBRARY CATEGORY CONFIGURATION
+           ================================================== */
+
+        const categories = [
+
+            {
+                id: "machining",
+                title: "Machining & Metrology",
+                references: machiningReferences
+            },
+
+            {
+                id: "mechanical",
+                title: "Mechanical",
+                references: mechanicalReferences
+            },
+
+            {
+                id: "hydraulics",
+                title: "Hydraulics & Pneumatics",
+                references: hydraulicReferences
+            },
+
+            {
+                id: "electrical",
+                title: "Electrical & Electronics",
+                references: electricalReferences
+            },
+
+            {
+                id: "instrumentation",
+                title: "Industrial Instrumentation & Controls",
+                references: instrumentationReferences
+            },
+
+            {
+                id: "networking",
+                title: "Networking",
+                references: networkingReferences
+            }
+
+        ];
+
+        /* ==================================================
+           SECTION 19 — GENERATE REFERENCE CARDS
+           ================================================== */
+
+        function renderReferences() {
+
+            const container =
+                document.getElementById("referenceContainer");
+
+            // Generate one section for each technical discipline.
+
+            container.innerHTML = categories.map(category => `
+
+                <section class="reference-category"
+                         data-category="${category.id}">
+
+                    <h2>${escapeHTML(category.title)}</h2>
+
+                    ${category.references.map((item, index) => `
+
+                        <details class="reference-card"
+                                 id="${category.id}-${index + 1}">
+
+                            <summary>
+                                ${escapeHTML(item.title)}
+                            </summary>
+
+                            <div class="reference-content">
+
+                                <p>
+                                    ${escapeHTML(item.description)}
+                                </p>
+
+                                ${item.content}
+
+                                <div class="reference-source">
+
+                                    <strong>Source:</strong>
+
+                                    ${escapeHTML(item.source)}
+
+                                </div>
+
+                            </div>
+
+                        </details>
+
+                    `).join("")}
+
+                </section>
+
+            `).join("");
+
+        }
+
+        /* ==================================================
+           SECTION 20 — GENERATE PDF REFERENCE CARDS
+           ================================================== */
+
+        function renderPDFReferences() {
+
+            const container =
+                document.getElementById("pdfContainer");
+
+            container.innerHTML = pdfReferences.map(document => {
+
+                // Construct the relative PDF path only when enabled.
+
+                const path = document.localEnabled && document.file
+
+                    ? `assets/references/${document.file}`
+
+                    : null;
+
+                // Generate authorized local or external links.
+
+                const localLinks = path ? `
+
+                    <p>
+                        <a href="${path}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View PDF
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="${path}" download>
+                            Download PDF
+                        </a>
+                    </p>
+
+                ` : "";
+
+                const externalLink = document.external ? `
+
+                    <p>
+                        <a href="${document.external}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Source
+                        </a>
+                    </p>
+
+                ` : "";
+
+                // Avoid displaying broken PDF links.
+
+                const availability = !path && !document.external
+
+                    ? "<p>Source recorded. Public PDF pending authorization.</p>"
+
+                    : "";
+
+                return `
+
+                    <article class="pdf-card"
+                             id="pdf-${document.id}">
+
+                        <h3>${escapeHTML(document.title)}</h3>
+
+                        <p>${document.pages} page(s)</p>
+
+                        ${localLinks}
+
+                        ${externalLink}
+
+                        ${availability}
+
+                    </article>
+
+                `;
+
+            }).join("");
+
+        }
+
+        /* ==================================================
+           SECTION 21 — SEARCH AND CATEGORY FILTERING
+           ================================================== */
+
+        function filterReferences() {
+
+            // Read the current search phrase.
+
+            const query = document
+                .getElementById("chartSearch")
+                .value
+                .trim()
+                .toLowerCase();
+
+            // Read the selected technical discipline.
+
+            const selectedCategory =
+                document.getElementById("categoryFilter").value;
+
+            let visibleCount = 0;
+
+            // Inspect every category and reference card.
+
+            document.querySelectorAll(
+                ".reference-category"
+            ).forEach(section => {
+
+                const categoryMatches =
+                    selectedCategory === "all" ||
+                    section.dataset.category === selectedCategory;
+
+                let categoryCount = 0;
+
+                section.querySelectorAll(
+                    ".reference-card"
+                ).forEach(card => {
+
+                    // Search both the title and the table contents.
+
+                    const text = card.textContent.toLowerCase();
+
+                    const matches = categoryMatches &&
+                        query.split(/\s+/).every(word =>
+                            text.includes(word)
+                        );
+
+                    card.hidden = !matches;
+
+                    if (matches) {
+
+                        categoryCount++;
+                        visibleCount++;
+
+                    }
+
+                });
+
+                // Hide categories without matching references.
+
+                section.hidden = categoryCount === 0;
+
+            });
+
+            // Display the search result count.
+
+            document.getElementById(
+                "searchStatus"
+            ).textContent = `${visibleCount} reference topic(s) displayed.`;
+
+            document.getElementById(
+                "noResults"
+            ).hidden = visibleCount !== 0;
+
+        }
+
+        /* ==================================================
+           SECTION 22 — EXPAND, COLLAPSE AND PRINT
+           ================================================== */
+
+        function setVisibleCharts(open) {
+
+            document.querySelectorAll(
+                ".reference-card"
+            ).forEach(card => {
+
+                if (!card.hidden) {
+                    card.open = open;
+                }
+
+            });
+
+        }
+
+        // Store the original expansion state before printing.
+
+        let printStates = [];
+
+        window.addEventListener("beforeprint", () => {
+
+            printStates = Array.from(
+                document.querySelectorAll(".reference-card")
+            ).map(card => [card, card.open]);
+
+            // Expand visible references for the printed document.
+
+            setVisibleCharts(true);
+
+        });
+
+        // Restore the original state after printing.
+
+        window.addEventListener("afterprint", () => {
+
+            printStates.forEach(([card, wasOpen]) => {
+                card.open = wasOpen;
+            });
+
+        });
+
+        /* ==================================================
+           SECTION 23 — PAGE INITIALIZATION
+           ================================================== */
+
+        // Wait until the HTML document has finished loading.
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Generate all 43 technical reference cards.
+
+            renderReferences();
+
+            // Generate the 12 PDF source reference cards.
+
+            renderPDFReferences();
+
+            // Initialize the interactive thermocouple graph.
+
+            drawThermocoupleGraph();
+
+            // Update search results as the visitor types.
+
+            document.getElementById(
+                "chartSearch"
+            ).addEventListener("input", filterReferences);
+
+            // Update search results when a category is selected.
+
+            document.getElementById(
+                "categoryFilter"
+            ).addEventListener("change", filterReferences);
+
+            // Expand all currently visible reference cards.
+
+            document.getElementById(
+                "expandCharts"
+            ).addEventListener("click", () => {
+                setVisibleCharts(true);
+            });
+
+            // Collapse all currently visible reference cards.
+
+            document.getElementById(
+                "collapseCharts"
+            ).addEventListener("click", () => {
+                setVisibleCharts(false);
+            });
+
+            // Open the browser's printing interface.
+
+            document.getElementById(
+                "printCharts"
+            ).addEventListener("click", () => {
+                window.print();
+            });
+
+            // Redraw the graph when a thermocouple is enabled
+            // or disabled.
+
+            document.querySelectorAll(
+                ".thermocouple-toggle"
+            ).forEach(control => {
+
+                control.addEventListener(
+                    "change",
+                    drawThermocoupleGraph
+                );
+
+            });
+
+            // Update the graph when the temperature slider moves.
+
+            document.getElementById(
+                "temperatureSlider"
+            ).addEventListener(
+                "input",
+                drawThermocoupleGraph
+            );
+
+            // Automatically display the current copyright year.
+
+            document.getElementById(
+                "referenceYear"
+            ).textContent = new Date().getFullYear();
+
+            // Display the initial reference count.
+
+            filterReferences();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
