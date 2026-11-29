@@ -1,284 +1,2149 @@
-<!-- 
-  ===== CV.HTML =====
-  RESUME/CV PAGE - Shows your education, experience, skills, and achievements
-  This is like a structured database of your professional information
--->
 
 <!DOCTYPE html>
-<html lang="en">
+
+<!-- ==========================================================
+     GRANT PANTALEO | PERSONAL AND PROFESSIONAL PORTFOLIO
+     ==========================================================
+
+     FILE:        cv.html
+     VERSION:     1.0
+     LANGUAGE:    HTML5, CSS3 and JavaScript
+     PURPOSE:     Online and printable curriculum vitae
+     HOSTING:     GitHub Pages
+
+     RELATED FILES:
+
+     style.css        = Shared website appearance.
+     script.js        = Shared interactive functionality.
+     assets/images/   = Website branding.
+     assets/documents/ = Optional public C.V. documents.
+
+     CONTENT ORGANIZATION:
+
+     01. Website configuration
+     02. C.V.-specific styling
+     03. Print styling
+     04. Website header and navigation
+     05. C.V. introduction
+     06. Professional summary
+     07. Education
+     08. Technical skills
+     09. Certifications
+     10. Leadership and achievements
+     11. Volunteer experience
+     12. Personal projects
+     13. Professional skills
+     14. Hobbies and interests
+     15. References
+     16. Website footer
+     17. Printing functionality
+
+     PRIVACY:
+
+     This is a publicly accessible curriculum vitae.
+     Do not include sensitive personal information,
+     private contact details or unreceived qualifications.
+
+     Comments remain visible in the public source code.
+
+     ========================================================== -->
+
+<html lang="en-CA">
+
+<!-- ==========================================================
+     SECTION 01: WEBSITE CONFIGURATION
+     ========================================================== -->
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV - Guilherme Pantaleo</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Support standard characters and technical symbols. -->
+    <meta charset="UTF-8">
+
+    <!-- Enable responsive layouts on mobile devices. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title. -->
+    <title>Grant Pantaleo | Curriculum Vitae</title>
+
+    <!-- Identify the website author. -->
+    <meta name="author" content="Grant Pantaleo">
+
+    <!-- Description used by search engines. -->
+    <meta name="description"
+          content="Grant Pantaleo's curriculum vitae,
+          including technical education, manufacturing skills,
+          certifications, leadership and engineering projects.">
+
+    <!-- British Racing Green browser interface colour. -->
+    <meta name="theme-color" content="#004225">
+
+    <!-- Information used when sharing this page. -->
+    <meta property="og:title"
+          content="Grant Pantaleo | Curriculum Vitae">
+
+    <meta property="og:description"
+          content="Education, technical skills, professional
+          qualifications and personal accomplishments.">
+
+    <meta property="og:type" content="website">
+
+    <!-- Original GP Machine Shop browser tab icon. -->
+    <link rel="icon"
+          type="image/png"
+          href="assets/images/gp-logo.png">
+
+    <!-- Load shared website appearance. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Load shared navigation and theme functionality. -->
+    <script src="script.js" defer></script>
+
+
+    <!-- ======================================================
+         SECTION 02: C.V.-SPECIFIC STYLING
+
+         These styles supplement the shared stylesheet.
+
+         All theme-dependent colours use existing CSS
+         variables defined in style.css.
+         ====================================================== -->
+
+    <style>
+
+        /* ==================================================
+           SECTION 02A: MAIN C.V. DOCUMENT
+           ================================================== */
+
+        /* Create the document-like main content panel. */
+        .cv-document {
+
+            max-width: 1100px;
+            margin: 40px auto;
+
+            padding: clamp(20px, 5vw, 48px);
+
+            background: var(--surface);
+
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--champagne-gold);
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+        }
+
+
+        /* Space between the C.V. header and its content. */
+        .cv-header {
+
+            padding-bottom: 28px;
+            margin-bottom: 32px;
+
+            border-bottom: 2px solid var(--champagne-gold);
+
+        }
+
+
+        /* Display the full name prominently. */
+        .cv-header h1 {
+
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 10px;
+
+        }
+
+
+        /* Academic or professional title below the name. */
+        .cv-professional-title {
+
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+
+            margin-bottom: 16px;
+
+        }
+
+
+        /* Arrange approved public contact information. */
+        .cv-contact {
+
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 8px 24px;
+
+            font-size: 0.95rem;
+
+            color: var(--text-secondary);
+
+            overflow-wrap: anywhere;
+
+        }
+
+
+        /* Arrange the print and navigation buttons. */
+        .cv-actions {
+
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 12px;
+            margin-top: 24px;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02B: TWO-COLUMN DOCUMENT LAYOUT
+           ================================================== */
+
+        /* Main column contains education and experience.
+
+           Sidebar contains technical skills, qualifications
+           and personal interests. */
+
+        .cv-layout {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.7fr) minmax(0, 1fr);
+
+            align-items: start;
+
+            gap: 40px;
+
+        }
+
+
+        /* Prevent long text from overflowing either column. */
+        .cv-primary,
+        .cv-sidebar {
+
+            min-width: 0;
+
+            overflow-wrap: anywhere;
+
+        }
+
+
+        /* Add a subtle visual separation between columns. */
+        .cv-sidebar {
+
+            padding-left: 28px;
+
+            border-left: 1px solid var(--border-color);
+
+        }
+
+
+        /* ==================================================
+           SECTION 02C: DOCUMENT SECTIONS
+           ================================================== */
+
+        /* Standard spacing between C.V. sections. */
+        .cv-section {
+
+            margin-bottom: 32px;
+
+        }
+
+
+        /* Reduce unnecessary spacing at the document bottom. */
+        .cv-section:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        /* Style major C.V. section headings. */
+        .cv-section h2 {
+
+            font-size: 1.55rem;
+
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+
+            border-bottom: 2px solid var(--champagne-gold);
+
+        }
+
+
+        /* Style individual qualification and project titles. */
+        .cv-section h3 {
+
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+
+        }
+
+
+        /* Individual educational or experience entry. */
+        .cv-entry {
+
+            margin-bottom: 22px;
+
+        }
+
+
+        /* Remove unnecessary space after the final entry. */
+        .cv-entry:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        /* Organization names. */
+        .cv-organization {
+
+            font-weight: 600;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        /* Dates use the shared technical monospace font. */
+        .cv-date {
+
+            color: var(--accent-text);
+
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* Style the academic honours distinction. */
+        .cv-honours {
+
+            display: inline-block;
+
+            padding: 4px 10px;
+
+            margin-bottom: 12px;
+
+            background: var(--racing-green);
+            color: var(--warm-ivory);
+
+            border: 1px solid var(--champagne-gold);
+            border-radius: var(--radius-small);
+
+            font-size: 0.85rem;
+            font-weight: 600;
+
+        }
+
+
+        /* Standard spacing for technical descriptions. */
+        .cv-document p {
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* Format lists of skills and accomplishments. */
+        .cv-document ul {
+
+            padding-left: 20px;
+
+            margin-top: 8px;
+            margin-bottom: 12px;
+
+        }
+
+
+        /* Space individual list items. */
+        .cv-document li {
+
+            margin-bottom: 5px;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02D: TECHNICAL SKILLS
+           ================================================== */
+
+        /* Separate different technical skill categories. */
+        .skill-group {
+
+            margin-bottom: 22px;
+
+        }
+
+
+        /* Display proficiency without arbitrary percentages. */
+        .skill-level {
+
+            display: inline-block;
+
+            margin-bottom: 8px;
+
+            color: var(--accent-text);
+
+            font-size: 0.8rem;
+            font-weight: 600;
+
+        }
+
+
+        /* Highlight machining experience and tolerances. */
+        .technical-highlight {
+
+            padding: 16px;
+
+            margin: 14px 0;
+
+            background: var(--surface-alt);
+
+            border-left: 3px solid var(--champagne-gold);
+            border-radius: var(--radius-small);
+
+        }
+
+
+        /* Display numerical machining measurements. */
+        .tolerance-value {
+
+            display: block;
+
+            color: var(--heading-color);
+
+            font-family: var(--font-mono);
+            font-size: 1.4rem;
+            font-weight: 700;
+
+        }
+
+
+        /* ==================================================
+           SECTION 02E: CERTIFICATION RECORDS
+           ================================================== */
+
+        /* Separate individual certification records. */
+        .cv-credential {
+
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+
+            border-bottom: 1px solid var(--border-color);
+
+        }
+
+
+        /* Remove the border after the last certification. */
+        .cv-credential:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        /* Display the credential name. */
+        .cv-credential strong {
+
+            display: block;
+
+            color: var(--heading-color);
+
+        }
+
+
+        /* ==================================================
+           SECTION 02F: SUPPORTING INFORMATION
+           ================================================== */
+
+        /* Supporting links appear as ordinary text links. */
+        .cv-supporting-link {
+
+            display: inline-block;
+
+            margin-top: 6px;
+
+            color: var(--link-color);
+
+            font-size: 0.85rem;
+            font-weight: 600;
+
+        }
+
+
+        /* Small explanatory text. */
+        .cv-note {
+
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+
+        }
+
+
+        /* Reference statement at the document bottom. */
+        .cv-reference-panel {
+
+            margin-top: 32px;
+            padding-top: 20px;
+
+            border-top: 1px solid var(--border-color);
+
+        }
+
+
+        /* ==================================================
+           SECTION 02G: RESPONSIVE DESIGN
+           ================================================== */
+
+        /* Stack the two columns on tablets and phones. */
+        @media (max-width: 768px) {
+
+            .cv-layout {
+
+                grid-template-columns: 1fr;
+
+                gap: 32px;
+
+            }
+
+            .cv-sidebar {
+
+                padding-left: 0;
+                border-left: none;
+
+            }
+
+            .cv-document {
+
+                margin-top: 20px;
+                margin-bottom: 20px;
+
+            }
+
+        }
+
+
+        /* Stack the contact details on smaller phones. */
+        @media (max-width: 480px) {
+
+            .cv-contact {
+
+                flex-direction: column;
+
+            }
+
+            .cv-actions {
+
+                flex-direction: column;
+
+            }
+
+            .cv-actions .button {
+
+                width: 100%;
+
+            }
+
+            .cv-section h2 {
+
+                font-size: 1.35rem;
+
+            }
+
+        }
+
+
+        /* ==================================================
+           SECTION 03: PRINT STYLING
+
+           These rules apply only when printing or saving
+           the document as a PDF through the browser.
+
+           The browser determines the selected paper size.
+           ================================================== */
+
+        @page {
+
+            /* Compatible with Letter and A4 paper settings. */
+            size: auto;
+
+            /* Standard print margins. */
+            margin: 14mm;
+
+        }
+
+
+        @media print {
+
+            /* Force light colours even when dark mode is active. */
+            html,
+            html[data-theme="dark"] {
+
+                color-scheme: light;
+
+                --background: #FFFFFF;
+                --surface: #FFFFFF;
+                --surface-alt: #FFFFFF;
+
+                --heading-color: #000000;
+                --text-primary: #000000;
+                --text-secondary: #333333;
+                --accent-text: #333333;
+                --link-color: #000000;
+                --border-color: #CCCCCC;
+
+            }
+
+
+            /* Remove the website's normal screen layout. */
+            body {
+
+                display: block;
+
+                min-height: auto;
+
+                margin: 0;
+
+                background: #FFFFFF;
+                color: #000000;
+
+                font-family: Arial, sans-serif;
+
+                font-size: 10.5pt;
+                line-height: 1.35;
+
+            }
+
+
+            /* Hide website navigation and screen-only content. */
+            .site-header,
+            .site-footer,
+            .skip-link,
+            .cv-actions,
+            .screen-only,
+            .noscript-message {
+
+                display: none !important;
+
+            }
+
+
+            /* Remove the screen document frame. */
+            .cv-document {
+
+                width: 100%;
+                max-width: none;
+
+                margin: 0;
+                padding: 0;
+
+                background: #FFFFFF;
+
+                border: none;
+                border-radius: 0;
+
+                box-shadow: none;
+
+            }
+
+
+            /* Use a simple single-column printable layout.
+
+               This also provides a more predictable text
+               reading order for exported PDF documents. */
+
+            .cv-layout {
+
+                display: block;
+
+            }
+
+
+            /* Remove the visual separation between columns. */
+            .cv-sidebar {
+
+                border: none;
+
+                padding: 0;
+                margin-top: 14pt;
+
+            }
+
+
+            /* Compact printed name and header. */
+            .cv-header {
+
+                margin-bottom: 14pt;
+                padding-bottom: 10pt;
+
+                border-bottom: 1.5pt solid #333333;
+
+            }
+
+            .cv-header h1 {
+
+                font-family: Arial, sans-serif;
+                font-size: 24pt;
+
+                margin-bottom: 5pt;
+
+            }
+
+
+            /* Simplify all printed headings. */
+            .cv-section h2 {
+
+                font-family: Arial, sans-serif;
+                font-size: 13pt;
+
+                margin-bottom: 8pt;
+                padding-bottom: 3pt;
+
+                border-bottom: 0.75pt solid #777777;
+
+                break-after: avoid;
+
+            }
+
+            .cv-section h3 {
+
+                font-family: Arial, sans-serif;
+                font-size: 11pt;
+
+                margin-bottom: 3pt;
+
+                break-after: avoid;
+
+            }
+
+
+            /* Reduce vertical spacing for printed documents. */
+            .cv-section {
+
+                margin-bottom: 12pt;
+
+            }
+
+            .cv-entry,
+            .skill-group {
+
+                margin-bottom: 9pt;
+
+                break-inside: avoid;
+
+            }
+
+            .cv-document p {
+
+                margin-bottom: 4pt;
+
+            }
+
+            .cv-document ul {
+
+                margin-top: 3pt;
+                margin-bottom: 5pt;
+
+            }
+
+            .cv-document li {
+
+                margin-bottom: 2pt;
+
+            }
+
+
+            /* Print dates using a conventional text font. */
+            .cv-date {
+
+                font-family: Arial, sans-serif;
+                font-size: 9pt;
+
+            }
+
+
+            /* Remove decorative honours background. */
+            .cv-honours {
+
+                background: transparent;
+
+                color: #000000;
+
+                border: none;
+
+                padding: 0;
+                margin-bottom: 5pt;
+
+            }
+
+
+            /* Simplify the machining tolerance highlight. */
+            .technical-highlight {
+
+                padding: 0;
+
+                background: transparent;
+
+                border: none;
+
+            }
+
+            .tolerance-value {
+
+                font-family: Arial, sans-serif;
+                font-size: 12pt;
+
+            }
+
+
+            /* Avoid decorative hyperlinks in printed copies. */
+            .cv-document a {
+
+                color: #000000;
+                text-decoration: none;
+
+            }
+
+
+            /* Keep each certification together. */
+            .cv-credential {
+
+                break-inside: avoid;
+
+                padding-bottom: 4pt;
+                margin-bottom: 4pt;
+
+            }
+
+
+            /* Simplify the final reference statement. */
+            .cv-reference-panel {
+
+                margin-top: 12pt;
+                padding-top: 6pt;
+
+            }
+
+        }
+
+    </style>
+
 </head>
+
+
+<!-- ==========================================================
+     SECTION 04: WEBSITE HEADER AND NAVIGATION
+     ========================================================== -->
+
 <body>
-  <!-- ===== NAVIGATION BAR ===== (Same as other pages) -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <div class="nav-logo">
-        <a href="index.html">Guilherme Pantaleo</a>
-      </div>
-      <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="projects.html" class="nav-link">Projects</a></li>
-        <!-- CV is now active -->
-        <li><a href="cv.html" class="nav-link active">CV</a></li>
-      </ul>
-      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
-        <i class="fas fa-moon"></i>
-      </button>
-    </div>
-  </nav>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="container">
-    <!-- 
-      ===== CV CONTAINER =====
-      Wrapper for all CV content
-      Like a struct containing all resume data
-    -->
-    <div class="cv-container">
-      
-      <!-- ===== CV HEADER ===== -->
-      <!-- Your name, title, and contact info -->
-      <section class="cv-header">
-        <!-- Your full name -->
-        <h1>Guilherme Pantaleo</h1>
-        
-        <!-- Your professional title -->
-        <p class="cv-title">Mechatronics Engineering Student</p>
-        
-        <!-- Contact information -->
-        <div class="cv-contact">
-          <!-- Email -->
-          <span><i class="fas fa-envelope"></i> guilherme@example.com</span>
-          
-          <!-- Phone -->
-          <span><i class="fas fa-phone"></i> +55 (XX) XXXX-XXXX</span>
-          
-          <!-- Location -->
-          <span><i class="fas fa-map-marker-alt"></i> São Paulo, Brazil</span>
-          
-          <!-- GitHub profile -->
-          <span><i class="fab fa-github"></i> github.com/Guilherme-Pantaleo</span>
+    <!-- Accessibility shortcut for keyboard users. -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- Original GP logo acts as a homepage button. -->
+            <a href="index.html"
+               class="brand"
+               aria-label="Grant Pantaleo homepage">
+
+                <img src="assets/images/gp-logo.png"
+                     alt="GP Machine Shop logo"
+                     class="brand-logo"
+                     width="60"
+                     height="60">
+
+                <span class="brand-name">
+                    Grant Pantaleo
+                </span>
+
+            </a>
+
+
+            <!-- Mobile navigation button.
+
+                 Shared JavaScript activates this button. -->
+
+            <button type="button"
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-controls="main-navigation"
+                    aria-expanded="false"
+                    hidden>
+
+                <span aria-hidden="true">&#9776;</span>
+
+            </button>
+
+
+            <!-- Shared navigation menu. -->
+            <nav id="main-navigation"
+                 class="main-navigation"
+                 aria-label="Main navigation">
+
+                <ul class="nav-list">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="projects.html">Projects</a></li>
+
+                    <li>
+                        <a href="calculators.html">
+                            Calculators
+                        </a>
+                    </li>
+
+                    <li><a href="charts.html">Charts</a></li>
+
+                    <li>
+                        <a href="certifications.html">
+                            Certifications
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="achievements.html">
+                            Achievements
+                        </a>
+                    </li>
+
+                    <!-- Mark the C.V. as the current page. -->
+                    <li>
+                        <a href="cv.html"
+                           aria-current="page">
+                            C.V.
+                        </a>
+                    </li>
+
+                    <li><a href="socials.html">Socials</a></li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- Persistent light and dark mode button. -->
+            <button type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch colour theme"
+                    aria-pressed="false"
+                    hidden>
+
+                <span id="theme-icon" aria-hidden="true">
+                    &#9790;
+                </span>
+
+                <span id="theme-label">Dark mode</span>
+
+            </button>
+
         </div>
-      </section>
 
-      <!-- ===== ABOUT ME SECTION ===== -->
-      <!-- Brief professional summary -->
-      <section class="cv-section">
-        <h2 class="cv-section-title">About Me</h2>
-        <p>
-          Passionate mechatronics engineering student with a strong foundation in robotics, automation, 
-          and embedded systems. Experienced in designing and implementing innovative solutions that combine 
-          mechanical engineering, electronics, and software development. Committed to continuous learning and 
-          staying updated with the latest technologies in the field.
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 05: C.V. INTRODUCTION
+         ====================================================== -->
+
+    <main id="main-content">
+
+        <div class="container">
+
+            <!-- Main document panel. -->
+            <article class="cv-document"
+                     aria-labelledby="cv-heading">
+
+                <div class="cv-header">
+
+                    <p class="eyebrow screen-only">
+                        Curriculum Vitae
+                    </p>
+
+                    <!-- Public professional name. -->
+                    <h1 id="cv-heading">
+                        Grant Pantaleo
+                    </h1>
+
+                    <p class="cv-professional-title">
+                        Student at Humber Polytechnic
+                    </p>
+
+                    <!-- Approved public contact information. -->
+                    <div class="cv-contact">
+
+                        <span>
+                            Mississauga, Ontario, Canada
+                        </span>
+
+                        <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            linkedin.com/in/guilherme-grant-pantaleo/
+
+                        </a>
+
+                        <!-- Add an approved professional email
+                             address here when available. -->
+
+                    </div>
+
+
+                    <!-- ======================================
+                         DOCUMENT ACTIONS
+
+                         These buttons do not appear in the
+                         printed or exported PDF version.
+                         ====================================== -->
+
+                    <div class="cv-actions screen-only">
+
+                        <!-- JavaScript enables the print button. -->
+                        <button type="button"
+                                id="print-cv"
+                                class="button button-primary"
+                                hidden>
+
+                            Print / Save as PDF
+
+                        </button>
+
+                        <!-- Optional downloadable public C.V.
+
+                             Uncomment this link only after
+                             uploading a privacy-reviewed PDF.
+
+                        <a href="assets/documents/grant-pantaleo-cv.pdf"
+                           class="button button-secondary"
+                           download>
+
+                            Download C.V.
+
+                        </a>
+
+                        -->
+
+                        <a href="projects.html"
+                           class="button button-secondary">
+
+                            View My Projects
+
+                        </a>
+
+                        <a href="socials.html"
+                           class="button button-secondary">
+
+                            Contact Me
+
+                        </a>
+
+                    </div>
+
+                    <p class="cv-note screen-only">
+
+                        Public portfolio version.
+                        Supporting documentation and references
+                        are available upon request.
+
+                    </p>
+
+                </div>
+
+
+                <!-- ==========================================
+                     SECTION 06: PROFESSIONAL SUMMARY
+                     ========================================== -->
+
+                <section class="cv-section"
+                         aria-labelledby="summary-heading">
+
+                    <h2 id="summary-heading">
+                        Professional Summary
+                    </h2>
+
+                    <p>
+
+                        Technically minded student at Humber
+                        Polytechnic with practical experience
+                        in machining, manufacturing, electronics
+                        and mechanical systems.
+
+                    </p>
+
+                    <p>
+
+                        My leadership skills have been developed
+                        through active participation in two
+                        competitive robotics teams, fostering
+                        collaboration, innovation and technical
+                        problem-solving.
+
+                        My experience as a Royal Canadian Air
+                        Cadet has further developed my discipline
+                        and commitment to excellence.
+
+                    </p>
+
+                    <p>
+
+                        I am eager to apply my technical knowledge,
+                        initiative and leadership abilities to
+                        projects, repairs and installations while
+                        continuing to develop my industrial
+                        trades experience.
+
+                    </p>
+
+                </section>
+
+
+                <!-- Begin the two-column screen layout. -->
+                <div class="cv-layout">
+
+
+                    <!-- ======================================
+                         PRIMARY COLUMN
+
+                         Education, leadership, volunteering
+                         and personal technical projects.
+                         ====================================== -->
+
+                    <div class="cv-primary">
+
+
+                        <!-- ==================================
+                             SECTION 07: EDUCATION
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="education-heading">
+
+                            <h2 id="education-heading">
+                                Education
+                            </h2>
+
+
+                            <!-- Post-secondary education. -->
+                            <article class="cv-entry">
+
+                                <h3>Millwright Techniques</h3>
+
+                                <p class="cv-organization">
+                                    Humber Polytechnic
+                                </p>
+
+                                <p>
+                                    Certificate of Technical Studies
+                                </p>
+
+                                <p class="cv-date">
+                                    September 2025 – April 2026
+                                </p>
+
+                                <!-- Confirmed academic distinction. -->
+                                <span class="cv-honours">
+                                    With Honours
+                                </span>
+
+                                <ul>
+
+                                    <li>
+                                        Basic machining and
+                                        metalworking within
+                                        ±0.002 inches.
+                                    </li>
+
+                                    <li>Basic welding.</li>
+
+                                    <li>
+                                        Electrical sensors
+                                        and motors.
+                                    </li>
+
+                                    <li>Tube bending.</li>
+
+                                </ul>
+
+                                <a href="achievements.html#millwright-achievement"
+                                   class="cv-supporting-link screen-only">
+
+                                    View Academic Achievement &rarr;
+
+                                </a>
+
+                            </article>
+
+
+                            <!-- Secondary school education. -->
+                            <article class="cv-entry">
+
+                                <h3>
+                                    Ontario Secondary School Diploma
+                                </h3>
+
+                                <p class="cv-organization">
+                                    Port Credit Secondary School
+                                    (PCSS)
+                                </p>
+
+                                <p class="cv-date">
+                                    September 2020 – June 2024
+                                </p>
+
+                                <ul>
+
+                                    <li>
+                                        Science and Technology
+                                        Program (Sci-Tech),
+                                        2020–2024.
+                                    </li>
+
+                                    <li>
+                                        Co-Captain of VEX Robotics
+                                        Competition teams 4659B
+                                        and 4659A, 2023–2024.
+                                    </li>
+
+                                    <li>
+                                        39th place at the 2023
+                                        Ontario VRC Provincials.
+                                    </li>
+
+                                    <li>
+                                        CETA Line-Following
+                                        Robot project, 2024.
+                                    </li>
+
+                                    <li>
+                                        Three years of basic
+                                        vertical mill and lathe
+                                        machining experience,
+                                        2021–2024, working within
+                                        ±0.005 inches.
+                                    </li>
+
+                                </ul>
+
+                            </article>
+
+                            <!-- Add future completed academic
+                                 qualifications here. -->
+
+                        </section>
+
+
+                        <!-- ==================================
+                             SECTION 10: LEADERSHIP
+                             AND ACHIEVEMENTS
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="leadership-heading">
+
+                            <h2 id="leadership-heading">
+                                Leadership &amp; Achievements
+                            </h2>
+
+
+                            <!-- Competitive robotics. -->
+                            <article class="cv-entry">
+
+                                <h3>VEX Robotics Team Co-Captain</h3>
+
+                                <p class="cv-organization">
+                                    Port Credit Secondary School
+                                </p>
+
+                                <p class="cv-date">
+                                    2023–2024
+                                </p>
+
+                                <ul>
+
+                                    <li>
+                                        Teams 4659A and 4659B.
+                                    </li>
+
+                                    <li>
+                                        Team collaboration,
+                                        leadership and technical
+                                        problem-solving.
+                                    </li>
+
+                                    <li>
+                                        39th place at the 2023
+                                        Ontario VRC Provincials.
+                                    </li>
+
+                                </ul>
+
+                                <a href="projects.html#vex-robotics"
+                                   class="cv-supporting-link screen-only">
+
+                                    View Robotics Project &rarr;
+
+                                </a>
+
+                            </article>
+
+
+                            <!-- Royal Canadian Air Cadets. -->
+                            <article class="cv-entry">
+
+                                <h3>Royal Canadian Air Cadets</h3>
+
+                                <p class="cv-organization">
+                                    142 Mimico Squadron
+                                </p>
+
+                                <p>
+                                    Leadership, discipline,
+                                    teamwork and community
+                                    involvement.
+                                </p>
+
+                                <!-- Confirmed award names and years. -->
+                                <ul>
+
+                                    <li>
+                                        2024 — Best Senior NCO
+                                    </li>
+
+                                    <li>
+                                        2023 — Top Uniform
+                                    </li>
+
+                                    <li>
+                                        2023 — Esprit de Corps
+                                    </li>
+
+                                </ul>
+
+                                <a href="achievements.html#air-cadets"
+                                   class="cv-supporting-link screen-only">
+
+                                    View Awards &rarr;
+
+                                </a>
+
+                            </article>
+
+                        </section>
+
+
+                        <!-- ==================================
+                             SECTION 11: VOLUNTEER EXPERIENCE
+
+                             Hours are listed as recorded in
+                             the original curriculum vitae.
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="volunteer-heading">
+
+                            <h2 id="volunteer-heading">
+                                Community Service &amp; Volunteer Work
+                            </h2>
+
+
+                            <!-- Air Cadet community service. -->
+                            <article class="cv-entry">
+
+                                <h3>142 Mimico Squadron</h3>
+
+                                <p class="cv-organization">
+                                    Etobicoke, Ontario
+                                </p>
+
+                                <ul>
+
+                                    <li>
+
+                                        <strong>
+                                            Ontario Ceremony
+                                            of Remembrance
+                                        </strong>
+
+                                        — November 2023 and 2024;
+                                        5 recorded hours.
+
+                                    </li>
+
+                                    <li>
+
+                                        <strong>
+                                            Lakeshore Santa
+                                            Claus Parade
+                                        </strong>
+
+                                        — December 2023 and 2024;
+                                        4 recorded hours.
+
+                                    </li>
+
+                                </ul>
+
+                            </article>
+
+
+                            <!-- Youth camp volunteer work. -->
+                            <article class="cv-entry">
+
+                                <h3>Youth Camp Supervisor</h3>
+
+                                <p class="cv-organization">
+                                    Huff Gym — Mississauga, Ontario
+                                </p>
+
+                                <p class="cv-date">
+                                    July 2022
+                                </p>
+
+                                <ul>
+
+                                    <li>
+                                        32 hours of volunteer
+                                        service as a youth
+                                        camp supervisor.
+                                    </li>
+
+                                </ul>
+
+                            </article>
+
+                            <a href="achievements.html#community-service"
+                               class="cv-supporting-link screen-only">
+
+                                View Community Service Records &rarr;
+
+                            </a>
+
+                        </section>
+
+
+                        <!-- ==================================
+                             SECTION 12: PERSONAL PROJECTS
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="projects-heading">
+
+                            <h2 id="projects-heading">
+                                Personal Technical Projects
+                            </h2>
+
+
+                            <!-- Project 01: RC airplane. -->
+                            <article class="cv-entry">
+
+                                <h3>
+                                    Scratch-Built RC Airplane
+                                </h3>
+
+                                <p class="cv-organization">
+                                    Flite Test DIY Simple Cub
+                                </p>
+
+                                <p>
+
+                                    Constructed a remote-controlled
+                                    airplane based on the DIY
+                                    Simple Cub design.
+
+                                </p>
+
+                                <a href="projects.html#rc-airplane"
+                                   class="cv-supporting-link screen-only">
+
+                                    View Project &rarr;
+
+                                </a>
+
+                            </article>
+
+
+                            <!-- Project 02: Electric bicycle. -->
+                            <article class="cv-entry">
+
+                                <h3>
+                                    Self-Built Electric Bicycle
+                                </h3>
+
+                                <p class="cv-organization">
+                                    Bafang Mid-Drive Conversion Kit
+                                </p>
+
+                                <p>
+
+                                    Completed a personal electric
+                                    bicycle conversion using a
+                                    Bafang mid-drive motor kit.
+
+                                    Added electrical tape around
+                                    electrical connections as
+                                    additional protection.
+
+                                </p>
+
+                                <a href="projects.html#electric-bicycle"
+                                   class="cv-supporting-link screen-only">
+
+                                    View Project &rarr;
+
+                                </a>
+
+                            </article>
+
+
+                            <!-- Project 03: FM radio. -->
+                            <article class="cv-entry">
+
+                                <h3>
+                                    Auto-Scanning FM Radio
+                                </h3>
+
+                                <p class="cv-organization">
+                                    ELENCO&reg; FM-88K Kit
+                                </p>
+
+                                <p>
+
+                                    Self-soldered and assembled
+                                    an auto-scanning FM radio
+                                    using an electronics kit.
+
+                                </p>
+
+                                <a href="projects.html#fm-radio"
+                                   class="cv-supporting-link screen-only">
+
+                                    View Project &rarr;
+
+                                </a>
+
+                            </article>
+
+
+                            <!-- Add additional personal
+                                 technical projects here. -->
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- ======================================
+                         SECONDARY COLUMN
+
+                         Technical skills, certifications,
+                         professional skills and interests.
+                         ====================================== -->
+
+                    <aside class="cv-sidebar"
+                           aria-label="Skills and qualifications">
+
+
+                        <!-- ==================================
+                             SECTION 08: TECHNICAL SKILLS
+
+                             Skill levels reflect the original
+                             C.V. rather than invented numerical
+                             proficiency ratings.
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="technical-heading">
+
+                            <h2 id="technical-heading">
+                                Technical Skills
+                            </h2>
+
+
+                            <!-- Manufacturing and machining. -->
+                            <div class="skill-group">
+
+                                <h3>Machining &amp; Manufacturing</h3>
+
+                                <span class="skill-level">
+                                    Foundational practical experience
+                                </span>
+
+                                <ul>
+
+                                    <li>Knee mill operation</li>
+
+                                    <li>CNC mill operation</li>
+
+                                    <li>Engine lathe operation</li>
+
+                                    <li>Metal band saw operation</li>
+
+                                    <li>Basic metalworking</li>
+
+                                    <li>Basic welding</li>
+
+                                    <li>Tube bending</li>
+
+                                </ul>
+
+
+                                <!-- Highlight the recorded
+                                     machining tolerance.
+
+                                     This describes experience,
+                                     not a guarantee of accuracy
+                                     for every machining operation. -->
+
+                                <div class="technical-highlight">
+
+                                    <span class="tolerance-value">
+                                        ±0.002 in
+                                    </span>
+
+                                    <p>
+                                        Comfortable working within
+                                        this machining tolerance.
+                                    </p>
+
+                                    <p class="cv-note">
+                                        Equivalent to ±0.0508 mm.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Computer-aided manufacturing. -->
+                            <div class="skill-group">
+
+                                <h3>CAD &amp; CAM</h3>
+
+                                <span class="skill-level">
+                                    Moderate experience
+                                </span>
+
+                                <ul>
+
+                                    <li>Onshape — CAD</li>
+
+                                    <li>Mastercam — CAM</li>
+
+                                </ul>
+
+                            </div>
+
+
+                            <!-- Electrical knowledge. -->
+                            <div class="skill-group">
+
+                                <h3>Electrical Systems</h3>
+
+                                <span class="skill-level">
+                                    Basic knowledge
+                                </span>
+
+                                <ul>
+
+                                    <li>
+                                        Electrical sensors and motors
+                                    </li>
+
+                                    <li>
+                                        Replacement of outlets,
+                                        light switches, lights
+                                        and doorbells
+                                    </li>
+
+                                    <li>
+                                        Basic electrical maintenance
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+
+                            <!-- Electronics and soldering. -->
+                            <div class="skill-group">
+
+                                <h3>Electronics &amp; Soldering</h3>
+
+                                <span class="skill-level">
+                                    Basic practical experience
+                                </span>
+
+                                <ul>
+
+                                    <li>
+                                        Hobby-grade electronics repair
+                                    </li>
+
+                                    <li>
+                                        Electronic soldering
+                                    </li>
+
+                                    <li>
+                                        Electronics kit assembly
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+
+                            <!-- Household networking. -->
+                            <div class="skill-group">
+
+                                <h3>Networking</h3>
+
+                                <span class="skill-level">
+                                    Basic practical knowledge
+                                </span>
+
+                                <ul>
+
+                                    <li>
+                                        Household network maintenance
+                                        and implementation
+                                    </li>
+
+                                    <li>
+                                        Security camera systems
+                                    </li>
+
+                                    <li>
+                                        Interest in wired
+                                        infrastructure and IoT
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+
+                            <!-- Battery knowledge. -->
+                            <div class="skill-group">
+
+                                <h3>Battery Systems</h3>
+
+                                <span class="skill-level">
+                                    Familiarity
+                                </span>
+
+                                <ul>
+
+                                    <li>
+                                        Power tool batteries
+                                    </li>
+
+                                    <li>
+                                        Automotive batteries
+                                    </li>
+
+                                    <li>
+                                        Hobby-grade batteries
+                                    </li>
+
+                                    <li>
+                                        Standby power supplies
+                                    </li>
+
+                                    <li>
+                                        Battery charging,
+                                        maintenance and jump-starts
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- ==================================
+                             SECTION 09: CERTIFICATIONS
+
+                             Dates represent when credentials
+                             were obtained, not verified
+                             expiration or renewal dates.
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="certifications-heading">
+
+                            <h2 id="certifications-heading">
+                                Certifications &amp; Qualifications
+                            </h2>
+
+
+                            <div class="cv-credential">
+
+                                <strong>Working at Heights</strong>
+
+                                <span>IHSA</span>
+
+                                <p class="cv-date">
+                                    November 2025
+                                </p>
+
+                            </div>
+
+
+                            <div class="cv-credential">
+
+                                <strong>
+                                    CPR &amp; AED First Aid — Level C
+                                </strong>
+
+                                <p class="cv-date">
+                                    April 2025
+                                </p>
+
+                            </div>
+
+
+                            <div class="cv-credential">
+
+                                <strong>
+                                    Ontario Class G Driver's Licence
+                                </strong>
+
+                                <p class="cv-date">
+                                    April 2025
+                                </p>
+
+                            </div>
+
+
+                            <div class="cv-credential">
+
+                                <strong>Bronze Medallion</strong>
+
+                                <p class="cv-date">
+                                    August 2023
+                                </p>
+
+                            </div>
+
+                            <p class="cv-note">
+
+                                Dates indicate when qualifications
+                                were obtained. Current validity
+                                should be verified where applicable.
+
+                            </p>
+
+                            <a href="certifications.html"
+                               class="cv-supporting-link screen-only">
+
+                                View Full Certification Records &rarr;
+
+                            </a>
+
+                        </section>
+
+
+                        <!-- ==================================
+                             SECTION 13: PROFESSIONAL SKILLS
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="professional-heading">
+
+                            <h2 id="professional-heading">
+                                Professional Skills
+                            </h2>
+
+                            <ul>
+
+                                <li>Effective communication</li>
+
+                                <li>Problem-solving</li>
+
+                                <li>Quick learning</li>
+
+                                <li>Leadership</li>
+
+                                <li>Initiative</li>
+
+                                <li>Flexibility</li>
+
+                                <li>Team collaboration</li>
+
+                            </ul>
+
+                        </section>
+
+
+                        <!-- ==================================
+                             SECTION 14: HOBBIES AND INTERESTS
+                             ================================== -->
+
+                        <section class="cv-section"
+                                 aria-labelledby="interests-heading">
+
+                            <h2 id="interests-heading">
+                                Hobbies &amp; Interests
+                            </h2>
+
+                            <ul>
+
+                                <li>
+                                    Machining and manufacturing
+                                </li>
+
+                                <li>CNC machining</li>
+
+                                <li>3D printing</li>
+
+                                <li>Industrial controls</li>
+
+                                <li>
+                                    Wired infrastructure
+                                    and IoT networking
+                                </li>
+
+                                <li>
+                                    Repairing broken electronics
+                                </li>
+
+                                <li>
+                                    Remote-controlled cars
+                                    and airplanes
+                                </li>
+
+                                <li>Outdoor recreation</li>
+
+                            </ul>
+
+                        </section>
+
+                    </aside>
+
+                    <!-- End the secondary column. -->
+
+                </div>
+
+                <!-- End the two-column document layout. -->
+
+
+                <!-- ==========================================
+                     SECTION 15: PROFESSIONAL REFERENCES
+                     ========================================== -->
+
+                <section class="cv-section cv-reference-panel"
+                         aria-labelledby="references-heading">
+
+                    <h2 id="references-heading">
+                        References
+                    </h2>
+
+                    <p>
+                        Professional references available
+                        upon request.
+                    </p>
+
+                    <!-- Supporting website links are hidden
+                         when printing the document. -->
+
+                    <div class="cv-actions screen-only">
+
+                        <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                           class="button button-primary"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Connect on LinkedIn &#8599;
+
+                        </a>
+
+                        <a href="achievements.html"
+                           class="button button-secondary">
+
+                            View My Achievements
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </article>
+
+            <!-- End of the main C.V. document. -->
+
+        </div>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 16: WEBSITE FOOTER
+
+         The footer matches the other website pages and
+         is automatically hidden when printing the C.V.
+         ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <!-- Website branding. -->
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   aria-label="Return to homepage">
+
+                    <img src="assets/images/gp-logo.png"
+                         alt="GP Machine Shop logo"
+                         class="footer-logo"
+                         width="48"
+                         height="48"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-name">
+                    Grant Pantaleo
+                </p>
+
+                <p>
+                    Mississauga, Ontario, Canada
+                </p>
+
+            </div>
+
+
+            <!-- Secondary website navigation. -->
+            <nav class="footer-navigation"
+                 aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+
+                <a href="projects.html">Projects</a>
+
+                <a href="cv.html">C.V.</a>
+
+                <a href="socials.html">Socials</a>
+
+            </nav>
+
+
+            <!-- Professional social media links. -->
+            <div class="footer-socials">
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    LinkedIn &#8599;
+
+                </a>
+
+            </div>
+
+
+            <!-- Shared JavaScript updates the copyright year. -->
+            <p class="copyright">
+
+                &copy; <span id="current-year">2026</span>
+                Grant Pantaleo.
+
+            </p>
+
+
+            <!-- Scroll back to the top of the webpage. -->
+            <a href="#main-content"
+               class="back-to-top">
+
+                Back to top &uarr;
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 17: C.V. PRINTING FUNCTIONALITY
+
+         This JavaScript is specific to the C.V. page.
+
+         The function is isolated from the shared script.js
+         file to prevent naming conflicts.
+         ====================================================== -->
+
+    <script>
+
+        (function () {
+
+            "use strict";
+
+            // Locate the C.V. print button.
+            const printButton =
+                document.getElementById("print-cv");
+
+            // Stop safely if the button does not exist.
+            if (!printButton) {
+
+                return;
+
+            }
+
+            // Activate the browser's printing interface
+            // when the visitor presses the button.
+            printButton.addEventListener(
+                "click",
+                function () {
+
+                    // The browser allows the visitor to
+                    // select a physical printer or PDF.
+                    window.print();
+
+                }
+            );
+
+            // Make the button visible now that it works.
+            printButton.hidden = false;
+
+        })();
+
+    </script>
+
+
+    <!-- Printing remains possible without JavaScript
+         using the browser's standard printing controls. -->
+
+    <noscript>
+
+        <p class="noscript-message">
+
+            JavaScript is disabled. The C.V. remains
+            available. Use your browser's print command
+            to print or save a PDF copy.
+
         </p>
-      </section>
 
-      <!-- ===== EDUCATION SECTION ===== -->
-      <!-- Your degree and certifications -->
-      <section class="cv-section">
-        <h2 class="cv-section-title">Education</h2>
-        
-        <!-- Degree 1 -->
-        <div class="cv-item">
-          <!-- Header with job title and date -->
-          <div class="cv-item-header">
-            <!-- Degree name -->
-            <h3>Bachelor of Science in Mechatronics Engineering</h3>
-            <!-- Date range -->
-            <span class="cv-date">2022 - 2026</span>
-          </div>
-          
-          <!-- University name -->
-          <p class="cv-institution">University Name, São Paulo, Brazil</p>
-          
-          <!-- Additional details -->
-          <p class="cv-description">
-            Cumulative GPA: 8.5/10 | Relevant Coursework: Robotics, Embedded Systems, 
-            Control Systems, CAD, Electronics, Automation
-          </p>
-        </div>
+    </noscript>
 
-        <!-- Certifications -->
-        <div class="cv-item">
-          <div class="cv-item-header">
-            <h3>Technical Certifications</h3>
-            <span class="cv-date">2023 - 2025</span>
-          </div>
-          
-          <!-- List of certifications -->
-          <ul class="cv-list">
-            <!-- Certification 1 -->
-            <li>Arduino Certified Associate - Arduino</li>
-            <!-- Certification 2 -->
-            <li>ROS Industrial Basic Training - Open Robotics</li>
-            <!-- Certification 3 -->
-            <li>Python for Data Science - Coursera</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ===== PROFESSIONAL EXPERIENCE SECTION ===== -->
-      <!-- Your work history -->
-      <section class="cv-section">
-        <h2 class="cv-section-title">Professional Experience</h2>
-        
-        <!-- Job 1 -->
-        <div class="cv-item">
-          <div class="cv-item-header">
-            <!-- Job title -->
-            <h3>Robotics Intern</h3>
-            <!-- Employment dates -->
-            <span class="cv-date">Mar 2024 - Present</span>
-          </div>
-          
-          <!-- Company name -->
-          <p class="cv-institution">Tech Innovation Company, São Paulo, Brazil</p>
-          
-          <!-- Job responsibilities/achievements -->
-          <ul class="cv-list">
-            <li>Developed and programmed autonomous robotic systems using ROS and Python</li>
-            <li>Designed mechanical components using CAD software (Fusion 360)</li>
-            <li>Collaborated with cross-functional teams in robotics projects</li>
-          </ul>
-        </div>
-
-        <!-- Job 2 -->
-        <div class="cv-item">
-          <div class="cv-item-header">
-            <h3>Freelance Electronics Technician</h3>
-            <span class="cv-date">Jun 2023 - Feb 2024</span>
-          </div>
-          <p class="cv-institution">Self-employed</p>
-          <ul class="cv-list">
-            <li>Repaired and maintained various electronic and embedded systems</li>
-            <li>Designed and built custom Arduino-based projects for clients</li>
-            <li>Provided technical support and troubleshooting services</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ===== SKILLS SECTION ===== -->
-      <!-- Your technical and soft skills organized by category -->
-      <section class="cv-section">
-        <h2 class="cv-section-title">Technical Skills</h2>
-        
-        <!-- Skills grid displays categories side-by-side -->
-        <div class="skills-grid">
-          
-          <!-- Skill Category 1: Programming Languages -->
-          <div class="skill-category">
-            <h4>Programming Languages</h4>
-            <div class="skill-tags">
-              <span>Python</span>
-              <span>C++</span>
-              <span>Arduino</span>
-              <span>JavaScript</span>
-            </div>
-          </div>
-          
-          <!-- Skill Category 2: Robotics -->
-          <div class="skill-category">
-            <h4>Robotics & Automation</h4>
-            <div class="skill-tags">
-              <span>ROS</span>
-              <span>SLAM</span>
-              <span>Computer Vision</span>
-              <span>PLC Programming</span>
-            </div>
-          </div>
-          
-          <!-- Skill Category 3: Design -->
-          <div class="skill-category">
-            <h4>CAD & Design</h4>
-            <div class="skill-tags">
-              <span>Fusion 360</span>
-              <span>SolidWorks</span>
-              <span>AutoCAD</span>
-              <span>Prototyping</span>
-            </div>
-          </div>
-          
-          <!-- Skill Category 4: Hardware -->
-          <div class="skill-category">
-            <h4>Electronics & Hardware</h4>
-            <div class="skill-tags">
-              <span>Arduino</span>
-              <span>Raspberry Pi</span>
-              <span>ESP32</span>
-              <span>PCB Design</span>
-            </div>
-          </div>
-          
-          <!-- Skill Category 5: Tools -->
-          <div class="skill-category">
-            <h4>Tools & Platforms</h4>
-            <div class="skill-tags">
-              <span>Git</span>
-              <!-- Git = version control (like saving different versions of code) -->
-              <span>Linux</span>
-              <span>Docker</span>
-              <!-- Docker = containerization (like creating isolated software environments) -->
-              <span>MQTT</span>
-            </div>
-          </div>
-          
-          <!-- Skill Category 6: Soft Skills -->
-          <div class="skill-category">
-            <h4>Soft Skills</h4>
-            <div class="skill-tags">
-              <span>Problem Solving</span>
-              <span>Team Work</span>
-              <span>Communication</span>
-              <span>Project Management</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== ACHIEVEMENTS SECTION ===== -->
-      <!-- Awards, recognitions, and accomplishments -->
-      <section class="cv-section">
-        <h2 class="cv-section-title">Achievements & Awards</h2>
-        
-        <!-- List of achievements -->
-        <ul class="cv-list">
-          <!-- Achievement 1 -->
-          <li><strong>1st Place - Robotics Competition</strong> (2024) - National Robotics Championship</li>
-          <!-- Achievement 2 -->
-          <li><strong>Excellence Award</strong> (2023) - University Engineering Department</li>
-          <!-- Achievement 3 -->
-          <li><strong>Project Recognition</strong> (2023) - Best IoT Project - University Expo</li>
-          <!-- Achievement 4 -->
-          <li><strong>Dean's List</strong> (2023, 2024) - Academic Excellence</li>
-        </ul>
-      </section>
-
-      <!-- ===== DOWNLOAD BUTTON ===== -->
-      <!-- Button to download/print CV as PDF -->
-      <section class="cv-download">
-        <!-- 
-          onclick="window.print()" 
-          = When clicked, opens the print dialog
-          = User can save as PDF using browser's print-to-PDF feature
-        -->
-        <button class="btn btn-primary" onclick="window.print()">
-          <i class="fas fa-download"></i> Download as PDF
-        </button>
-      </section>
-    </div>
-  </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <p>&copy; 2026 Guilherme Pantaleo. All rights reserved.</p>
-  </footer>
-
-  <!-- Load JavaScript for interactivity -->
-  <script src="script.js"></script>
 </body>
+
 </html>
+
+<!-- ==========================================================
+     END OF FILE: cv.html
+     ========================================================== -->
