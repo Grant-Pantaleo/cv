@@ -113,7 +113,7 @@ without requiring a dedicated backend server.
 
 **Website address:**
 
-https://grant-pantaleo.github.io/
+https://grant-pantaleo.github.io/cv
 
 **Hosting platform:** GitHub Pages
 
