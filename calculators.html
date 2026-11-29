@@ -1,0 +1,3678 @@
+
+<!DOCTYPE html>
+
+<!-- ==========================================================
+     GRANT PANTALEO | PERSONAL AND PROFESSIONAL PORTFOLIO
+     ==========================================================
+
+     FILE:        calculators.html
+     VERSION:     1.0
+     LANGUAGE:    HTML5, CSS3 and JavaScript
+     PURPOSE:     Interactive technical calculators
+     HOSTING:     GitHub Pages
+
+     DEPENDENCIES:
+
+     style.css = Shared website appearance.
+     script.js = Shared navigation and theme functionality.
+
+     All calculations run locally in the visitor's browser.
+     No server, account, API key or paid service is required.
+
+     ========================================================== -->
+
+<html lang="en-CA">
+
+<head>
+
+    <!-- Standard character encoding. -->
+    <meta charset="UTF-8">
+
+    <!-- Enable responsive mobile layouts. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title. -->
+    <title>Grant Pantaleo | Calculators</title>
+
+    <!-- Search engine information. -->
+    <meta name="author" content="Grant Pantaleo">
+
+    <meta name="description"
+          content="Interactive machining, mechanical,
+          electrical and engineering calculators.">
+
+    <meta name="theme-color" content="#004225">
+
+    <!-- Original GP Machine Shop favicon. -->
+    <link rel="icon"
+          type="image/png"
+          href="assets/images/gp-logo.png">
+
+    <!-- Shared website styling. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Shared navigation and theme functionality. -->
+    <script src="script.js" defer></script>
+
+
+    <!-- ======================================================
+         SECTION 01: CALCULATOR-SPECIFIC STYLING
+
+         These styles supplement style.css without changing
+         the appearance of other website pages.
+         ====================================================== -->
+
+    <style>
+
+        /* Display two calculator columns on large screens. */
+        .calculators-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+        }
+
+        /* Allow advanced calculators to span both columns. */
+        .wide-calculator {
+            grid-column: 1 / -1;
+        }
+
+        /* Arrange related input fields side by side. */
+        .calculator-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        /* Style explanatory text beneath calculator inputs. */
+        .calculator-note {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Display mathematical formulas in a separate panel. */
+        .formula-box {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: var(--surface-alt);
+            border-radius: var(--radius-small);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            overflow-wrap: anywhere;
+        }
+
+        /* Preserve line breaks in calculated results. */
+        .result-value {
+            display: block;
+            white-space: pre-wrap;
+            font-size: 1.2rem;
+        }
+
+        /* Style calculator validation errors. */
+        .calculator-result[data-error="true"] {
+            border-left-color: #C46B55;
+        }
+
+        /* Arrange category navigation links. */
+        .calculator-directory {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        /* Style the expandable formula reference sections. */
+        details {
+            margin-top: 20px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--link-color);
+        }
+
+        /* Style individual machine operation panels. */
+        .machine-operation {
+            padding: 20px;
+            margin-bottom: 16px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            min-width: 0;
+        }
+
+        /* Style grouped action buttons. */
+        .calculator-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        /* Draw the resistor using ordinary HTML and CSS. */
+        .resistor-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        /* Metallic resistor leads. */
+        .resistor-lead {
+            width: 45px;
+            height: 7px;
+            background: #A0A0A0;
+        }
+
+        /* Beige resistor body. */
+        .resistor-body {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-evenly;
+            width: 230px;
+            height: 75px;
+            padding: 0 12px;
+            background: #DFC69A;
+            border: 2px solid #A78E63;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        /* Individual resistor colour bands. */
+        .resistor-band {
+            width: 13px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        /* Separate the tolerance band from the others. */
+        .resistor-band:last-child {
+            margin-left: 12px;
+        }
+
+        /* Display the gauge block inventory in monospace. */
+        #gb-inventory {
+            min-height: 150px;
+            font-family: var(--font-mono);
+        }
+
+        /* Switch to one column on smaller screens. */
+        @media (max-width: 768px) {
+
+            .calculators-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wide-calculator {
+                grid-column: auto;
+            }
+
+        }
+
+        /* Stack individual fields on narrow phones. */
+        @media (max-width: 480px) {
+
+            .calculator-fields {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<!-- ==========================================================
+     SECTION 02: WEBSITE HEADER
+     ========================================================== -->
+
+<body>
+
+    <!-- Accessibility shortcut. -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- Clickable GP logo and website name. -->
+            <a href="index.html"
+               class="brand"
+               aria-label="Grant Pantaleo homepage">
+
+                <img src="assets/images/gp-logo.png"
+                     alt="GP Machine Shop logo"
+                     class="brand-logo"
+                     width="60"
+                     height="60">
+
+                <span class="brand-name">
+                    Grant Pantaleo
+                </span>
+
+            </a>
+
+            <!-- Mobile navigation button. -->
+            <button type="button"
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-controls="main-navigation"
+                    aria-expanded="false"
+                    hidden>
+
+                <span aria-hidden="true">&#9776;</span>
+
+            </button>
+
+            <!-- Shared website navigation. -->
+            <nav id="main-navigation"
+                 class="main-navigation"
+                 aria-label="Main navigation">
+
+                <ul class="nav-list">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="projects.html">Projects</a></li>
+
+                    <li>
+                        <a href="calculators.html"
+                           aria-current="page">
+                            Calculators
+                        </a>
+                    </li>
+
+                    <li><a href="charts.html">Charts</a></li>
+
+                    <li>
+                        <a href="certifications.html">
+                            Certifications
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="achievements.html">
+                            Achievements
+                        </a>
+                    </li>
+
+                    <li><a href="cv.html">C.V.</a></li>
+
+                    <li><a href="socials.html">Socials</a></li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Persistent light and dark mode button. -->
+            <button type="button"
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Switch colour theme"
+                    aria-pressed="false"
+                    hidden>
+
+                <span id="theme-icon" aria-hidden="true">
+                    &#9790;
+                </span>
+
+                <span id="theme-label">Dark mode</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         SECTION 03: PAGE INTRODUCTION
+         ====================================================== -->
+
+    <main id="main-content">
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <p class="eyebrow">Technical Resources</p>
+
+                <h1>Engineering Calculators</h1>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <p class="page-description">
+                    A collection of interactive calculators
+                    for machining, manufacturing, mechanical
+                    systems, electrical work and general
+                    technical applications.
+                </p>
+
+                <!-- Shortcuts to calculator categories. -->
+                <nav class="calculator-directory"
+                     aria-label="Calculator categories">
+
+                    <a href="#machining"
+                       class="button button-secondary">
+                        Machining
+                    </a>
+
+                    <a href="#mechanical"
+                       class="button button-secondary">
+                        Mechanical
+                    </a>
+
+                    <a href="#electrical"
+                       class="button button-secondary">
+                        Electrical
+                    </a>
+
+                    <a href="#general"
+                       class="button button-secondary">
+                        General
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 04: MACHINING CALCULATORS
+             ================================================== -->
+
+        <section id="machining" class="section">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    Manufacturing &amp; Metrology
+                </p>
+
+                <h2>Machining Calculators</h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <div class="calculators-grid">
+
+
+                    <!-- ======================================
+                         CALCULATOR 01: SPINDLE SPEED
+
+                         Imperial:
+                         RPM = 12 × SFM / (PI × D)
+
+                         Metric:
+                         RPM = 1000 × Vc / (PI × D)
+                         ====================================== -->
+
+                    <article class="calculator-card"
+                             id="spindle-speed">
+
+                        <p class="card-number">01 | Machining</p>
+
+                        <h3>Spindle Speed</h3>
+
+                        <p class="calculator-note">
+                            Calculate spindle RPM from cutting
+                            speed and tool or workpiece diameter.
+                        </p>
+
+                        <form id="rpm-form">
+
+                            <div class="form-group">
+
+                                <label for="rpm-unit">
+                                    Measurement system
+                                </label>
+
+                                <select id="rpm-unit">
+                                    <option value="imperial">
+                                        Imperial — SFM / inches
+                                    </option>
+                                    <option value="metric">
+                                        Metric — m/min / mm
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="rpm-speed">
+                                        Cutting speed
+                                    </label>
+
+                                    <input id="rpm-speed"
+                                           type="number"
+                                           min="0.000001"
+                                           step="any"
+                                           value="100"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="rpm-diameter">
+                                        Diameter
+                                    </label>
+
+                                    <input id="rpm-diameter"
+                                           type="number"
+                                           min="0.000001"
+                                           step="any"
+                                           value="0.5"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <button class="button button-primary"
+                                    type="submit">
+                                Calculate RPM
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <p>Spindle speed</p>
+
+                            <output id="rpm-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <details>
+
+                            <summary>Calculation formula</summary>
+
+                            <p>Imperial: RPM = 12 × SFM / (π × D)</p>
+
+                            <p>Metric: RPM = 1000 × Vc / (π × D)</p>
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CALCULATOR 02: CUTTING SPEED
+                         ====================================== -->
+
+                    <article class="calculator-card"
+                             id="cutting-speed">
+
+                        <p class="card-number">02 | Machining</p>
+
+                        <h3>Cutting Speed</h3>
+
+                        <p class="calculator-note">
+                            Calculate surface cutting speed
+                            from diameter and spindle RPM.
+                        </p>
+
+                        <form id="speed-form">
+
+                            <div class="form-group">
+
+                                <label for="speed-unit">
+                                    Measurement system
+                                </label>
+
+                                <select id="speed-unit">
+                                    <option value="imperial">
+                                        Imperial — inches
+                                    </option>
+                                    <option value="metric">
+                                        Metric — mm
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="speed-diameter">
+                                        Diameter
+                                    </label>
+
+                                    <input id="speed-diameter"
+                                           type="number"
+                                           min="0.000001"
+                                           step="any"
+                                           value="0.5"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="speed-rpm">
+                                        Spindle speed (RPM)
+                                    </label>
+
+                                    <input id="speed-rpm"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="1200"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Calculate Cutting Speed
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <p>Cutting speed</p>
+
+                            <output id="speed-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <details>
+
+                            <summary>Calculation formula</summary>
+
+                            <p>SFM = π × D × RPM / 12</p>
+
+                            <p>m/min = π × D × RPM / 1000</p>
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CALCULATOR 03: MILLING FEED RATE
+                         ====================================== -->
+
+                    <article class="calculator-card"
+                             id="milling-feed">
+
+                        <p class="card-number">03 | Machining</p>
+
+                        <h3>Milling Feed Rate</h3>
+
+                        <p class="calculator-note">
+                            Calculate linear feed rate using
+                            spindle speed, flute count and
+                            chip load per tooth.
+                        </p>
+
+                        <form id="feed-form">
+
+                            <div class="form-group">
+
+                                <label for="feed-unit">
+                                    Measurement system
+                                </label>
+
+                                <select id="feed-unit">
+                                    <option value="imperial">
+                                        Imperial — inches/tooth
+                                    </option>
+                                    <option value="metric">
+                                        Metric — mm/tooth
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="feed-rpm">
+                                    Spindle speed (RPM)
+                                </label>
+
+                                <input id="feed-rpm"
+                                       type="number"
+                                       min="0"
+                                       step="any"
+                                       value="1200"
+                                       required>
+
+                            </div>
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="feed-flutes">
+                                        Number of flutes
+                                    </label>
+
+                                    <input id="feed-flutes"
+                                           type="number"
+                                           min="1"
+                                           step="1"
+                                           value="4"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="feed-chip">
+                                        Chip load per tooth
+                                    </label>
+
+                                    <input id="feed-chip"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="0.002"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Calculate Feed Rate
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <p>Linear feed rate</p>
+
+                            <output id="feed-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <details>
+
+                            <summary>Calculation formula</summary>
+
+                            <p>
+                                Feed = RPM × Flutes × Chip Load
+                            </p>
+
+                        </details>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CALCULATOR 04: UNIT CONVERSION
+                         ====================================== -->
+
+                    <article class="calculator-card"
+                             id="unit-conversion">
+
+                        <p class="card-number">04 | Machining</p>
+
+                        <h3>Metric &amp; Imperial Conversion</h3>
+
+                        <form id="unit-form">
+
+                            <div class="form-group">
+
+                                <label for="unit-value">
+                                    Measurement
+                                </label>
+
+                                <input id="unit-value"
+                                       type="number"
+                                       step="any"
+                                       value="1"
+                                       required>
+
+                            </div>
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="unit-from">
+                                        Convert from
+                                    </label>
+
+                                    <select id="unit-from">
+                                        <option value="in">Inches</option>
+                                        <option value="mm">Millimetres</option>
+                                        <option value="cm">Centimetres</option>
+                                        <option value="m">Metres</option>
+                                        <option value="ft">Feet</option>
+                                        <option value="um">Micrometres</option>
+                                        <option value="thou">Thousandths (in)</option>
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="unit-to">
+                                        Convert to
+                                    </label>
+
+                                    <select id="unit-to">
+                                        <option value="mm">Millimetres</option>
+                                        <option value="in">Inches</option>
+                                        <option value="cm">Centimetres</option>
+                                        <option value="m">Metres</option>
+                                        <option value="ft">Feet</option>
+                                        <option value="um">Micrometres</option>
+                                        <option value="thou">Thousandths (in)</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Convert Measurement
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <p>Converted measurement</p>
+
+                            <output id="unit-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CALCULATOR 05: GAUGE BLOCK STACK
+
+                         Search for an exact combination of
+                         blocks from the available inventory.
+                         ====================================== -->
+
+                    <article class="calculator-card wide-calculator"
+                             id="gauge-blocks">
+
+                        <p class="card-number">05 | Metrology</p>
+
+                        <h3>Gauge Block Stack Calculator</h3>
+
+                        <p>
+                            Determine a combination of available
+                            gauge blocks that produces a desired
+                            nominal measurement.
+                        </p>
+
+                        <form id="gb-form">
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="gb-unit">
+                                        Measurement system
+                                    </label>
+
+                                    <select id="gb-unit">
+                                        <option value="imperial">
+                                            Imperial — inches
+                                        </option>
+                                        <option value="metric">
+                                            Metric — mm
+                                        </option>
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="gb-target">
+                                        Target measurement
+                                    </label>
+
+                                    <input id="gb-target"
+                                           type="number"
+                                           min="0.000001"
+                                           step="any"
+                                           value="1.2345"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="gb-inventory">
+                                    Available gauge blocks
+                                </label>
+
+                                <!-- Each listed value represents
+                                     one physically available block. -->
+
+                                <textarea id="gb-inventory"
+                                          required></textarea>
+
+                                <p class="calculator-note">
+                                    Enter block sizes separated
+                                    by spaces, commas or new lines.
+                                    Repeat a size only if you own
+                                    multiple blocks of that size.
+                                </p>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="gb-limit">
+                                    Maximum blocks per stack
+                                </label>
+
+                                <input id="gb-limit"
+                                       type="number"
+                                       min="1"
+                                       max="8"
+                                       step="1"
+                                       value="5"
+                                       required>
+
+                            </div>
+
+                            <div class="calculator-actions">
+
+                                <button type="button"
+                                        id="gb-load"
+                                        class="button button-secondary">
+                                    Load Example Inventory
+                                </button>
+
+                                <button type="submit"
+                                        class="button button-primary">
+                                    Find Gauge Block Stack
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <p>Recommended nominal stack</p>
+
+                            <output id="gb-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <p class="calculator-note">
+                            Example inventories are illustrative.
+                            Verify your actual block inventory,
+                            calibration corrections, temperature
+                            and measurement requirements.
+                        </p>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CALCULATOR 06: MACHINE PROJECT TIME
+
+                         Supports multiple machining operations
+                         and non-cutting time allowances.
+                         ====================================== -->
+
+                    <article class="calculator-card wide-calculator"
+                             id="machine-time">
+
+                        <p class="card-number">
+                            06 | Manufacturing
+                        </p>
+
+                        <h3>Machine Project Time Estimator</h3>
+
+                        <p>
+                            Estimate total project duration using
+                            cutting speeds, feed rates, operation
+                            lengths, part quantities and additional
+                            non-cutting time.
+                        </p>
+
+                        <form id="time-form">
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="time-unit">
+                                        Measurement system
+                                    </label>
+
+                                    <select id="time-unit">
+                                        <option value="imperial">
+                                            Imperial
+                                        </option>
+                                        <option value="metric">
+                                            Metric
+                                        </option>
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="time-quantity">
+                                        Number of parts
+                                    </label>
+
+                                    <input id="time-quantity"
+                                           type="number"
+                                           min="1"
+                                           step="1"
+                                           value="1"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <p id="time-unit-note"
+                               class="calculator-note">
+                            </p>
+
+                            <!-- JavaScript inserts operation
+                                 input panels into this container. -->
+
+                            <div id="time-operations"></div>
+
+                            <button type="button"
+                                    id="time-add"
+                                    class="button button-secondary">
+                                + Add Machining Operation
+                            </button>
+
+                            <h3 style="margin-top: 32px;">
+                                Non-Cutting Time
+                            </h3>
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="time-setup">
+                                        Total setup time (min)
+                                    </label>
+
+                                    <input id="time-setup"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="20"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="time-tool-count">
+                                        Total tool changes
+                                    </label>
+
+                                    <input id="time-tool-count"
+                                           type="number"
+                                           min="0"
+                                           step="1"
+                                           value="0"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="time-tool-duration">
+                                        Minutes per tool change
+                                    </label>
+
+                                    <input id="time-tool-duration"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="2"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="time-part-duration">
+                                        Handling time per part (min)
+                                    </label>
+
+                                    <input id="time-part-duration"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="2"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="time-breaks">
+                                        Total break time (min)
+                                    </label>
+
+                                    <input id="time-breaks"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="15"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="time-contingency">
+                                        Contingency allowance (%)
+                                    </label>
+
+                                    <input id="time-contingency"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="15"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Calculate Total Project Time
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <p>Estimated project duration</p>
+
+                            <output id="time-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <details>
+
+                            <summary>Calculation method</summary>
+
+                            <p>
+                                Feed rate = RPM × feed per revolution,
+                                or RPM × flutes × chip load.
+                            </p>
+
+                            <p>
+                                Cutting time = cutting distance ×
+                                passes × quantity / feed rate.
+                            </p>
+
+                            <p>
+                                Total time = (cutting time +
+                                non-cutting time) ×
+                                (1 + contingency / 100).
+                            </p>
+
+                        </details>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 05: MECHANICAL CALCULATORS
+             ================================================== -->
+
+        <section id="mechanical"
+                 class="section interests-section">
+
+            <div class="container">
+
+                <p class="eyebrow">Mechanical Systems</p>
+
+                <h2>Mechanical Calculators</h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <div class="calculators-grid">
+
+                    <!-- ======================================
+                         CALCULATOR 07: GEAR RATIO
+                         ====================================== -->
+
+                    <article class="calculator-card">
+
+                        <p class="card-number">07 | Mechanical</p>
+
+                        <h3>Gear Ratio</h3>
+
+                        <form id="gear-form">
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="gear-driver">
+                                        Driver gear teeth
+                                    </label>
+
+                                    <input id="gear-driver"
+                                           type="number"
+                                           min="1"
+                                           step="1"
+                                           value="20"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="gear-driven">
+                                        Driven gear teeth
+                                    </label>
+
+                                    <input id="gear-driven"
+                                           type="number"
+                                           min="1"
+                                           step="1"
+                                           value="60"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="gear-rpm">
+                                        Input speed (RPM)
+                                    </label>
+
+                                    <input id="gear-rpm"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="1800"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="gear-torque">
+                                        Input torque (N·m)
+                                    </label>
+
+                                    <input id="gear-torque"
+                                           type="number"
+                                           min="0"
+                                           step="any"
+                                           value="10"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="gear-efficiency">
+                                    Transmission efficiency (%)
+                                </label>
+
+                                <input id="gear-efficiency"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       step="any"
+                                       value="100"
+                                       required>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Calculate Gear Ratio
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <output id="gear-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <p class="calculator-note">
+                            Assumes a single gear pair operating
+                            at steady speed.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 06: ELECTRICAL CALCULATORS
+             ================================================== -->
+
+        <section id="electrical" class="section">
+
+            <div class="container">
+
+                <p class="eyebrow">Electrical &amp; Electronics</p>
+
+                <h2>Electrical Calculators</h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <div class="calculators-grid">
+
+
+                    <!-- ======================================
+                         CALCULATOR 08: OHM'S LAW
+
+                         V = Voltage
+                         I = Current
+                         R = Resistance
+                         P = Power
+
+                         Any two independent known values
+                         determine the remaining values for
+                         a positive, purely resistive load.
+                         ====================================== -->
+
+                    <article class="calculator-card">
+
+                        <p class="card-number">08 | Electrical</p>
+
+                        <h3>Ohm's Law &amp; Electrical Power</h3>
+
+                        <p class="calculator-note">
+                            Enter exactly two known values.
+                            Leave the other two fields empty.
+                        </p>
+
+                        <form id="ohm-form">
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="ohm-v">
+                                        Voltage (V)
+                                    </label>
+
+                                    <input id="ohm-v"
+                                           type="number"
+                                           min="0.000000001"
+                                           step="any"
+                                           placeholder="Volts">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ohm-i">
+                                        Current (A)
+                                    </label>
+
+                                    <input id="ohm-i"
+                                           type="number"
+                                           min="0.000000001"
+                                           step="any"
+                                           placeholder="Amperes">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ohm-r">
+                                        Resistance (Ω)
+                                    </label>
+
+                                    <input id="ohm-r"
+                                           type="number"
+                                           min="0.000000001"
+                                           step="any"
+                                           placeholder="Ohms">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ohm-p">
+                                        Power (W)
+                                    </label>
+
+                                    <input id="ohm-p"
+                                           type="number"
+                                           min="0.000000001"
+                                           step="any"
+                                           placeholder="Watts">
+
+                                </div>
+
+                            </div>
+
+                            <div class="calculator-actions">
+
+                                <button type="submit"
+                                        class="button button-primary">
+                                    Calculate
+                                </button>
+
+                                <button type="reset"
+                                        class="button button-secondary">
+                                    Clear
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <output id="ohm-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <!-- All twelve electrical formulas. -->
+                        <details>
+
+                            <summary>Electrical formula reference</summary>
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+                                        <tr>
+                                            <th>Variable</th>
+                                            <th>Formulas</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr>
+                                            <td>Voltage (V)</td>
+                                            <td>
+                                                I × R<br>
+                                                P / I<br>
+                                                √(P × R)
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Current (I)</td>
+                                            <td>
+                                                V / R<br>
+                                                P / V<br>
+                                                √(P / R)
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Resistance (R)</td>
+                                            <td>
+                                                V / I<br>
+                                                P / I²<br>
+                                                V² / P
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Power (P)</td>
+                                            <td>
+                                                V × I<br>
+                                                I² × R<br>
+                                                V² / R
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </details>
+
+                        <p class="calculator-note">
+                            Intended for DC resistive circuits
+                            or equivalent purely resistive loads.
+                        </p>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CALCULATOR 09: BATTERY RUNTIME
+                         ====================================== -->
+
+                    <article class="calculator-card">
+
+                        <p class="card-number">09 | Electrical</p>
+
+                        <h3>Battery Runtime Estimator</h3>
+
+                        <form id="battery-form">
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="battery-voltage">
+                                        Nominal voltage (V)
+                                    </label>
+
+                                    <input id="battery-voltage"
+                                           type="number"
+                                           min="0.000001"
+                                           step="any"
+                                           value="48"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="battery-capacity">
+                                        Battery capacity (Ah)
+                                    </label>
+
+                                    <input id="battery-capacity"
+                                           type="number"
+                                           min="0.000001"
+                                           step="any"
+                                           value="15"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="battery-load-unit">
+                                        Load measurement
+                                    </label>
+
+                                    <select id="battery-load-unit">
+                                        <option value="watts">
+                                            Load power (W)
+                                        </option>
+                                        <option value="amps">
+                                            Load current (A)
+                                        </option>
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="battery-load">
+                                        Average load
+                                    </label>
+
+                                    <input id="battery-load"
+                                           type="number"
+                                           min="0.000001"
+                                           step="any"
+                                           value="250"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="battery-efficiency">
+                                        System efficiency (%)
+                                    </label>
+
+                                    <input id="battery-efficiency"
+                                           type="number"
+                                           min="0.000001"
+                                           max="100"
+                                           step="any"
+                                           value="90"
+                                           required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="battery-usable">
+                                        Usable capacity (%)
+                                    </label>
+
+                                    <input id="battery-usable"
+                                           type="number"
+                                           min="0.000001"
+                                           max="100"
+                                           step="any"
+                                           value="80"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Estimate Battery Runtime
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <output id="battery-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <p class="calculator-note">
+                            Assumes a constant average load.
+                            Current input represents a load
+                            at the battery's nominal voltage,
+                            before accounting for losses.
+                            Actual runtime depends on battery
+                            chemistry, temperature, discharge
+                            rate, condition and cutoff voltage.
+                        </p>
+
+                    </article>
+
+
+                    <!-- ======================================
+                         CALCULATOR 10: RESISTOR COLOUR CODE
+
+                         Supports four-band and five-band
+                         resistor identification.
+                         ====================================== -->
+
+                    <article class="calculator-card wide-calculator">
+
+                        <p class="card-number">10 | Electrical</p>
+
+                        <h3>Resistor Colour Code Calculator</h3>
+
+                        <form id="resistor-form">
+
+                            <div class="form-group">
+
+                                <label for="resistor-mode">
+                                    Number of colour bands
+                                </label>
+
+                                <select id="resistor-mode">
+
+                                    <option value="4">
+                                        Four-band resistor
+                                    </option>
+
+                                    <option value="5">
+                                        Five-band resistor
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Interactive resistor illustration. -->
+                            <div class="resistor-diagram"
+                                 aria-hidden="true">
+
+                                <div class="resistor-lead"></div>
+
+                                <div id="resistor-body"
+                                     class="resistor-body">
+                                </div>
+
+                                <div class="resistor-lead"></div>
+
+                            </div>
+
+                            <div class="calculator-fields">
+
+                                <!-- JavaScript populates the
+                                     available colour options. -->
+
+                                <div class="form-group">
+
+                                    <label for="resistor-first">
+                                        First significant digit
+                                    </label>
+
+                                    <select id="resistor-first">
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="resistor-second">
+                                        Second significant digit
+                                    </label>
+
+                                    <select id="resistor-second">
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group"
+                                     id="resistor-third-group"
+                                     hidden>
+
+                                    <label for="resistor-third">
+                                        Third significant digit
+                                    </label>
+
+                                    <select id="resistor-third">
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="resistor-multiplier">
+                                        Multiplier band
+                                    </label>
+
+                                    <select id="resistor-multiplier">
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="resistor-tolerance">
+                                        Tolerance band
+                                    </label>
+
+                                    <select id="resistor-tolerance">
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Calculate Resistance
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <output id="resistor-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                        <p class="calculator-note">
+                            The tolerance band is displayed
+                            on the right. This calculator
+                            does not interpret six-band
+                            temperature coefficient markings.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 07: GENERAL CALCULATORS
+             ================================================== -->
+
+        <section id="general"
+                 class="section interests-section">
+
+            <div class="container">
+
+                <p class="eyebrow">General Technical Tools</p>
+
+                <h2>General Calculators</h2>
+
+                <div class="accent-line"
+                     aria-hidden="true"></div>
+
+                <div class="calculators-grid">
+
+
+                    <!-- ======================================
+                         CALCULATOR 11: FRACTION CONVERSION
+                         ====================================== -->
+
+                    <article class="calculator-card wide-calculator">
+
+                        <p class="card-number">11 | General</p>
+
+                        <h3>Fraction, Decimal &amp; Metric Conversion</h3>
+
+                        <form id="fraction-form">
+
+                            <div class="calculator-fields">
+
+                                <div class="form-group">
+
+                                    <label for="fraction-unit">
+                                        Input format
+                                    </label>
+
+                                    <select id="fraction-unit">
+
+                                        <option value="fraction">
+                                            Fractional inches
+                                        </option>
+
+                                        <option value="decimal">
+                                            Decimal inches
+                                        </option>
+
+                                        <option value="metric">
+                                            Millimetres
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="fraction-value">
+                                        Measurement
+                                    </label>
+
+                                    <input id="fraction-value"
+                                           type="text"
+                                           value="3/8"
+                                           placeholder="1 3/8, 0.375 or 9.525"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="fraction-resolution">
+                                    Fractional resolution
+                                </label>
+
+                                <select id="fraction-resolution">
+
+                                    <option value="8">Nearest 1/8</option>
+                                    <option value="16">Nearest 1/16</option>
+                                    <option value="32">Nearest 1/32</option>
+                                    <option value="64" selected>Nearest 1/64</option>
+                                    <option value="128">Nearest 1/128</option>
+                                    <option value="256">Nearest 1/256</option>
+
+                                </select>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="button button-primary">
+                                Convert Measurement
+                            </button>
+
+                        </form>
+
+                        <div class="calculator-result">
+
+                            <output id="fraction-result"
+                                    class="result-value"
+                                    aria-live="polite">
+                                —
+                            </output>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             SECTION 08: TECHNICAL DISCLAIMER
+             ================================================== -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <h2>Technical Notes</h2>
+
+                <p>
+                    These calculators are intended for
+                    educational purposes, preliminary
+                    engineering calculations and general
+                    technical reference.
+                </p>
+
+                <p>
+                    Always verify machining parameters against
+                    tooling manufacturer recommendations,
+                    material specifications, machine limits
+                    and workplace procedures.
+                </p>
+
+                <p>
+                    Electrical calculations do not replace
+                    equipment ratings, electrical codes,
+                    qualified technical advice or appropriate
+                    safety procedures.
+                </p>
+
+                <p>
+                    Project time estimates are approximate
+                    and should be adjusted using actual
+                    production and setup records.
+                </p>
+
+                <a href="charts.html"
+                   class="button button-primary">
+                    View Technical Reference Charts
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         SECTION 09: WEBSITE FOOTER
+         ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   aria-label="Return to homepage">
+
+                    <img src="assets/images/gp-logo.png"
+                         alt="GP Machine Shop logo"
+                         class="footer-logo"
+                         width="48"
+                         height="48"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-name">Grant Pantaleo</p>
+
+                <p>Mississauga, Ontario, Canada</p>
+
+            </div>
+
+            <nav class="footer-navigation"
+                 aria-label="Footer navigation">
+
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="cv.html">C.V.</a>
+                <a href="socials.html">Socials</a>
+
+            </nav>
+
+            <div class="footer-socials">
+
+                <a href="https://www.linkedin.com/in/guilherme-grant-pantaleo/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn &#8599;
+                </a>
+
+            </div>
+
+            <p class="copyright">
+
+                &copy; <span id="current-year">2026</span>
+                Grant Pantaleo.
+
+            </p>
+
+            <a href="#main-content" class="back-to-top">
+                Back to top &uarr;
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ======================================================
+         SECTION 10: CALCULATOR JAVASCRIPT
+
+         This script contains all calculator-specific logic.
+
+         An immediately invoked function expression (IIFE)
+         isolates the calculator variables from script.js.
+
+         This prevents naming conflicts between files.
+         ====================================================== -->
+
+    <script>
+
+    (function () {
+
+        "use strict";
+
+
+        /* ==================================================
+           SECTION 10A: SHARED CALCULATOR FUNCTIONS
+           ================================================== */
+
+        // Retrieve an HTML element using its unique ID.
+        function element(id) {
+            return document.getElementById(id);
+        }
+
+        // Retrieve the text value of an input or select.
+        function value(id) {
+            return element(id).value;
+        }
+
+        // Retrieve a numeric value and reject invalid inputs.
+        function number(id) {
+
+            const raw = value(id).trim();
+
+            if (raw === "") {
+                throw new Error("Please complete all required fields.");
+            }
+
+            const result = Number(raw);
+
+            if (!Number.isFinite(result)) {
+                throw new Error("Please enter a valid number.");
+            }
+
+            return result;
+
+        }
+
+        // Require a strictly positive number.
+        function positive(id) {
+
+            const result = number(id);
+
+            if (result <= 0) {
+                throw new Error("This measurement must be greater than zero.");
+            }
+
+            return result;
+
+        }
+
+        // Require a number greater than or equal to zero.
+        function nonnegative(id) {
+
+            const result = number(id);
+
+            if (result < 0) {
+                throw new Error("Negative values are not permitted here.");
+            }
+
+            return result;
+
+        }
+
+        // Format results without unnecessary trailing zeros.
+        function format(number, decimals = 6) {
+
+            if (!Number.isFinite(number)) {
+                throw new Error("The calculated result is outside the supported range.");
+            }
+
+            // Preserve very small and very large measurements.
+            if (
+                number !== 0 &&
+                (Math.abs(number) < 0.000001 ||
+                 Math.abs(number) >= 1e12)
+            ) {
+                return number.toExponential(6);
+            }
+
+            return number.toLocaleString("en-CA", {
+                maximumFractionDigits: decimals
+            });
+
+        }
+
+        // Display a calculated result or validation error.
+        function display(id, message, isError = false) {
+
+            const output = element(id);
+
+            // textContent safely displays plain text.
+            output.textContent = message;
+
+            // Allow CSS to distinguish errors from results.
+            output.parentElement.dataset.error =
+                String(isError);
+
+        }
+
+        // Attach a calculator function to a form.
+        function bindCalculator(formId, resultId, calculate) {
+
+            const form = element(formId);
+
+            form.addEventListener("submit", function (event) {
+
+                // Prevent the browser from reloading the page.
+                event.preventDefault();
+
+                try {
+
+                    // Run the calculation and display the result.
+                    display(resultId, calculate());
+
+                } catch (error) {
+
+                    // Show a readable error instead of crashing.
+                    display(resultId, error.message, true);
+
+                }
+
+            });
+
+            // Remove the previous result when inputs change.
+            form.addEventListener("input", function () {
+                display(resultId, "—");
+            });
+
+            // Clear the displayed result when resetting.
+            form.addEventListener("reset", function () {
+                display(resultId, "—");
+            });
+
+        }
+
+
+        /* ==================================================
+           SECTION 11: SPINDLE SPEED CALCULATOR
+           ================================================== */
+
+        bindCalculator("rpm-form", "rpm-result", function () {
+
+            const speed = positive("rpm-speed");
+            const diameter = positive("rpm-diameter");
+            const metric = value("rpm-unit") === "metric";
+
+            // Metric uses 1000 mm per metre.
+            // Imperial uses 12 inches per foot.
+            const conversion = metric ? 1000 : 12;
+
+            // Calculate theoretical spindle speed.
+            const rpm = conversion * speed /
+                        (Math.PI * diameter);
+
+            return format(rpm, 2) + " RPM";
+
+        });
+
+
+        /* ==================================================
+           SECTION 12: CUTTING SPEED CALCULATOR
+           ================================================== */
+
+        bindCalculator("speed-form", "speed-result", function () {
+
+            const diameter = positive("speed-diameter");
+            const rpm = nonnegative("speed-rpm");
+            const metric = value("speed-unit") === "metric";
+
+            // Calculate cutting speed in metres per minute.
+            const metres = metric
+                ? Math.PI * diameter * rpm / 1000
+                : Math.PI * diameter * 0.0254 * rpm;
+
+            // Convert metres per minute to feet per minute.
+            const feet = metres / 0.3048;
+
+            return format(feet, 4) + " SFM\n" +
+                   format(metres, 4) + " m/min";
+
+        });
+
+
+        /* ==================================================
+           SECTION 13: MILLING FEED RATE CALCULATOR
+           ================================================== */
+
+        bindCalculator("feed-form", "feed-result", function () {
+
+            const rpm = nonnegative("feed-rpm");
+            const flutes = positive("feed-flutes");
+            const chip = nonnegative("feed-chip");
+
+            // Feed rate equals RPM × flutes × chip load.
+            const feed = rpm * flutes * chip;
+
+            const metric = value("feed-unit") === "metric";
+
+            // Display both imperial and metric results.
+            const ipm = metric ? feed / 25.4 : feed;
+            const mmpm = metric ? feed : feed * 25.4;
+
+            return format(ipm) + " in/min\n" +
+                   format(mmpm) + " mm/min";
+
+        });
+
+
+        /* ==================================================
+           SECTION 14: METRIC AND IMPERIAL CONVERSION
+
+           Every unit is represented by its equivalent
+           measurement in millimetres.
+           ================================================== */
+
+        const lengthFactors = {
+
+            mm: 1,
+            cm: 10,
+            m: 1000,
+            in: 25.4,
+            ft: 304.8,
+            um: 0.001,
+            thou: 0.0254
+
+        };
+
+        const lengthLabels = {
+
+            mm: "mm",
+            cm: "cm",
+            m: "m",
+            in: "in",
+            ft: "ft",
+            um: "µm",
+            thou: "thou"
+
+        };
+
+        bindCalculator("unit-form", "unit-result", function () {
+
+            const measurement = number("unit-value");
+            const from = value("unit-from");
+            const to = value("unit-to");
+
+            // Convert the input to millimetres first.
+            const millimetres = measurement * lengthFactors[from];
+
+            // Convert millimetres into the requested unit.
+            const converted = millimetres / lengthFactors[to];
+
+            return format(converted, 10) + " " + lengthLabels[to];
+
+        });
+
+
+        /* ==================================================
+           SECTION 15: GAUGE BLOCK CALCULATOR
+
+           The algorithm uses integer arithmetic to avoid
+           common floating-point rounding errors.
+
+           It searches one-block combinations first, then
+           two-block combinations, and so on.
+
+           Each physical block may only be used once.
+
+           Search limits prevent very large inventories from
+           freezing the visitor's browser indefinitely.
+           ================================================== */
+
+        // Build illustrative gauge block inventories.
+        function exampleInventory(metric) {
+
+            const blocks = [];
+
+            if (metric) {
+
+                // Illustrative metric block sizes.
+                blocks.push(1.0005);
+
+                for (let i = 1; i <= 9; i++) {
+                    blocks.push(1 + i / 1000);
+                }
+
+                for (let i = 1; i <= 49; i++) {
+                    blocks.push(1 + i / 100);
+                }
+
+                for (let i = 1; i <= 9; i++) {
+                    blocks.push(i * 0.5);
+                }
+
+                for (let i = 1; i <= 10; i++) {
+                    blocks.push(i * 10);
+                }
+
+            } else {
+
+                // Illustrative imperial block sizes.
+                blocks.push(0.05);
+
+                for (let i = 1; i <= 9; i++) {
+                    blocks.push(0.1 + i / 10000);
+                }
+
+                for (let i = 0; i <= 49; i++) {
+                    blocks.push(0.1 + i / 1000);
+                }
+
+                for (let i = 4; i <= 19; i++) {
+                    blocks.push(i * 0.05);
+                }
+
+                for (let i = 1; i <= 4; i++) {
+                    blocks.push(i);
+                }
+
+            }
+
+            // Remove duplicates caused by overlapping ranges.
+            return [...new Set(
+                blocks.map(block => block.toFixed(6))
+            )].map(Number);
+
+        }
+
+        // Load the example inventory into the text area.
+        function loadGaugeInventory() {
+
+            const metric = value("gb-unit") === "metric";
+
+            element("gb-inventory").value =
+                exampleInventory(metric).join(", ");
+
+            display("gb-result", "—");
+
+        }
+
+        // Load examples only when requested by the visitor.
+        element("gb-load").addEventListener(
+            "click",
+            loadGaugeInventory
+        );
+
+        // Do not silently reinterpret inch blocks as metric.
+        element("gb-unit").addEventListener("change", function () {
+
+            element("gb-inventory").value = "";
+            element("gb-target").value = "";
+
+            display(
+                "gb-result",
+                "Enter a new inventory and target in the selected units."
+            );
+
+        });
+
+        // Populate the initial example inventory.
+        loadGaugeInventory();
+
+
+        // Find the smallest exact stack within the search limit.
+        function findGaugeStack(blocks, target, maxBlocks) {
+
+            // Sort largest to smallest for efficient searching.
+            const sorted = [...blocks].sort((a, b) => b - a);
+
+            // Limit the number of search operations.
+            let visited = 0;
+
+            const maxVisits = 300000;
+
+            // Recursive function that searches combinations.
+            function search(start, remaining, count, stack) {
+
+                visited++;
+
+                if (visited > maxVisits) {
+                    throw new Error(
+                        "Search limit reached. Reduce the inventory " +
+                        "or maximum stack size and try again."
+                    );
+                }
+
+                // A complete stack must equal the target exactly.
+                if (count === 0) {
+                    return remaining === 0 ? [...stack] : null;
+                }
+
+                // Stop impossible combinations early.
+                if (
+                    remaining <= 0 ||
+                    sorted.length - start < count
+                ) {
+                    return null;
+                }
+
+                // Calculate largest and smallest possible sums.
+                let largest = 0;
+                let smallest = 0;
+
+                for (let j = 0; j < count; j++) {
+                    largest += sorted[start + j];
+                    smallest += sorted[sorted.length - 1 - j];
+                }
+
+                if (remaining > largest || remaining < smallest) {
+                    return null;
+                }
+
+                // Try each available block.
+                for (
+                    let i = start;
+                    i <= sorted.length - count;
+                    i++
+                ) {
+
+                    const block = sorted[i];
+
+                    // Skip blocks larger than the remaining size.
+                    if (block > remaining) {
+                        continue;
+                    }
+
+                    // Skip equivalent branches with equal sizes.
+                    if (
+                        i > start &&
+                        sorted[i] === sorted[i - 1]
+                    ) {
+                        continue;
+                    }
+
+                    stack.push(block);
+
+                    // i + 1 prevents reuse of the same block.
+                    const result = search(
+                        i + 1,
+                        remaining - block,
+                        count - 1,
+                        stack
+                    );
+
+                    if (result !== null) {
+                        return result;
+                    }
+
+                    // Remove unsuccessful choices and try again.
+                    stack.pop();
+
+                }
+
+                return null;
+
+            }
+
+            // Search in ascending order of stack size.
+            for (let count = 1; count <= maxBlocks; count++) {
+
+                const result = search(0, target, count, []);
+
+                if (result !== null) {
+                    return result;
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+        bindCalculator("gb-form", "gb-result", function () {
+
+            const target = positive("gb-target");
+
+            const maxBlocks = positive("gb-limit");
+
+            // Use six decimal places of integer precision.
+            const scale = 1000000;
+
+            // Convert a decimal dimension to an exact integer.
+            function toInteger(dimension) {
+
+                const scaled = dimension * scale;
+                const rounded = Math.round(scaled);
+
+                if (
+                    !Number.isSafeInteger(rounded) ||
+                    rounded <= 0 ||
+                    rounded > 1000000000000 ||
+                    Math.abs(scaled - rounded) > 0.00001
+                ) {
+                    throw new Error(
+                        "Use positive dimensions up to 1,000,000 " +
+                        "with no more than six decimal places."
+                    );
+                }
+
+                return rounded;
+
+            }
+
+            // Split the inventory into individual dimensions.
+            const raw = value("gb-inventory")
+                .trim()
+                .split(/[\s,;]+/)
+                .filter(Boolean);
+
+            if (raw.length === 0 || raw.length > 150) {
+                throw new Error(
+                    "Enter between 1 and 150 gauge blocks."
+                );
+            }
+
+            // Validate and convert every available block.
+            const blocks = raw.map(function (entry) {
+
+                const dimension = Number(entry);
+
+                if (!Number.isFinite(dimension) || dimension <= 0) {
+                    throw new Error("Invalid gauge block: " + entry);
+                }
+
+                return toInteger(dimension);
+
+            });
+
+            // Search for an exact nominal stack.
+            const stack = findGaugeStack(
+                blocks,
+                toInteger(target),
+                maxBlocks
+            );
+
+            if (stack === null) {
+                return "No exact stack found within the selected block limit.";
+            }
+
+            // Select the appropriate measurement symbol.
+            const unit = value("gb-unit") === "metric"
+                ? " mm"
+                : " in";
+
+            // Convert integer dimensions back to decimals.
+            const dimensions = stack.map(
+                block => block / scale
+            );
+
+            return "Blocks required: " + stack.length + "\n" +
+                   dimensions.map(
+                       block => format(block) + unit
+                   ).join(" + ") + "\n" +
+                   "Total: " + format(target) + unit + "\n" +
+                   "Nominal error: 0" + unit;
+
+        });
+
+
+        /* ==================================================
+           SECTION 16: MACHINE PROJECT TIME ESTIMATOR
+
+           Each operation may use:
+
+           1. Milling chip load per tooth.
+           2. Feed per revolution for turning or drilling.
+           3. A directly entered linear feed rate.
+
+           Spindle speed is calculated from cutting speed
+           and diameter unless a direct RPM is supplied.
+           ================================================== */
+
+        let operationCount = 0;
+
+        // Update the measurement instructions.
+        function updateTimeUnits() {
+
+            const metric = value("time-unit") === "metric";
+
+            element("time-unit-note").textContent = metric
+                ? "Metric: diameter and distance in mm; " +
+                  "cutting speed in m/min; feed in mm."
+                : "Imperial: diameter and distance in inches; " +
+                  "cutting speed in SFM; feed in inches.";
+
+        }
+
+        // Create an additional machining operation.
+        function addOperation() {
+
+            operationCount++;
+
+            const id = operationCount;
+
+            const metric = value("time-unit") === "metric";
+
+            // Create a new fieldset to group related inputs.
+            const panel = document.createElement("fieldset");
+
+            panel.className = "machine-operation";
+
+            // Insert static HTML with a unique operation number.
+            // No visitor-supplied text is inserted using innerHTML.
+            panel.innerHTML = `
+                <legend>Operation ${id}</legend>
+
+                <div class="form-group">
+
+                    <label for="op-name-${id}">
+                        Operation name
+                    </label>
+
+                    <input id="op-name-${id}"
+                           class="op-name"
+                           type="text"
+                           value="Milling operation ${id}">
+
+                </div>
+
+                <div class="calculator-fields">
+
+                    <div class="form-group">
+
+                        <label for="op-mode-${id}">
+                            Feed calculation method
+                        </label>
+
+                        <select id="op-mode-${id}" class="op-mode">
+
+                            <option value="milling">
+                                Milling — feed per tooth
+                            </option>
+
+                            <option value="revolution">
+                                Turning / drilling — feed per rev
+                            </option>
+
+                            <option value="direct">
+                                Direct linear feed rate
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="op-diameter-${id}">
+                            Tool / workpiece diameter
+                        </label>
+
+                        <input id="op-diameter-${id}"
+                               class="op-diameter"
+                               type="number"
+                               min="0.000001"
+                               step="any"
+                               value="${metric ? 12.7 : 0.5}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="op-speed-${id}">
+                            Cutting speed
+                        </label>
+
+                        <input id="op-speed-${id}"
+                               class="op-speed"
+                               type="number"
+                               min="0.000001"
+                               step="any"
+                               value="${metric ? 30.48 : 100}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="op-rpm-${id}">
+                            RPM override (optional)
+                        </label>
+
+                        <input id="op-rpm-${id}"
+                               class="op-rpm"
+                               type="number"
+                               min="0.000001"
+                               step="any"
+                               placeholder="Automatic">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="op-flutes-${id}">
+                            Number of flutes
+                        </label>
+
+                        <input id="op-flutes-${id}"
+                               class="op-flutes"
+                               type="number"
+                               min="1"
+                               step="1"
+                               value="4"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="op-feed-${id}">
+                            Feed per tooth
+                        </label>
+
+                        <input id="op-feed-${id}"
+                               class="op-feed"
+                               type="number"
+                               min="0.000001"
+                               step="any"
+                               value="${metric ? 0.0508 : 0.002}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="op-distance-${id}">
+                            Cutting distance per pass
+                        </label>
+
+                        <input id="op-distance-${id}"
+                               class="op-distance"
+                               type="number"
+                               min="0"
+                               step="any"
+                               value="${metric ? 304.8 : 12}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="op-passes-${id}">
+                            Passes per part
+                        </label>
+
+                        <input id="op-passes-${id}"
+                               class="op-passes"
+                               type="number"
+                               min="1"
+                               step="1"
+                               value="1"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="button button-secondary op-remove">
+                    Remove Operation
+                </button>
+            `;
+
+            // Update the fields required by the selected method.
+            function updateOperationMode() {
+
+                const mode = panel.querySelector(".op-mode").value;
+
+                const rpmInput = panel.querySelector(".op-rpm");
+
+                const hasOverride = rpmInput.value.trim() !== "";
+
+                const direct = mode === "direct";
+
+                // Disable irrelevant fields so they are not
+                // included in browser form validation.
+                panel.querySelector(".op-flutes").disabled =
+                    mode !== "milling";
+
+                panel.querySelector(".op-diameter").disabled =
+                    direct || hasOverride;
+
+                panel.querySelector(".op-speed").disabled =
+                    direct || hasOverride;
+
+                rpmInput.disabled = direct;
+
+                // Update the feed input label.
+                const feedLabel = panel.querySelector(
+                    'label[for="op-feed-' + id + '"]'
+                );
+
+                feedLabel.textContent =
+                    mode === "milling"
+                        ? "Feed per tooth"
+                        : mode === "revolution"
+                            ? "Feed per revolution"
+                            : "Linear feed per minute";
+
+                display("time-result", "—");
+
+            }
+
+            panel.querySelector(".op-mode").addEventListener(
+                "change",
+                updateOperationMode
+            );
+
+            panel.querySelector(".op-rpm").addEventListener(
+                "input",
+                updateOperationMode
+            );
+
+            // Remove an operation when requested.
+            panel.querySelector(".op-remove").addEventListener(
+                "click",
+                function () {
+
+                    panel.remove();
+
+                    display("time-result", "—");
+
+                }
+            );
+
+            // Insert the operation into the page.
+            element("time-operations").appendChild(panel);
+
+            updateOperationMode();
+
+        }
+
+        // Activate the Add Operation button.
+        element("time-add").addEventListener(
+            "click",
+            addOperation
+        );
+
+        // Update unit instructions when switching systems.
+        element("time-unit").addEventListener(
+            "change",
+            function () {
+
+                updateTimeUnits();
+
+                // Existing dimensions are not automatically
+                // converted because the user may be entering
+                // an entirely different machining operation.
+                display(
+                    "time-result",
+                    "Units changed. Review all operation dimensions " +
+                    "and feed values before calculating."
+                );
+
+            }
+        );
+
+        // Display the initial operation.
+        updateTimeUnits();
+        addOperation();
+
+
+        bindCalculator("time-form", "time-result", function () {
+
+            const metric = value("time-unit") === "metric";
+
+            const quantity = positive("time-quantity");
+
+            const operations = document.querySelectorAll(
+                "#time-operations .machine-operation"
+            );
+
+            if (operations.length === 0) {
+                throw new Error("Add at least one machining operation.");
+            }
+
+            let totalCutting = 0;
+
+            const operationResults = [];
+
+            // Calculate every machining operation.
+            operations.forEach(function (operation, index) {
+
+                // Read an input inside the current operation.
+                function read(selector) {
+
+                    const input = operation.querySelector(selector);
+
+                    const raw = input.value.trim();
+
+                    const result = Number(raw);
+
+                    if (
+                        raw === "" ||
+                        !Number.isFinite(result) ||
+                        result < 0
+                    ) {
+                        throw new Error(
+                            "Invalid input in operation " + (index + 1)
+                        );
+                    }
+
+                    return result;
+
+                }
+
+                const name = operation.querySelector(
+                    ".op-name"
+                ).value.trim() || "Operation " + (index + 1);
+
+                const mode = operation.querySelector(
+                    ".op-mode"
+                ).value;
+
+                const distance = read(".op-distance");
+
+                const passes = read(".op-passes");
+
+                const feedInput = read(".op-feed");
+
+                let rpm = null;
+
+                let feed;
+
+                if (mode === "direct") {
+
+                    // Use a directly entered linear feed rate.
+                    feed = feedInput;
+
+                } else {
+
+                    // Check for a manually specified RPM.
+                    const override = operation.querySelector(
+                        ".op-rpm"
+                    ).value.trim();
+
+                    if (override !== "") {
+
+                        rpm = read(".op-rpm");
+
+                    } else {
+
+                        // Calculate RPM from speed and diameter.
+                        const diameter = read(".op-diameter");
+                        const speed = read(".op-speed");
+
+                        if (diameter <= 0) {
+                            throw new Error(
+                                "Diameter must be greater than zero."
+                            );
+                        }
+
+                        rpm = (metric ? 1000 : 12) * speed /
+                              (Math.PI * diameter);
+
+                    }
+
+                    // Calculate the appropriate linear feed.
+                    if (mode === "milling") {
+
+                        feed = rpm * read(".op-flutes") * feedInput;
+
+                    } else {
+
+                        feed = rpm * feedInput;
+
+                    }
+
+                }
+
+                if (!Number.isFinite(feed) || feed <= 0) {
+                    throw new Error(
+                        "Feed rate must be greater than zero."
+                    );
+                }
+
+                // Calculate cutting time for every part.
+                const minutes =
+                    distance * passes * quantity / feed;
+
+                totalCutting += minutes;
+
+                // Save a detailed operation breakdown.
+                operationResults.push(
+                    name + ":\n" +
+                    (rpm !== null
+                        ? "  RPM: " + format(rpm, 2) + "\n"
+                        : "") +
+                    "  Feed: " + format(feed, 4) +
+                    (metric ? " mm/min\n" : " in/min\n") +
+                    "  Cutting time: " +
+                    format(minutes, 2) + " min"
+                );
+
+            });
+
+            // Calculate non-cutting allowances.
+            const setup = nonnegative("time-setup");
+
+            const toolChanges =
+                nonnegative("time-tool-count") *
+                nonnegative("time-tool-duration");
+
+            const partHandling =
+                quantity * nonnegative("time-part-duration");
+
+            const breaks = nonnegative("time-breaks");
+
+            const overhead =
+                setup + toolChanges + partHandling + breaks;
+
+            // Apply the additional contingency percentage.
+            const contingency =
+                (totalCutting + overhead) *
+                nonnegative("time-contingency") / 100;
+
+            // Calculate total estimated project time.
+            const total =
+                totalCutting + overhead + contingency;
+
+            // Round once before splitting hours and minutes.
+            const roundedMinutes = Math.round(total);
+
+            const hours = Math.floor(roundedMinutes / 60);
+
+            const minutes = roundedMinutes % 60;
+
+            return "TOTAL: " + hours + " hr " + minutes + " min\n\n" +
+                   "Cutting time: " + format(totalCutting, 2) + " min\n" +
+                   "Setup: " + format(setup, 2) + " min\n" +
+                   "Tool changes: " + format(toolChanges, 2) + " min\n" +
+                   "Part handling: " + format(partHandling, 2) + " min\n" +
+                   "Breaks: " + format(breaks, 2) + " min\n" +
+                   "Contingency: " + format(contingency, 2) + " min\n" +
+                   "Total hours: " + format(total / 60, 3) + "\n" +
+                   "Average time per part: " +
+                   format(total / quantity, 2) + " min\n\n" +
+                   "OPERATION BREAKDOWN\n\n" +
+                   operationResults.join("\n\n");
+
+        });
+
+
+        /* ==================================================
+           SECTION 17: GEAR RATIO CALCULATOR
+           ================================================== */
+
+        bindCalculator("gear-form", "gear-result", function () {
+
+            const driver = positive("gear-driver");
+            const driven = positive("gear-driven");
+            const inputRPM = nonnegative("gear-rpm");
+            const inputTorque = nonnegative("gear-torque");
+
+            const efficiency =
+                nonnegative("gear-efficiency") / 100;
+
+            // Ratio is defined as driven teeth / driver teeth.
+            const ratio = driven / driver;
+
+            // A reduction ratio lowers output speed.
+            const outputRPM = inputRPM / ratio;
+
+            // Output torque increases with reduction ratio,
+            // adjusted for transmission efficiency.
+            const outputTorque =
+                inputTorque * ratio * efficiency;
+
+            return "Gear ratio: " + format(ratio, 4) + ":1\n" +
+                   "Output speed: " + format(outputRPM, 2) + " RPM\n" +
+                   "Output torque: " +
+                   format(outputTorque, 4) + " N·m";
+
+        });
+
+
+        /* ==================================================
+           SECTION 18: OHM'S LAW AND POWER CALCULATOR
+
+           Supports all six possible pairs of known values.
+           ================================================== */
+
+        bindCalculator("ohm-form", "ohm-result", function () {
+
+            // Blank fields represent unknown quantities.
+            function optionalNumber(id) {
+
+                return value(id).trim() === ""
+                    ? null
+                    : positive(id);
+
+            }
+
+            let V = optionalNumber("ohm-v");
+            let I = optionalNumber("ohm-i");
+            let R = optionalNumber("ohm-r");
+            let P = optionalNumber("ohm-p");
+
+            // Require exactly two known values.
+            const known = [V, I, R, P].filter(
+                item => item !== null
+            ).length;
+
+            if (known !== 2) {
+                throw new Error(
+                    "Enter exactly two known electrical values."
+                );
+            }
+
+            // Case 1: Voltage and current.
+            if (V !== null && I !== null) {
+
+                R = V / I;
+                P = V * I;
+
+            // Case 2: Voltage and resistance.
+            } else if (V !== null && R !== null) {
+
+                I = V / R;
+                P = V * I;
+
+            // Case 3: Voltage and power.
+            } else if (V !== null && P !== null) {
+
+                I = P / V;
+                R = V / I;
+
+            // Case 4: Current and resistance.
+            } else if (I !== null && R !== null) {
+
+                V = I * R;
+                P = I * I * R;
+
+            // Case 5: Current and power.
+            } else if (I !== null && P !== null) {
+
+                V = P / I;
+                R = P / (I * I);
+
+            // Case 6: Resistance and power.
+            } else if (R !== null && P !== null) {
+
+                V = Math.sqrt(P * R);
+                I = Math.sqrt(P / R);
+
+            }
+
+            // Display all four electrical quantities.
+            return "Voltage: " + format(V) + " V\n" +
+                   "Current: " + format(I) + " A\n" +
+                   "Resistance: " + format(R) + " Ω\n" +
+                   "Power: " + format(P) + " W";
+
+        });
+
+
+        /* ==================================================
+           SECTION 19: BATTERY RUNTIME ESTIMATOR
+           ================================================== */
+
+        bindCalculator(
+            "battery-form",
+            "battery-result",
+            function () {
+
+                const voltage = positive("battery-voltage");
+
+                const capacity = positive("battery-capacity");
+
+                const load = positive("battery-load");
+
+                const efficiency =
+                    positive("battery-efficiency") / 100;
+
+                const usable =
+                    positive("battery-usable") / 100;
+
+                // Convert amp-hours into nominal watt-hours.
+                const nominalEnergy = voltage * capacity;
+
+                // Account for usable capacity and system losses.
+                const usableEnergy =
+                    nominalEnergy * usable * efficiency;
+
+                // Convert current input to equivalent load power.
+                const loadWatts =
+                    value("battery-load-unit") === "amps"
+                        ? voltage * load
+                        : load;
+
+                // Runtime equals available energy / load power.
+                const hours = usableEnergy / loadWatts;
+
+                const totalMinutes = Math.round(hours * 60);
+
+                return "Estimated runtime: " +
+                       Math.floor(totalMinutes / 60) + " hr " +
+                       totalMinutes % 60 + " min\n" +
+                       "Nominal energy: " +
+                       format(nominalEnergy, 2) + " Wh\n" +
+                       "Available load energy: " +
+                       format(usableEnergy, 2) + " Wh\n" +
+                       "Average load: " +
+                       format(loadWatts, 2) + " W\n" +
+                       "Runtime: " + format(hours, 4) + " hours";
+
+            }
+        );
+
+
+        /* ==================================================
+           SECTION 20: RESISTOR COLOUR CODE CALCULATOR
+
+           Each colour stores:
+
+           name       = Displayed colour name.
+           hex        = Colour used in the illustration.
+           digit      = Significant digit.
+           exponent   = Power-of-ten multiplier.
+           tolerance  = Percentage tolerance, if applicable.
+
+           The values follow the supplied electrical
+           reference chart.
+           ================================================== */
+
+        const resistorColours = [
+
+            { name: "Black",  hex: "#171717", digit: 0, exponent: 0 },
+            { name: "Brown",  hex: "#804020", digit: 1, exponent: 1, tolerance: 1 },
+            { name: "Red",    hex: "#DF2929", digit: 2, exponent: 2, tolerance: 2 },
+            { name: "Orange", hex: "#F28C28", digit: 3, exponent: 3 },
+            { name: "Yellow", hex: "#F2D329", digit: 4, exponent: 4 },
+            { name: "Green",  hex: "#29954B", digit: 5, exponent: 5, tolerance: 0.5 },
+            { name: "Blue",   hex: "#245EDB", digit: 6, exponent: 6, tolerance: 0.25 },
+            { name: "Violet", hex: "#943DC4", digit: 7, exponent: 7, tolerance: 0.1 },
+            { name: "Grey",   hex: "#888888", digit: 8, exponent: 8, tolerance: 0.05 },
+            { name: "White",  hex: "#FFFFFF", digit: 9, exponent: 9 },
+            { name: "Gold",   hex: "#C5A044", exponent: -1, tolerance: 5 },
+            { name: "Silver", hex: "#B9BEC5", exponent: -2, tolerance: 10 }
+
+        ];
+
+        // Populate a resistor colour selection menu.
+        function populateColours(id, filter, label) {
+
+            const select = element(id);
+
+            resistorColours.forEach(function (colour, index) {
+
+                if (filter(colour)) {
+
+                    const option = document.createElement("option");
+
+                    option.value = String(index);
+
+                    option.textContent = label(colour);
+
+                    select.appendChild(option);
+
+                }
+
+            });
+
+        }
+
+        // First significant digit cannot be zero.
+        populateColours(
+            "resistor-first",
+            colour => colour.digit !== undefined && colour.digit > 0,
+            colour => colour.name + " (" + colour.digit + ")"
+        );
+
+        // Second and third digits may include zero.
+        ["resistor-second", "resistor-third"].forEach(
+            function (id) {
+
+                populateColours(
+                    id,
+                    colour => colour.digit !== undefined,
+                    colour => colour.name + " (" + colour.digit + ")"
+                );
+
+            }
+        );
+
+        // Populate all available multiplier colours.
+        populateColours(
+            "resistor-multiplier",
+            colour => colour.exponent !== undefined,
+            colour => colour.name + " (×" +
+                      format(10 ** colour.exponent) + ")"
+        );
+
+        // Populate tolerance colours from the reference chart.
+        populateColours(
+            "resistor-tolerance",
+            colour => colour.tolerance !== undefined,
+            colour => colour.name + " (±" +
+                      colour.tolerance + "%)"
+        );
+
+        // Initial example: green, blue, yellow, gold.
+        // Nominal resistance = 560 kΩ ±5%.
+        element("resistor-first").value = "5";
+        element("resistor-second").value = "6";
+        element("resistor-third").value = "0";
+        element("resistor-multiplier").value = "4";
+        element("resistor-tolerance").value = "10";
+
+
+        // Retrieve a selected colour object.
+        function selectedColour(id) {
+
+            return resistorColours[Number(value(id))];
+
+        }
+
+        // Format resistance using appropriate SI prefixes.
+        function formatResistance(ohms) {
+
+            if (ohms >= 1e9) {
+                return format(ohms / 1e9) + " GΩ";
+            }
+
+            if (ohms >= 1e6) {
+                return format(ohms / 1e6) + " MΩ";
+            }
+
+            if (ohms >= 1e3) {
+                return format(ohms / 1e3) + " kΩ";
+            }
+
+            return format(ohms) + " Ω";
+
+        }
+
+
+        // Calculate resistance and update the illustration.
+        function calculateResistor() {
+
+            const fiveBand = value("resistor-mode") === "5";
+
+            const first = selectedColour("resistor-first");
+            const second = selectedColour("resistor-second");
+            const third = selectedColour("resistor-third");
+
+            const multiplier =
+                selectedColour("resistor-multiplier");
+
+            const tolerance =
+                selectedColour("resistor-tolerance");
+
+            // Construct the two-digit or three-digit value.
+            const significant = fiveBand
+                ? first.digit * 100 +
+                  second.digit * 10 +
+                  third.digit
+                : first.digit * 10 +
+                  second.digit;
+
+            // Apply the multiplier.
+            const resistance =
+                significant * 10 ** multiplier.exponent;
+
+            // Calculate the permitted resistance range.
+            const minimum =
+                resistance * (1 - tolerance.tolerance / 100);
+
+            const maximum =
+                resistance * (1 + tolerance.tolerance / 100);
+
+            // Display or hide the third significant digit.
+            element("resistor-third-group").hidden = !fiveBand;
+
+            // Build the ordered list of visible colour bands.
+            const bands = fiveBand
+                ? [first, second, third, multiplier, tolerance]
+                : [first, second, multiplier, tolerance];
+
+            // Remove the previous illustration.
+            const body = element("resistor-body");
+
+            body.replaceChildren();
+
+            // Draw the selected colour bands.
+            bands.forEach(function (colour) {
+
+                const band = document.createElement("div");
+
+                band.className = "resistor-band";
+
+                band.style.backgroundColor = colour.hex;
+
+                body.appendChild(band);
+
+            });
+
+            return "Nominal: " +
+                   formatResistance(resistance) + "\n" +
+                   "Tolerance: ±" + tolerance.tolerance + "%\n" +
+                   "Minimum: " + formatResistance(minimum) + "\n" +
+                   "Maximum: " + formatResistance(maximum) + "\n" +
+                   "Colour code: " +
+                   bands.map(colour => colour.name).join(" — ");
+
+        }
+
+        // Enable the manual Calculate button.
+        bindCalculator(
+            "resistor-form",
+            "resistor-result",
+            calculateResistor
+        );
+
+        // Automatically update when a colour changes.
+        element("resistor-form").addEventListener(
+            "change",
+            function () {
+
+                display(
+                    "resistor-result",
+                    calculateResistor()
+                );
+
+            }
+        );
+
+        // Display the initial example.
+        display("resistor-result", calculateResistor());
+
+
+        /* ==================================================
+           SECTION 21: FRACTION CONVERSION
+
+           Supported inputs:
+
+           3/8       = Simple fraction.
+           1 3/8     = Mixed fraction.
+           0.375     = Decimal inches.
+           9.525     = Millimetres.
+           ================================================== */
+
+        // Find the greatest common divisor of two integers.
+        function gcd(a, b) {
+
+            a = Math.abs(a);
+            b = Math.abs(b);
+
+            while (b !== 0) {
+
+                const remainder = a % b;
+
+                a = b;
+                b = remainder;
+
+            }
+
+            return a || 1;
+
+        }
+
+        // Convert a written fraction into a decimal value.
+        function parseFraction(text) {
+
+            const input = text.trim();
+
+            // Match an optional whole number and a fraction.
+            const match = input.match(
+                /^([+-]?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/
+            );
+
+            if (match) {
+
+                const sign = match[1] === "-" ? -1 : 1;
+
+                const whole = Number(match[2] || 0);
+
+                const numerator = Number(match[3]);
+
+                const denominator = Number(match[4]);
+
+                if (denominator === 0) {
+                    throw new Error("Denominator cannot be zero.");
+                }
+
+                return sign * (
+                    whole + numerator / denominator
+                );
+
+            }
+
+            // Also accept whole numbers or decimal values.
+            if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(input)) {
+                return Number(input);
+            }
+
+            throw new Error(
+                "Enter a fraction such as 3/8 or 1 3/8."
+            );
+
+        }
+
+
+        // Convert decimal inches into a rounded mixed fraction.
+        function decimalToFraction(decimal, denominator) {
+
+            const sign = decimal < 0 ? "-" : "";
+
+            const numerator = Math.round(
+                Math.abs(decimal) * denominator
+            );
+
+            if (!Number.isSafeInteger(numerator)) {
+                throw new Error("Measurement is too large.");
+            }
+
+            const whole = Math.floor(numerator / denominator);
+
+            const remainder = numerator % denominator;
+
+            // Return a whole number when no fraction remains.
+            if (remainder === 0) {
+                return numerator === 0 ? "0" : sign + whole;
+            }
+
+            // Reduce the fraction to its simplest form.
+            const divisor = gcd(remainder, denominator);
+
+            const fraction =
+                remainder / divisor + "/" +
+                denominator / divisor;
+
+            return sign +
+                   (whole > 0 ? whole + " " : "") +
+                   fraction;
+
+        }
+
+
+        bindCalculator(
+            "fraction-form",
+            "fraction-result",
+            function () {
+
+                const input = value("fraction-value");
+
+                const mode = value("fraction-unit");
+
+                const resolution = positive(
+                    "fraction-resolution"
+                );
+
+                let inches;
+
+                if (mode === "fraction") {
+
+                    inches = parseFraction(input);
+
+                } else {
+
+                    // Decimal and metric modes require
+                    // ordinary numeric measurements.
+                    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(input.trim())) {
+                        throw new Error(
+                            "Enter a valid decimal measurement."
+                        );
+                    }
+
+                    inches = Number(input);
+
+                    // Convert millimetres to inches if necessary.
+                    if (mode === "metric") {
+                        inches /= 25.4;
+                    }
+
+                }
+
+                if (!Number.isFinite(inches)) {
+                    throw new Error("Invalid measurement.");
+                }
+
+                // Calculate the nearest fractional increment.
+                const rounded =
+                    Math.round(Math.abs(inches) * resolution) /
+                    resolution * (inches < 0 ? -1 : 1);
+
+                // Calculate the difference caused by rounding.
+                const error = rounded - inches;
+
+                return "Fraction: " +
+                       decimalToFraction(inches, resolution) + " in\n" +
+                       "Decimal: " + format(inches, 10) + " in\n" +
+                       "Metric: " + format(inches * 25.4, 8) + " mm\n" +
+                       "Thousandths: " +
+                       format(inches * 1000, 6) + " thou\n" +
+                       "Fraction rounding error: " +
+                       format(error, 10) + " in";
+
+            }
+        );
+
+
+        /* ==================================================
+           END OF CALCULATOR JAVASCRIPT
+           ================================================== */
+
+    })();
+
+    </script>
+
+
+    <!-- Inform visitors when JavaScript is disabled. -->
+    <noscript>
+
+        <p class="noscript-message">
+            JavaScript must be enabled to use the interactive
+            engineering calculators on this page.
+        </p>
+
+    </noscript>
+
+</body>
+
+</html>
+
+<!-- ==========================================================
+     END OF FILE: calculators.html
+     ========================================================== -->
